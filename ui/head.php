@@ -32,6 +32,10 @@ $cfg  = array(
 );
 $VER  = rawurlencode($cfg['version']);
 $ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317342b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f0a020'/%3E%3C/svg%3E";
+// Who opens this interface uses it: from now on the address of 123Solar brings back here, see scripts/uichoice.php
+if ((isset($_COOKIE['123solar_ui']) ? $_COOKIE['123solar_ui'] : $UIDEFAULT) == 'classic') {
+	setcookie('123solar_ui', 'modern', array('expires' => time() + 31536000, 'path' => rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'])), '/') . '/', 'samesite' => 'Lax'));
+}
 header('Content-type: text/html; charset=utf-8');
 ?>
 <!DOCTYPE html>
