@@ -113,7 +113,7 @@ for ($i = 1; $i <= $NUMINV; $i++) {
 	$exp = empty(${'UIEXPKWP' . $i}) ? '' : ${'UIEXPKWP' . $i};
 	echo "
 <tr><td colspan=2><b>" . tr('Inverter #{1}', $i) . " " . ${'INVNAME' . $i} . "</b></td></tr>
-<tr><td class='largo'><label>" . tr('Power of the panels over time') . "</label> <textarea name='UIHISTORY$i' rows=4 cols=30 placeholder='2014-08-01 3000&#10;2026-07-26 5900'>" . h($lines) . "</textarea> <font size='-1'>" . tr('Only if the plant has been extended. One line for each date:') . "<br>" . tr('year-month-day power in Wp') . "</font></td></tr>
+<tr><td class='largo'><label>" . tr('Power of the panels over time') . "</label> <textarea name='UIHISTORY$i' rows=4 cols=30 placeholder='2015-01-01 3000&#10;2020-06-15 4500'>" . h($lines) . "</textarea> <font size='-1'>" . tr('Only if the plant has been extended. One line for each date:') . "<br>" . tr('year-month-day power in Wp') . "</font></td></tr>
 <tr><td class='largo'><label>" . tr('The expected production is for') . "</label> <input type='number' name='UIEXPKWP$i' value='$exp' min=0 style='width:80px'> Wp <font size='-1'>" . tr('Empty: the current power') . "</font></td></tr>";
 }
 echo "
