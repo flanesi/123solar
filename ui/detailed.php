@@ -36,6 +36,12 @@ include __DIR__ . '/head.php';
   <p class="messaggio" id="messaggio" role="status"><?php echo t('loading'); ?></p>
   <div id="pannelli"></div>
 
+  <section class="blocco" id="blocco-stringhe" hidden>
+    <h2><?php echo t('strings_energy'); ?></h2>
+    <div class="scorri"><table class="per-stringa" id="stringhe"></table></div>
+    <p class="tenue"><?php echo t('strings_calc'); ?></p>
+  </section>
+
   <section class="blocco" id="sintesi" hidden>
     <h2><?php echo t('min_max'); ?></h2>
     <div class="scorri"><table class="sintesi"><thead><tr><th scope="col"><?php echo t('measure'); ?></th><th scope="col"><?php echo t('minimum'); ?></th><th scope="col"><?php echo t('maximum'); ?></th><th scope="col"><?php echo t('average'); ?></th></tr></thead><tbody id="righe"></tbody></table></div>

@@ -28,6 +28,7 @@ include __DIR__ . '/head.php';
   </section>
 
   <div class="stringhe" id="stringhe"></div>
+  <p class="tenue nota" id="nota-energia"><?php echo t('strings_calc'); ?></p>
 
   <div class="griglia">
     <section>

@@ -69,7 +69,32 @@ async function leggiGiorno(g) {
       energia.push([m, e * j.factor]); prec = i;
     });
   }
-  return { P, media, energia, tot: energia.length ? energia[energia.length - 1][1] : 0, n, da: j.t[0], a: j.t[n - 1] };
+  const tot = energia.length ? energia[energia.length - 1][1] : 0;
+  return { P, media, energia, tot, stringhe: ripartisci([1, 2, 3, 4].map(i => area(P['I' + i + 'P'])), tot), n, da: j.t[0], a: j.t[n - 1] };
+}
+/* ---------- Energia delle stringhe ----------
+ * L'inverter conta solo il totale: si divide in proporzione alla potenza di ogni stringa,
+ * sommata nel tempo. Stesso calcolo di scripts/strings.php */
+function area(p) {
+  if (!p || !p.length) return null;
+  let e = 0;
+  for (let i = 1; i < p.length; i++) { const d = p[i][0] - p[i - 1][0]; if (d > 0 && d <= 30) e += (Math.max(0, p[i][1]) + Math.max(0, p[i - 1][1])) / 2 * d / 60000; }
+  return e;
+}
+/* e: energia calcolata di ogni stringa, null se manca. null se non si può dividere il totale */
+function ripartisci(e, tot) {
+  const s = e.reduce((a, b) => a + (b || 0), 0);
+  return e.every(x => x === null) || (tot > 0 && !(s > 0)) ? null : e.map(x => x === null ? null : s > 0 ? x / s * tot : 0);
+}
+/* Tabella: energia, quota e, se richiesta, resa per ogni stringa */
+function tabellaStringhe(id, e, resa) {
+  const tot = e.reduce((a, b) => a + (b || 0), 0), st = [1, 2, 3, 4].filter(i => e[i - 1] !== null && (e[i - 1] > 0 || uno.strings.some(s => s.i === i))), dec = tot < 1000 ? 1 : 0;
+  const di = i => (uno.strings.find(s => s.i === i) || {}).kwp;
+  resa = resa && st.some(di);
+  $(id).innerHTML = `<thead><tr><th></th><th scope="col">kWh</th><th scope="col">${html(t('share'))}</th>${resa ? '<th scope="col">kWh/kWp</th>' : ''}</tr></thead><tbody>${st.map(i => {
+    const v = e[i - 1], q = tot ? v / tot * 100 : 0;
+    return `<tr><th scope="row"><i class="s${i}-c"></i>${html(t('string', { i }))}</th><td>${f(v, tot < 10 ? 2 : dec)}</td><td class="quota"><span><b class="s${i}-c" style="width:${q.toFixed(1)}%"></b></span>${f(q)}%</td>${resa ? `<td>${di(i) ? f(v / di(i), v / di(i) < 20 ? 2 : 0) : '–'}</td>` : ''}</tr>`;
+  }).join('')}</tbody>`;
 }
 /* Ripete senza sovrapporsi e si ferma quando la pagina non è visibile */
 function ripeti(fn, ogni) {
@@ -279,5 +304,5 @@ function scelta(attributo, fn) {
   b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); fn(x.dataset[attributo]); }));
 }
 
-return { C, GIORNO, $, V, t, html, scrivi, f, due, data, iso, hhmm, minuti, inizio, oggi, adesso, nomeGiorno, scelti, uno, tutti, kwpDi, kwp, pagina, leggi, leggiDati, leggiGiorno, ripeti, giorniProduzione, orariSole, mostraStato, leggiLive, potenza, rendimento, riga, scala, tela, monta, vuoto, fumetto, linee, colonne, avvia, alRidimensionamento, scelta };
+return { C, GIORNO, $, V, t, html, scrivi, f, due, data, iso, hhmm, minuti, inizio, oggi, adesso, nomeGiorno, scelti, uno, tutti, kwpDi, kwp, pagina, leggi, leggiDati, leggiGiorno, ripartisci, tabellaStringhe, ripeti, giorniProduzione, orariSole, mostraStato, leggiLive, potenza, rendimento, riga, scala, tela, monta, vuoto, fumetto, linee, colonne, avvia, alRidimensionamento, scelta };
 })();

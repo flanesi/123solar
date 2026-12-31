@@ -13,9 +13,9 @@ $('stringhe').innerHTML = STR.map((s, i) => `<section class="stringa">
   <p class="num"><span id="s${i}-w">–</span> <small>W</small></p>
   <div class="barra"><i class="s${s.i}-c" id="s${i}-barra"></i></div>
   <p class="tenue" id="s${i}-pc">&nbsp;</p>
-  <dl><div><dt>${html(t('voltage'))}</dt><dd id="s${i}-v">–</dd></div><div><dt>${html(t('current'))}</dt><dd id="s${i}-a">–</dd></div><div><dt id="s${i}-et">${html(t('max_on', { d: t('today').toLowerCase() }))}</dt><dd id="s${i}-max">–</dd></div></dl>
+  <dl><div><dt>${html(t('voltage'))}</dt><dd id="s${i}-v">–</dd></div><div><dt>${html(t('current'))}</dt><dd id="s${i}-a">–</dd></div><div><dt id="s${i}-et">${html(t('max_on', { d: t('today').toLowerCase() }))}</dt><dd id="s${i}-max">–</dd></div><div><dt id="s${i}-eg">${html(t('energy_on', { d: t('today').toLowerCase() }))}</dt><dd id="s${i}-e">–</dd></div></dl>
 </section>`).join('');
-$('stringhe').style.setProperty('--n', STR.length); $('stringhe').hidden = !STR.length;
+$('stringhe').style.setProperty('--n', STR.length); $('stringhe').hidden = !STR.length; $('nota-energia').hidden = STR.length < 2;
 $('legenda').innerHTML = STR.map((s, i) => `<span><i class="s${s.i}"></i><b id="leg${i}"></b></span>`).join('');
 STR.forEach((s, i) => {
   scrivi(`s${i}-nome`, nome(s)); scrivi(`leg${i}`, nome(s));
@@ -104,6 +104,11 @@ async function aggiornaStoria() {
     const j = await leggiGiorno(S.g);
     S.storia = STR.map(s => ((j && j.P['I' + s.i + 'P']) || []).map(x => [x[0], Math.max(0, x[1])]));
     S.errore = false;
+    STR.forEach((s, i) => {
+      const e = j && j.stringhe && j.stringhe[s.i - 1];
+      scrivi(`s${i}-eg`, t('energy_on', { d: inFrase(nomeGiorno(S.g)) }));
+      scrivi(`s${i}-e`, e === null || e === undefined ? '–' : f(e, e < 10 ? 2 : 1) + ' kWh');
+    });
     S.storia.forEach((q, i) => {
       if (!q.length) return;
       const m = q.reduce((a, b) => b[1] > a[1] ? b : a);

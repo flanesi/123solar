@@ -3,7 +3,7 @@
  * Il giorno mostrato sta nell'indirizzo (#2026-08-10). */
 (function () {
 'use strict';
-const { GIORNO, $, t, html, scrivi, f, data, iso, hhmm, inizio, oggi, uno, kwp, leggi, leggiGiorno, ripeti, tela, monta, fumetto, avvia, alRidimensionamento } = UI;
+const { GIORNO, $, t, html, scrivi, f, data, iso, hhmm, inizio, oggi, uno, kwp, leggi, leggiGiorno, tabellaStringhe, ripeti, tela, monta, fumetto, avvia, alRidimensionamento } = UI;
 const BUCO = 30; // minuti senza letture oltre i quali la linea si interrompe
 const MEMORIA = '123solar-measures', INIZIALE = ['media', 'energia'];
 const ampliamento = Date.parse(uno.history[uno.history.length - 1].from);
@@ -34,7 +34,7 @@ try { const m = JSON.parse(localStorage.getItem(MEMORIA)); if (Array.isArray(m))
 /* ---------- Lettura ---------- */
 function prepara(j, g) {
   if (!j) return null;
-  const D = { ...j.P, media: j.media, energia: j.energia, tot: j.tot, n: j.n, da: j.da, a: j.a };
+  const D = { ...j.P, media: j.media, energia: j.energia, tot: j.tot, stringhe: j.stringhe, n: j.n, da: j.da, a: j.a };
   D.EFF = (D.EFF || []).filter(p => p[1] > 0 && p[1] <= 100); // a bassa potenza l'inverter può indicare valori impossibili
   D.perf = D.media.map(p => [p[0], p[1] / kwp(g)]);
   uno.strings.forEach(s => { if (s.kwp && g >= ampliamento) D['I' + s.i + 'K'] = (D['I' + s.i + 'P'] || []).map(p => [p[0], p[1] / s.kwp]); });
@@ -76,6 +76,8 @@ function mostra() {
   const m = D && D.uscita.length ? D.uscita.reduce((a, b) => b[1] > a[1] ? b : a) : null;
   scrivi('massimo', m ? f(m[1]) : n); scrivi('ora-massimo', m && m[1] > 0 ? t('at', { h: hhmm(m[0]) }) : ' ');
   scrivi('letture', D ? f(D.n) : n); scrivi('orario', D ? t('from_to', { a: hhmm(D.da), b: hhmm(D.a) }) : ' ');
+  $('blocco-stringhe').hidden = !D || !D.stringhe || uno.strings.length < 2;
+  if (!$('blocco-stringhe').hidden) tabellaStringhe('stringhe', D.stringhe, S.g >= ampliamento);
   // Le misure assenti in questo giorno non si propongono
   G.forEach(x => { $('c-' + x.id).closest('label').hidden = !!D && !ha(D, x); });
   document.querySelectorAll('#gruppi fieldset').forEach(e => { e.hidden = !e.querySelector('label:not([hidden])'); });

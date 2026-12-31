@@ -33,6 +33,13 @@ include __DIR__ . '/head.php';
     <p class="tenue" id="aiuto">&nbsp;</p>
   </section>
 
+  <section class="blocco" id="blocco-stringhe" hidden>
+    <h2><?php echo t('strings_energy'); ?></h2>
+    <p class="tenue" id="periodo-stringhe" role="status"></p>
+    <div class="scorri"><table class="per-stringa" id="stringhe"></table></div>
+    <p class="tenue"><?php echo t('strings_calc'); ?></p>
+  </section>
+
   <section class="blocco">
     <div class="titolo"><h2><?php echo t('month_by_month'); ?> (<span class="u">kWh</span>)</h2><p class="tenue"><?php echo t('color_note'); ?></p></div>
     <div class="scorri" tabindex="0" role="region" aria-label="<?php echo t('month_by_month'); ?>"><table class="mesi" id="mesi"></table></div>

@@ -25,6 +25,7 @@ if ($SERVICE) {
 }
 
 include 'loadcfg.php';
+include 'strings.php';
 if ($SERVICE) {
 	$now = date($DATEFORMAT . ' H:i:s');
 	for ($i = 1; $i <= $NUMINV; $i++) {
@@ -358,6 +359,7 @@ while (true) { // To infinity ... and beyond!
 							fclose($file2);
 						}
 					}
+					stringssave($INVTDIR); // before the purge of the details
 					if ($KEEPDDAYS != 0) {
 						if ($xdays > $KEEPDDAYS) {
 							$i = 0;

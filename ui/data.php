@@ -4,6 +4,7 @@
  *
  * Modern interface: what the programs/ directory does not give.
  * ?get=day&inv=1&date=20260810	every measure of a day, only those that the inverter records
+ * ?get=strings&inv=1&year=2026	kWh of the strings in each day, see scripts/strings.php
  * ?get=info&inv=1		plant, inverter, software and events
  *
  * @package default
@@ -72,6 +73,36 @@ if ($get == 'day') {
 	}
 	$ret['factor'] = (float) ${'CORRECTFACTOR' . $INV};
 	$ret['passo']  = (float) ${'PASSO' . $INV};
+}
+
+if ($get == 'strings') {
+	include "$ROOT/config/memory.php";
+	include "$ROOT/scripts/strings.php";
+	$year  = isset($_GET['year']) && is_string($_GET['year']) && preg_match('/^\d{4}$/D', $_GET['year']) ? $_GET['year'] : date('Y');
+	$days  = stringsread("$ROOT/data/invt$INV/production/strings$year.csv");
+	$cache = "$TMPFS/123s_strings_" . md5($ROOT) . "_{$INV}_$year.csv"; // what the logger has not kept yet
+	$days += stringsread($cache);
+	$start = microtime(true);
+	$new   = '';
+	$more  = false;
+	foreach (glob("$ROOT/data/invt$INV/csv/$year*.csv") as $file) {
+		$date = basename($file, '.csv');
+		if (isset($days[$date]) || !preg_match('/^\d{8}$/', $date)) {
+			continue;
+		}
+		if (microtime(true) - $start > 3) { // a small computer needs time: the page asks again
+			$more = true;
+			break;
+		}
+		$days[$date] = stringsday($file);
+		if ($date < date('Ymd')) {
+			$new .= stringsline($date, $days[$date]);
+		}
+	}
+	if ($new != '') {
+		@file_put_contents($cache, $new, FILE_APPEND | LOCK_EX);
+	}
+	$ret = array('days' => (object) $days, 'more' => $more);
 }
 
 if ($get == 'info') {

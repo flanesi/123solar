@@ -3,7 +3,7 @@
  * sta nell'indirizzo (#2026 oppure #2026-08), così funziona il tasto Indietro. */
 (function () {
 'use strict';
-const { $, t, html, scrivi, f, due, data, iso, oggi, scelti, kwp, pagina, leggi, ripeti, giorniProduzione, vuoto, colonne, avvia, alRidimensionamento, scelta } = UI;
+const { $, t, html, scrivi, f, due, data, iso, oggi, scelti, uno, tutti, kwp, pagina, leggi, leggiDati, ripartisci, tabellaStringhe, ripeti, giorniProduzione, vuoto, colonne, avvia, alRidimensionamento, scelta } = UI;
 const S = { anni: null, primo: 0, unita: 'kwh', vista: { anno: null, mese: null }, errore: false };
 
 const maiuscola = s => s[0].toUpperCase() + s.slice(1);
@@ -106,6 +106,39 @@ function disegna() {
   $('legenda').hidden = !rif; if (rif) scrivi('leg-rif', t('same_month', { y: a - 1 }));
   scrivi('aiuto', t(a === null ? 'pick_year' : m === null ? 'pick_month' : matchMedia('(pointer: coarse)').matches ? 'touch_day' : 'pick_day'));
   colonne('g-storico', voci, { ...o, media });
+  mostraStringhe(giorni);
+}
+
+/* ---------- Energia delle stringhe ----------
+ * Un anno alla volta, solo quando serve: la prima volta il calcolo può richiedere tempo */
+const STR = { anni: {}, attesa: false }, ampliamento = Date.parse(uno.history[uno.history.length - 1].from);
+function mostraStringhe(giorni) {
+  if (tutti || uno.strings.length < 2) return;
+  S.giorni = giorni;
+  const anni = [...new Set(giorni.map(x => new Date(x.g).getUTCFullYear()))], manca = anni.reverse().find(a => !STR.anni[a] || !STR.anni[a].fine);
+  if (manca !== undefined) leggiStringhe(manca);
+  const e = [null, null, null, null], noti = giorni.filter(x => {
+    const d = STR.anni[new Date(x.g).getUTCFullYear()], v = d && d.giorni[iso(x.g).replace(/-/g, '')], p = v && ripartisci(v, x.k);
+    if (p) p.forEach((k, i) => { if (k !== null) e[i] = (e[i] || 0) + k; });
+    return p;
+  });
+  $('blocco-stringhe').hidden = manca === undefined && !noti.length;
+  $('stringhe').hidden = !noti.length;
+  if (noti.length) tabellaStringhe('stringhe', e, noti[0].g >= ampliamento);
+  const lungo = g => data(g, { day: 'numeric', month: 'long', year: 'numeric' }), prodotti = giorni.filter(x => x.k > 0).length, coperti = noti.filter(x => x.k > 0).length;
+  scrivi('periodo-stringhe', manca !== undefined ? t(STR.errore ? 'no_data_retry' : 'loading') : noti.length && coperti < prodotti ? t('strings_part', { a: lungo(noti[0].g), b: lungo(noti[noti.length - 1].g), n: noti.length, m: giorni.length }) : '');
+}
+async function leggiStringhe(anno) {
+  if (STR.attesa) return;
+  STR.attesa = true;
+  try {
+    const j = await leggiDati('strings', '&year=' + anno);
+    const n = Object.keys(j.days).length, prima = STR.anni[anno] ? STR.anni[anno].n : -1; // se non avanza non si insiste
+    STR.anni[anno] = { giorni: j.days, n, fine: !j.more || n <= prima }; STR.errore = false;
+  } catch (x) { console.warn(x); STR.errore = true; }
+  STR.attesa = false;
+  if (!STR.errore) mostraStringhe(S.giorni);
+  else scrivi('periodo-stringhe', t('no_data_retry'));
 }
 
 /* ---------- Tabella mese per mese ---------- */
@@ -127,6 +160,7 @@ async function aggiorna() {
   try {
     const j = await leggi('programproduction');
     if (!prepara(j)) return vuoto('g-storico', t('no_records'));
+    const a = STR.anni[new Date(oggi()).getUTCFullYear()]; if (a) a.fine = false; // la giornata in corso cresce
     S.errore = false; mostra();
   } catch (e) { S.errore = true; if (!S.anni) disegna(); throw e; }
 }
