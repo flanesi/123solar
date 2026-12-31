@@ -282,7 +282,7 @@ function avvia() {
   const solo = ['dashboard', 'detailed', 'info'].includes(C.page); // pagine di un solo inverter
   const lista = inv ? `<select id="quale-inverter" aria-label="${html(t('inverter'))}">${solo ? '' : `<option value="0">${html(t('all_inverters'))}</option>`}${C.inverters.map(i => `<option value="${i.n}">${html(i.name)}</option>`).join('')}</select>` : '';
   $('menu').innerHTML = `<div class="marca"><strong id="titolo"></strong><span id="impianto"></span></div>${VOCI.map(voce).join('')}<details class="altro" id="altro"><summary>${html(t('more'))}</summary><div>${ALTRE.map(voce).join('')}${fuori(C.metern, 'metern')}<span class="stacco"></span>${fuori(C.home, 'server_home')}${fuori('../admin/', 'admin')}${fuori('../index.php?ui=classic', 'classic')}</div></details>`;
-  scrivi('titolo', C.title); scrivi('impianto', t('plant_of', { k: f(C.inverters.reduce((s, i) => s + kwpDi(i, oggi()), 0), 1) }));
+  scrivi('titolo', C.title); scrivi('impianto', C.subtitle || t('plant_of', { k: f(C.inverters.reduce((s, i) => s + kwpDi(i, oggi()), 0), 1) }));
   if (inv) { const d = document.createElement('div'); d.className = 'quale'; d.innerHTML = lista; document.querySelector('main').prepend(d); $('quale-inverter').value = C.inverter; $('quale-inverter').onchange = e => { location.href = pagina(C.page, location.hash, +e.target.value); }; }
   const altro = $('altro'), stretto = matchMedia('(max-width: 860px)');
   const adatta = () => { altro.open = !stretto.matches; };

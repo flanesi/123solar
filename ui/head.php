@@ -20,6 +20,7 @@ for ($i = 1; $i <= $NUMINV; $i++) {
 }
 $cfg  = array(
 	'title' => plain($TITLE),
+	'subtitle' => plain(strip_tags($SUBTITLE)),
 	'page' => $PAGE,
 	'inverter' => $INV,
 	'inverters' => $inverters,
