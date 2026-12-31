@@ -5,21 +5,8 @@
  * @package default
  */
 
-
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>meterN Debug</title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-<tr><td>
-<?php
 include 'secure.php';
+admintop('help', rtrim(tr('Files permissions :'), ' :'));
 $CURDIR = dirname(dirname(__FILE__));
 $whoami = exec('whoami');
 $whoamig = exec("groups $whoami");
@@ -67,7 +54,6 @@ if ($ret>0) {
 
 ?>
 <div align=center><br><INPUT TYPE='button' onClick="location.href='help.php'" value='<?php echo tr('Back'); ?>'></div>
-</tr></td>
-</table>
-</body>
-</html>
+<?php
+adminbottom();
+?>

@@ -10,22 +10,14 @@ define('checkaccess', TRUE);
 include '../config/config_main.php';
 include '../scripts/links.php';
 include '../scripts/adminlang.php';
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title><?php echo tr('123Solar Administration'); ?></title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-<?php
+include 'layout.php';
+ob_start();
+admintop('', tr('123Solar Administration'), false);
 echo "<script src='$JSjquery'></script>
 ";
 ?>
 <script type="text/javascript" src="../js/strength/strength.js"></script>
 <link rel="stylesheet" type="text/css" href="../js/strength/strength.css">
-</head>
-<body>
 <script>
 $(document).ready(function($) {
 
@@ -38,18 +30,6 @@ $('#myPassword').strength({
         });
 });
 </script>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-  <tr bgcolor="#FFFFFF" height="80">
-  <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
-  <td class="cadretopright" width="128" align="right">&nbsp;</td>
-  </tr>
-  <tr bgcolor="#CCCC66">
-<td align=right COLSPAN="3" class="cadre" height="10">&nbsp;
-</td></tr>
-<tr valign="top">
-    <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
-<!-- #BeginEditable "mainbox" -->
 <?php
 $CURDIR      = dirname(dirname(__FILE__));
 $processuser = posix_getpwuid(posix_geteuid());
@@ -57,29 +37,22 @@ $user        = $processuser['name'];
 if (strstr($CURDIR, '_INSTALL')) {
 	echo tr('{1} is an install directory !', $CURDIR);
 } else if (!file_exists('../config/.htpasswd') && empty($_POST['login']) && empty($_POST['newpwd'])) {
-	echo "<br><div align=center>
-	<b>" . tr('Thanks for using 123Solar !') . "</b><br><br>
-<table border=0 align='center' width='50%'>
-<tr><td>
-" . tr('The application is running on top of a webserver, this folder must be owned by {1} user:', $user) . " <b>chown -R $user:$user $CURDIR/</b><br><br>
-" . tr('You should also grant the access to communication(s) application(s) and peripherals port(s).') . "<br><br>
-" . tr('Next, define a login and password :') . "<br>
-<br>
-</td></tr></table>
-<form action='index.php' method='post'>
-<table border=0 align='center' width='50%'>
-<tr><td valign='top' align='right'>" . tr('Login:') . "</td><td align='left'><input type='text' name='login' value='admin'></td></tr>
-<tr><td valign='top' align='right'>" . tr('Password:') . "</td><td align='left'><input id='myPassword' type='password' name='newpwd' value=''></td></tr>
-<tr><td align=left colspan=2>
-<br>" . tr('By clicking \'OK\', you explicitly agree with softwares, libraries and content licenses included in this package.') . "
-<br><br>" . tr('123Solar is released under the GNU GPLv3 license (General Public License).') . "
-" . tr('This license allows you to freely integrate this library in your applications, modify the code and redistribute it in bundled packages as long as your application is also distributed with the GPL license.') . "<br>
-<br>" . tr('The GPLv3 license description can be found at') . " <a href='http://www.gnu.org/licenses/gpl.html'>http://www.gnu.org/licenses/gpl.html</a> <br>
-<br>" . tr('Highcharts, the javascript charting library is free for non-commercial use only.') . " <a href='http://highcharts.com'>http://highcharts.com</a><br>
-</tr>
-</td>
-<tr><td align=center colspan=2><br><input type='submit' value='OK'> <input type='button' onClick=\"location.href='http://www.wikipedia.org'\" value='" . tr('Cancel') . "'></td>
-</tr></table>
+	echo "<div class='lettura'>
+<p><b>" . tr('Thanks for using 123Solar !') . "</b></p>
+<p>" . tr('The application is running on top of a webserver, this folder must be owned by {1} user:', $user) . " <code>chown -R $user:$user $CURDIR/</code></p>
+<p>" . tr('You should also grant the access to communication(s) application(s) and peripherals port(s).') . "</p>
+<p>" . tr('Next, define a login and password :') . "</p>
+</div>
+<form action='index.php' method='post' class='accesso'>
+<p><label for='login'>" . tr('Login:') . "</label><input type='text' id='login' name='login' value='admin' autocomplete='username'></p>
+<p><label for='myPassword'>" . tr('Password:') . "</label><input id='myPassword' type='password' name='newpwd' value='' autocomplete='new-password'></p>
+<div class='lettura tenue'>
+<p>" . tr('By clicking \'OK\', you explicitly agree with softwares, libraries and content licenses included in this package.') . "</p>
+<p>" . tr('123Solar is released under the GNU GPLv3 license (General Public License).') . " " . tr('This license allows you to freely integrate this library in your applications, modify the code and redistribute it in bundled packages as long as your application is also distributed with the GPL license.') . "</p>
+<p>" . tr('The GPLv3 license description can be found at') . " <a href='http://www.gnu.org/licenses/gpl.html'>http://www.gnu.org/licenses/gpl.html</a></p>
+<p>" . tr('Highcharts, the javascript charting library is free for non-commercial use only.') . " <a href='http://highcharts.com'>http://highcharts.com</a></p>
+</div>
+<div><input type='button' onClick=\"location.href='http://www.wikipedia.org'\" value='" . tr('Cancel') . "'><input type='submit' value='OK'></div>
 </form>
 ";
 } elseif (!file_exists('../config/.htpasswd') && !empty($_POST['login']) && !empty($_POST['newpwd'])) {
@@ -119,12 +92,5 @@ if (strstr($CURDIR, '_INSTALL')) {
 } elseif (isset($_SERVER["PHP_AUTH_USER"])) {
 	header('Location: admin.php');
 }
+adminbottom();
 ?>
-<br>
-<br>
-          <!-- #EndEditable -->
-          </td>
-          </tr>
-</table>
-</body>
-</html>

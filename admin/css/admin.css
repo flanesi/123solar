@@ -1,0 +1,77 @@
+/* Administration: forms and messages. Colors, menu and base are in ui/css/style.css */
+.admin { max-width: 1240px; }
+.admin h1 { font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 18px; }
+.admin a { color: #1c6b45; }
+.admin hr, .admin > br, .admin form > br { display: none; }
+.admin fieldset { border: 0; padding: 0; min-width: 0; width: 100% !important; }
+.admin legend { font-size: 18px; font-weight: 600; padding: 0; margin-bottom: 14px; }
+.admin legend b, .admin legend { font-weight: 600; }
+.admin p, .admin > div { margin-bottom: 14px; }
+.admin img { vertical-align: middle; }
+.admin [align=center], .admin [align=right] { text-align: left; }
+.admin font[color='#8B0000'] { color: #a3300f; } .admin font[color='#228B22'] { color: #1c6b45; }
+.admin font[size] { font-size: 14px; color: var(--tenue); }
+
+/* Fields: every table of a form is a section, the first row is its title */
+.admin label { display: block; font-size: 14px; color: var(--tenue); margin-bottom: 4px; }
+.admin label::first-letter { text-transform: uppercase; }
+.admin input, .admin select, .admin textarea, .admin button { font: inherit; }
+.admin input:not([type=checkbox], [type=radio], [type=submit], [type=button], [type=hidden]), .admin select, .admin textarea {
+  color: inherit; background: #fff; border: 1px solid #a9b7ad; border-radius: 6px; padding: 7px 10px; min-height: 40px; max-width: 100%; }
+.admin input[type=number] { width: 118px !important; }
+.admin input[type=text][style*=width] { width: 130px !important; }
+.admin td > select { min-width: 118px; }
+.admin input:disabled { background: #e8ece7; color: #7a8880; }
+.admin textarea { font-family: Consolas, ui-monospace, monospace; font-size: 14px; }
+.admin input[type=checkbox] { width: 19px; height: 19px; accent-color: var(--verde); vertical-align: middle; margin: 0 6px 0 0; }
+.admin form table:not(.tabella), .admin form table:not(.tabella) > tbody { display: contents; }
+.admin form table:not(.tabella) tr { display: contents; }
+.admin form fieldset, .admin form:has(> table) { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px 28px; align-items: end; }
+.admin legend, .admin .scorre, .admin form > table + div, .admin form > p { grid-column: 1 / -1; }
+.admin form table:not(.tabella) td { display: block; padding: 0; border: 0; text-align: left; font-size: 15px; min-width: 0; }
+.admin form table:not(.tabella) td[colspan] { grid-column: 1 / -1; border-top: 1px solid var(--linea); padding-top: 20px; margin-top: 10px; }
+.admin td[colspan] > b { font-size: 17px; font-weight: 600; }
+.admin form table:not(.tabella) td.largo { grid-column: span 2; }
+.admin td.largo > input, .admin td.largo > textarea { width: 100%; }
+.admin td.largo > input[type=number] { width: 118px; }
+
+/* Buttons */
+.admin button, .admin input[type=submit], .admin input[type=button] { min-height: 40px; padding: 8px 18px; border: 1px solid #a9b7ad; border-radius: 6px; background: #fff; color: var(--testo); cursor: pointer; white-space: normal; }
+.admin button:hover, .admin input[type=button]:hover { background: #eaefe9; }
+.admin input[type=submit], .admin button.primario { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
+.admin input[type=submit]:hover, .admin button.primario:hover { background: var(--verde2); }
+.admin form > div:last-of-type { margin-top: 10px; display: flex; gap: 10px; flex-direction: row-reverse; justify-content: flex-end; font-size: 0; }
+.admin form > div:last-of-type > * { font-size: 15px; } .admin form > div:last-of-type > br { display: none; }
+.admin form:has(fieldset) > div:last-of-type { position: sticky; bottom: 0; background: var(--fondo); border-top: 1px solid var(--linea); padding: 14px 0; margin-top: 26px; z-index: 1; }
+
+/* First access */
+.lettura { max-width: 720px; } .admin form.accesso > div.lettura { display: block; }
+.accesso input:not([type=submit], [type=button]) { width: 280px; }
+.admin code { background: #e8ece7; border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+/* Status page */
+.admin .stato { margin-bottom: 14px; font-size: 18px; }
+.voci { list-style: none; padding: 0; margin: 30px 0; border-top: 1px solid var(--linea); max-width: 620px; }
+.voci a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--linea); text-decoration: none; font-weight: 600; }
+.voci a:hover { background: #eaefe9; }
+
+/* Lists and diagnostics */
+.admin .quale { margin-bottom: 22px; font-size: 15px; } .admin form > div.quale, .admin form:has(.quale) > div.quale { display: block; position: static; border: 0; padding: 0; }
+.quale label { display: inline; margin-right: 8px; }
+.scorre { overflow-x: auto; }
+.admin .tabella input[type=text] { min-width: 110px; width: auto; }
+.tabella td { text-align: left; padding: 8px 14px 8px 0; white-space: nowrap; } .tabella tr:first-child td { color: var(--tenue); font-size: 14px; }
+.sezioni, .sezioni tbody, .sezioni tr { display: block; }
+.sezioni td { display: block; text-align: left; padding: 16px 0; font-size: 15px; overflow-wrap: anywhere; border-bottom: 1px solid var(--linea); }
+.sezioni textarea { width: 100%; background: #fff !important; }
+.admin table[width='40%'] { width: auto; } .admin table[width='40%'] td { text-align: left; padding: 5px 26px 5px 0; }
+.admin table[width='50%'] { width: 100%; max-width: 720px; }
+
+@media (max-width: 860px) { .admin form:has(fieldset) > div:last-of-type { bottom: calc(60px + env(safe-area-inset-bottom)); } }
+@media (max-width: 600px) {
+  .admin form fieldset, .admin form:has(> table) { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .admin form table:not(.tabella) td.largo, .admin form table:not(.tabella) td:has(> input[size='42']) { grid-column: 1 / -1; }
+  .admin input[type=text], .admin input[type=email], .admin select { width: 100%; }
+  .admin form:has(fieldset) > div:last-of-type { position: static; }
+  .menu:not(:has(.altro)) { display: none; }
+}

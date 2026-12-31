@@ -9,30 +9,7 @@
 include 'secure.php';
 include '../scripts/version.php';
 include '../config/config_pvoutput.php';
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title><?php echo tr('123Solar Administration'); ?></title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-  <tr bgcolor="#FFFFFF" height="80">
-  <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
-  <td class="cadretopright" width="128" align="right"></td>
-  </tr>
-  <tr bgcolor="#CCCC66">
-<td align=right COLSPAN="3" class="cadre" height="10">
-&nbsp;
-</td></tr>
-<tr valign="top">
-    <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
-<!-- #BeginEditable "mainbox" -->
-<?php
+admintop('admin_pvo', tr('PVoutput configuration'));
 if (!empty($_POST['NUMPVO2']) && is_numeric($_POST['NUMPVO2'])) {
 	$NUMPVO2 = $_POST['NUMPVO2'];
 } else {
@@ -167,13 +144,5 @@ if(!defined('checkaccess')){die('Direct access not permitted');}
 </div>
 ";
 }
-
+adminbottom();
 ?>
-<br>
-<br>
-<!-- #EndEditable -->
-          </td>
-          </tr>
-</table>
-</body>
-</html>

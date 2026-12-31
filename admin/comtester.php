@@ -5,21 +5,8 @@
  * @package default
  */
 
-
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>comtester</title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-<tr><td>
-<?php
 include 'secure.php';
+admintop('help', tr('Enhanced com. tester'));
 include 'whitelistprotocols.php';
 include 'checkcom.php';
 date_default_timezone_set($DTZ);
@@ -71,11 +58,8 @@ if (!checkcom($PORTx) || !checkcom($ADRx) || !checkcom($COMOPTIONx)) {
 }
 
 echo "<br>
-<div align=center><b>" . tr('Test your com app reliability hence you can adjust the parameters') . "</b><br></div>
-<br>
-<table border=1 cellspacing=0 cellpadding=5 width='80%' align='center'>
-<tr><td>
-<form method='POST' action='comtester.php'><select name='invtnum' onchange='this.form.submit()'>";
+<p class='tenue'>" . tr('Test your com app reliability hence you can adjust the parameters') . "</p>
+<form method='POST' action='comtester.php' class='quale'><select name='invtnum' onchange='this.form.submit()'>";
 for ($i = 1; $i <= $NUMINV; $i++) {
 	include "../config/config_invt$i.php";
 	if ($invtnum == $i) {
@@ -88,20 +72,19 @@ for ($i = 1; $i <= $NUMINV; $i++) {
 echo '</select>';
 
 echo " <b> " . tr('{1} protocol', ${'PROTOCOL' . $invtnum}) . "</b></form>
-</td>
-<td>
 <form method='POST' action='comtester.php'>
- <select name='PHASEx'>";
+<table>
+<tr><td><label>" . tr('phase') . "</label> <select name='PHASEx'>";
 if ($PHASEx == 'true') {
 	echo "<option value='false'>" . tr('Single') . "</option><option SELECTED value='true'>" . tr('Three') . "</option>";
 } else {
 	echo "<option SELECTED value='false'>" . tr('Single') . "</option><option value='true'>" . tr('Three') . "</option>";
 }
 echo "
-</select> " . tr('phase') . "</td>
-<td>" . tr('Port') . " <input type='text' name='PORTx' size=10' value=\"$PORTx\"></td>
-<td>" . tr('RS485 | IP adress :') . " <input type='text' name='ADRx' value=\"$ADRx\" style='width:80px'></td>
-<td>" . tr('Communication options :') . " <input type='text' name='COMOPTIONx' value=\"$COMOPTIONx\" size=10></td>
+</select></td>
+<td><label>" . tr('Port') . "</label> <input type='text' name='PORTx' size=10 value=\"$PORTx\"></td>
+<td><label>" . tr('RS485 | IP adress') . "</label> <input type='text' name='ADRx' value=\"$ADRx\" style='width:80px'></td>
+<td><label>" . tr('Communication options') . "</label> <input type='text' name='COMOPTIONx' value=\"$COMOPTIONx\" size=10></td>
 </tr></table>
 <div align=center><br><INPUT TYPE='button' onClick=\"location.href='help.php'\" value='" . tr('Back') . "'>&nbsp;<button type='submit' name='bntsubmit' value='Test communication' ";
 if (file_exists('../scripts/123solar.pid')) {
@@ -167,9 +150,5 @@ if ($bntsubmit == 'Test communication') {
 		echo "<br><font color='#8B0000'>" . tr('Errors while testing : {1}', $CMD_POOLING) . "</font>";
 	}
 }
+adminbottom();
 ?>
-
-</tr></td>
-</table>
-</body>
-</html>

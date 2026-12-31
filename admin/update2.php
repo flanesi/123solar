@@ -8,19 +8,8 @@
 
 include 'secure.php';
 set_time_limit(0);
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-<title>123Solar Updater</title>
-</head>
-<body>
-<br>
-<table width="80%" border=0 cellspacing=0 cellpadding=0 align="center">
-<tr><td>
-<?php
+ob_start();
+admintop('update', tr('Updates'));
 if (!empty($_POST['bntsubmit']) && is_string($_POST['bntsubmit'])) {
 	$bntsubmit = htmlspecialchars($_POST['bntsubmit'], ENT_QUOTES, 'UTF-8');
 } else {
@@ -67,8 +56,5 @@ if (!$error) {
 } else {
 	echo "<br><br><INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='" . tr('Go back to admin') . "'>";
 }
+adminbottom();
 ?>
-</td></tr>
-</table>
-</body>
-</html>

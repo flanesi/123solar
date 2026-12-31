@@ -7,14 +7,8 @@
 
 
 include 'secure.php';
+admintop('admin_invt', tr('Inverter(s) configuration'));
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title><?php echo tr('123Solar Administration'); ?></title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 <script>
     function recalculateSum()
     {
@@ -33,21 +27,6 @@ include 'secure.php';
     document.getElementById("Sum").innerHTML = num1 + num2 + num3+ num4+ num5+ num6+ num7+ num8+ num9+ num10+ num11+ num12;
     }
 </script>
-</head>
-<body onLoad='recalculateSum()'>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-  <tr bgcolor="#FFFFFF" height="80">
-  <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
-  <td class="cadretopright" width="128" align="right"></td>
-  </tr>
-  <tr bgcolor="#CCCC66">
-<td align=right COLSPAN="3" class="cadre" height="10">
-&nbsp;
-</td></tr>
-<tr valign="top">
-    <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
-<!-- #BeginEditable "mainbox" -->
 <?php
 if (!empty($_POST['invt_num']) && is_numeric($_POST['invt_num'])) {
 	$invt_num = $_POST['invt_num'];
@@ -85,9 +64,8 @@ $adresslist = array(
 
 if ($NUMINV > 1) { //multi
 	echo "
-<table border='0' cellspacing=5 cellpadding=0 width='90%' align='center'><tr><td>
 <form method='POST' action='admin_invt.php'>
-  <div align=left><b>" . tr('Select an inverter') . " </b><select name='invt_num' onchange='this.form.submit()'>
+  <div class='quale'><label>" . tr('Select an inverter') . "</label> <select name='invt_num' onchange='this.form.submit()'>
 ";
 	for ($i = 1; $i <= $NUMINV; $i++) {
 		include "../config/config_invt" . $i . ".php";
@@ -100,7 +78,7 @@ if ($NUMINV > 1) { //multi
 	}
 	echo "
 </select></div>
-</form></td></tr></table>";
+</form>";
 } else {
 	echo '<br>';
 } // multi
@@ -165,29 +143,28 @@ echo "
 <div align=center><form action='admin_invt2.php' method='post'>
 <fieldset style='width:90%;'>
 <legend><b>" . tr('Inverter #{1}', $invt_num) . " </b></legend>
-<div align='left'> " . tr('Short description name') . " <input type='text' name='INVNAMEx' value=\"${'INVNAME'.$invt_num}\" size=10</div><br>
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
+<tr><td><label>" . tr('Short description name') . "</label> <input type='text' name='INVNAMEx' value=\"${'INVNAME'.$invt_num}\" size=10></td></tr>
 <tr><td colspan=5><b>" . tr('Specs :') . " </b></td></tr>
 <tr>
-<td>" . tr('Plant Power') . " <input type='number' name='PLANT_POWERx' value='${'PLANT_POWER'.$invt_num}' min=0 style='width:60px'> Wp</td>
-<td>
-  <select name='PHASEx' title='" . tr('Single/Three phased') . "'>";
+<td><label>" . tr('Plant Power') . "</label> <input type='number' name='PLANT_POWERx' value='${'PLANT_POWER'.$invt_num}' min=0 style='width:60px'> Wp</td>
+<td><label>" . tr('phase') . "</label> <select name='PHASEx' title='" . tr('Single/Three phased') . "'>";
 if ("{${'PHASE' . $invt_num}}") {
 	echo "<option value=''>" . tr('Single') . "</option><option SELECTED value='true'>" . tr('Three') . "</option>";
 } else {
 	echo "<option SELECTED value=''>" . tr('Single') . "</option><option value='true'>" . tr('Three') . "</option>";
 }
 echo "
-</select> " . tr('phase') . "
+</select>
 </td>
-<td>" . tr('Correction factor') . " <input type='text' name='CORRECTFACTORx' value='${'CORRECTFACTOR'.$invt_num}' size=3 min='0' max='2' style='width:60px' title='" . tr('If your inverter production is not equal with another calibrated counter, you may adjust this parameter (If your inverter is 2% too optimist set it to 0.98)') . "'>
-</td>
-<td>
-" . tr('Pass-over value') . " <input type='number' name='PASSOx' value='${'PASSO'.$invt_num}' size=3 min=0 style='width:80px' title='" . tr('Up to where your counter can count until it return to zero') . "'> kWh
-<br>" . tr('Counter offset') . " <input type='text' name='KWHTOFFSETx' value='${'KWHTOFFSET'.$invt_num}' size=3 style='width:80px' title='" . tr('Added to the total counter of the inverter. After replacing an inverter, set it to the last total of the old one minus the first total of the new one') . "'> kWh
+<td><label>" . tr('Correction factor') . "</label> <input type='text' name='CORRECTFACTORx' value='${'CORRECTFACTOR'.$invt_num}' size=3 min='0' max='2' style='width:60px' title='" . tr('If your inverter production is not equal with another calibrated counter, you may adjust this parameter (If your inverter is 2% too optimist set it to 0.98)') . "'>
 </td>
 <td>
-" . tr('Sensor') . " <select name='SRx' title='" . tr('Solar radiation sensor') . "'>";
+<label>" . tr('Pass-over value') . "</label> <input type='number' name='PASSOx' value='${'PASSO'.$invt_num}' size=3 min=0 style='width:80px' title='" . tr('Up to where your counter can count until it return to zero') . "'> kWh</td>
+<td><label>" . tr('Counter offset') . "</label> <input type='text' name='KWHTOFFSETx' value='${'KWHTOFFSET'.$invt_num}' size=3 style='width:80px' title='" . tr('Added to the total counter of the inverter. After replacing an inverter, set it to the last total of the old one minus the first total of the new one') . "'> kWh
+</td>
+<td>
+<label>" . tr('Sensor') . "</label> <select name='SRx' title='" . tr('Solar radiation sensor') . "'>";
 $dir = '../config/sensor/';
 
 if ("{${'SR' . $invt_num}}" == 'no') {
@@ -220,13 +197,13 @@ echo "
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
 <tr><td colspan=5><b>" . tr('Protocol :') . " </b></td></tr>
 <tr>
-<td>" . tr('Port') . " <input type='text' name='PORTx' size=10";
+<td><label>" . tr('Port') . "</label> <input type='text' name='PORTx' size=10";
 if (!in_array("{${'PROTOCOL' . $invt_num}}", $portlist)) {
 	echo " value='' disabled";
 }
 echo " value=\"${'PORT'.$invt_num}\"></td>
 <td>
-" . tr('Protocol') . " <select name='PROTOCOLx' onchange='this.form.submit()'>";
+<label>" . tr('Protocol') . "</label> <select name='PROTOCOLx' onchange='this.form.submit()'>";
 
 $dir    = '../scripts/protocols/';
 $output = glob("$dir*.php");
@@ -249,9 +226,9 @@ echo "
 </select>
 </td><td>";
 if ("{${'PROTOCOL' . $invt_num}}" == '485solar-get' || "{${'PROTOCOL' . $invt_num}}" == 'SBFspot') {
-	echo tr('SMA inverter num. 0-9') . ' ';
+	echo '<label>' . tr('SMA inverter num. 0-9') . '</label> ';
 } else {
-	echo tr('RS485 | IP adress') . ' ';
+	echo '<label>' . tr('RS485 | IP adress') . '</label> ';
 }
 echo "
 <input type='text' name='ADRx' value='${'ADR'.$invt_num}' style='width:80px' title='" . tr('RS485 adress or IP') . "'";
@@ -260,12 +237,10 @@ if (!in_array("{${'PROTOCOL' . $invt_num}}", $adresslist)) {
 }
 echo ">
 </td>
-<td>" . tr('Communication options') . " <input type='text' name='COMOPTIONx' value=\"${'COMOPTION'.$invt_num}\" size=10  title='" . tr('Not available for all protocols : If you got com. errors, please read the manual for more details') . "'></td>
+<td><label>" . tr('Communication options') . "</label> <input type='text' name='COMOPTIONx' value=\"${'COMOPTION'.$invt_num}\" size=10  title='" . tr('Not available for all protocols : If you got com. errors, please read the manual for more details') . "'></td>
 </tr><tr>
 <td>
-" . tr('Sync. inverter time daily') . " ";
-echo "
-<select name='SYNCx' title='" . tr('If available') . "'>";
+<label>" . tr('Sync. inverter time daily') . "</label> <select name='SYNCx' title='" . tr('If available') . "'>";
 if ("{${'SYNC' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -275,8 +250,7 @@ echo "
 </select>
 </td>
 <td>
-" . tr('Log com. errors') . "
-<select name='LOGCOMx' title='" . tr('It will log communication errors in event') . "'>";
+<label>" . tr('Log com. errors') . "</label> <select name='LOGCOMx' title='" . tr('It will log communication errors in event') . "'>";
 if ("{${'LOGCOM' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -286,7 +260,7 @@ echo "
 </select>
 </td>
 <td>
-" . tr('Skip monitoring') . " <select name='SKIPMONITORINGx' title='" . tr('If inverter is down for maintenance') . "'>";
+<label>" . tr('Skip monitoring') . "</label> <select name='SKIPMONITORINGx' title='" . tr('If inverter is down for maintenance') . "'>";
 if ($NUMINV > 1) {
 	if ("{${'SKIPMONITORING' . $invt_num}}") {
 		echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
@@ -310,67 +284,59 @@ echo ">" . tr('Test communication') . "</button>
 <hr>
 <table border='0' cellspacing=5 cellpadding=0 width='100%' align='center'>
 <tr><td colspan=3><b>" . tr('Front page :') . " </b></td></tr>
-<tr><td>" . tr('yAxis Maximum') . " <input type='number' name='YMAXx' value='${'YMAX'.$invt_num}' min=500 style='width:60px'> W</td>
-<td>" . tr('yAxis Tick interval') . " <input type='number' name='YINTERVALx' value='${'YINTERVAL'.$invt_num}' min=200 style='width:60px'> W</td>
-<td></td>
+<tr><td><label>" . tr('yAxis Maximum') . "</label> <input type='number' name='YMAXx' value='${'YMAX'.$invt_num}' min=500 style='width:60px'> W</td>
+<td><label>" . tr('yAxis Tick interval') . "</label> <input type='number' name='YINTERVALx' value='${'YINTERVAL'.$invt_num}' min=200 style='width:60px'> W</td>
 </tr>
 </table>
 <hr>
 <table border='0' cellspacing=5 cellpadding=0 width='100%' align='center'>
-<tr><td><b>" . tr('Info details :') . "</td></tr>
-<tr><td><input type='text' name='PANELS1x' value=\"${'PANELS1'.$invt_num}\" size=60></td><td><input type='text' name='PANELS2x' value=\"${'PANELS2'.$invt_num}\" size=60></td></tr>
+<tr><td colspan=2><b>" . tr('Info details :') . "</b></td></tr>
+<tr><td class='largo'><input type='text' name='PANELS1x' value=\"${'PANELS1'.$invt_num}\" size=60></td><td class='largo'><input type='text' name='PANELS2x' value=\"${'PANELS2'.$invt_num}\" size=60></td></tr>
 </table>
 <hr>
 <table border='0' cellspacing=5 cellpadding=0 width='100%' align='center'>
 <tr><td colspan=2><b>" . tr('Dashboard :') . " </b></td></tr>
 <tr>
-<td>" . tr('Array {1} DC Power', 1) . " <input type='number' name='ARRAY1_POWERx' value='${'ARRAY1_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
-<td>" . tr('Array {1} DC Power', 2) . " <input type='number' name='ARRAY2_POWERx' value='${'ARRAY2_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
-</td>
-<td>" . tr('Array {1} DC Power', 3) . " <input type='number' name='ARRAY3_POWERx' value='${'ARRAY3_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
-<td>" . tr('Array {1} DC Power', 4) . " <input type='number' name='ARRAY4_POWERx' value='${'ARRAY4_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
-</td>
+<td><label>" . tr('Array {1} DC Power', 1) . "</label> <input type='number' name='ARRAY1_POWERx' value='${'ARRAY1_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
+<td><label>" . tr('Array {1} DC Power', 2) . "</label> <input type='number' name='ARRAY2_POWERx' value='${'ARRAY2_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
+<td><label>" . tr('Array {1} DC Power', 3) . "</label> <input type='number' name='ARRAY3_POWERx' value='${'ARRAY3_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
+<td><label>" . tr('Array {1} DC Power', 4) . "</label> <input type='number' name='ARRAY4_POWERx' value='${'ARRAY4_POWER'.$invt_num}' min=0 style='width:60px' title='" . tr('Leave empty to disable.') . "'> Wp</td>
 </tr>
 </table>
 <hr>
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
 <tr><td colspan=2><b>" . tr('Expected annual production :') . " </b> (<span id='Sum'>--</span>kWh) </td></tr>
-<tr><td>" . tr('Jan.') . " <input type='number' id='Num1' step='any' name='EXPECTJANx' value=\"${'EXPECT1_'.$invt_num}\" style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Apr.') . " <input type='number' id='Num4' step='any' name='EXPECTAPRx' value='${'EXPECT4_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Jul.') . " <input type='number' id='Num7' step='any' name='EXPECTJUIx' value='${'EXPECT7_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Oct.') . " <input type='number' id='Num10' step='any' name='EXPECTOCTx' value='${'EXPECT10_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-</tr>
-<tr><td>" . tr('Feb.') . " <input type='number' id='Num2' step='any' name='EXPECTFEBx' value='${'EXPECT2_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('May') . " <input type='number' id='Num5' step='any' name='EXPECTMAYx' value='${'EXPECT5_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Aug.') . " <input type='number' id='Num8' step='any' name='EXPECTAUGx' value='${'EXPECT8_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Nov.') . " <input type='number' id='Num11' step='any' name='EXPECTNOVx' value='${'EXPECT11_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-</tr>
-<tr><td>" . tr('Mar.') . " <input type='number' id='Num3' step='any' name='EXPECTMARx' value='${'EXPECT3_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Jun.') . " <input type='number' id='Num6' step='any' name='EXPECTJUNx' value='${'EXPECT6_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Sep.') . " <input type='number' id='Num9' step='any' name='EXPECTSEPx' value='${'EXPECT9_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-<td>" . tr('Dec.') . " <input type='number' id='Num12' step='any' name='EXPECTDECx' value='${'EXPECT12_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
-</tr>
+<tr><td><label>" . tr('Jan.') . "</label> <input type='number' id='Num1' step='any' name='EXPECTJANx' value=\"${'EXPECT1_'.$invt_num}\" style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Feb.') . "</label> <input type='number' id='Num2' step='any' name='EXPECTFEBx' value='${'EXPECT2_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Mar.') . "</label> <input type='number' id='Num3' step='any' name='EXPECTMARx' value='${'EXPECT3_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Apr.') . "</label> <input type='number' id='Num4' step='any' name='EXPECTAPRx' value='${'EXPECT4_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('May') . "</label> <input type='number' id='Num5' step='any' name='EXPECTMAYx' value='${'EXPECT5_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Jun.') . "</label> <input type='number' id='Num6' step='any' name='EXPECTJUNx' value='${'EXPECT6_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Jul.') . "</label> <input type='number' id='Num7' step='any' name='EXPECTJUIx' value='${'EXPECT7_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Aug.') . "</label> <input type='number' id='Num8' step='any' name='EXPECTAUGx' value='${'EXPECT8_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Sep.') . "</label> <input type='number' id='Num9' step='any' name='EXPECTSEPx' value='${'EXPECT9_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Oct.') . "</label> <input type='number' id='Num10' step='any' name='EXPECTOCTx' value='${'EXPECT10_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Nov.') . "</label> <input type='number' id='Num11' step='any' name='EXPECTNOVx' value='${'EXPECT11_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td>
+<td><label>" . tr('Dec.') . "</label> <input type='number' id='Num12' step='any' name='EXPECTDECx' value='${'EXPECT12_'.$invt_num}' style='width:60px' onchange=\"recalculateSum();\"/> kWh</td></tr>
 </table>
 <hr>
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
-<tr><td><b>" . tr('Monthly  report :') . " </b></td></tr>
-<tr><td>" . tr('Email') . " <input type='email' name='EMAILx' value=\"${'EMAIL'.$invt_num}\" title='" . tr('You need to configure a SMTP client for PHP. Leave empty to disable.') . "'> <button type='submit' name='bntsubmit' value='Test mail'>" . tr('Test mail') . "</button></td>
+<tr><td colspan=2><b>" . tr('Monthly  report :') . " </b></td></tr>
+<tr><td class='largo'><label>" . tr('Email') . "</label> <input type='email' name='EMAILx' value=\"${'EMAIL'.$invt_num}\" title='" . tr('You need to configure a SMTP client for PHP. Leave empty to disable.') . "'> <button type='submit' name='bntsubmit' value='Test mail'>" . tr('Test mail') . "</button></td>
 </tr>
 </table>
 <hr>
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
 <tr><td colspan=4><b>" . tr('Checks & Instant notification :') . " </b></td></tr>
 <tr>
-<td>" . tr('Check each') . "
-<input type='number' name='AWPOOLINGx' value='${'AWPOOLING'.$invt_num}' style='width:40px' min=1 max=10>
+<td><label>" . tr('Check each') . "</label> <input type='number' name='AWPOOLINGx' value='${'AWPOOLING'.$invt_num}' style='width:40px' min=1 max=10>
 " . tr('minute(s)') . "
 </td>
-<td>" . tr('Digest messages') . " <input type='number' name='DIGESTMAILx' value='${'DIGESTMAIL'.$invt_num}' style='width:60px' min=0 max=60 title='" . tr('The first alarm/warning will be send when detected, the following ones will be grouped. Set to 0 to send them all when detected') . "'>
+<td><label>" . tr('Digest messages') . "</label> <input type='number' name='DIGESTMAILx' value='${'DIGESTMAIL'.$invt_num}' style='width:60px' min=0 max=60 title='" . tr('The first alarm/warning will be send when detected, the following ones will be grouped. Set to 0 to send them all when detected') . "'>
 " . tr('minute(s)') . "</td>
-<td>" . tr('Notification filter') . " <input type='text' name='FILTERx' value=\"${'FILTER'.$invt_num}\" title='" . tr('If you wish to filter some messages, put words seperated by a comma.') . "'></td>
+<td><label>" . tr('Notification filter') . "</label> <input type='text' name='FILTERx' value=\"${'FILTER'.$invt_num}\" title='" . tr('If you wish to filter some messages, put words seperated by a comma.') . "'></td>
 <td>
-" . tr('Receive an email') . "
-<select name='MAILWx' title=''>";
+<label>" . tr('Receive an email') . "</label> <select name='MAILWx' title=''>";
 if ("{${'MAILW' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -380,8 +346,7 @@ echo "
 </select>
 </td>
 </tr>
-<tr><td>" . tr('Check inverter alarms') . "
-<select name='SENDALARMSx' title='" . tr('If available') . "'>";
+<tr><td><label>" . tr('Check inverter alarms') . "</label> <select name='SENDALARMSx' title='" . tr('If available') . "'>";
 if ("{${'SENDALARMS' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -390,8 +355,7 @@ if ("{${'SENDALARMS' . $invt_num}}") {
 echo "
 </select>
 </td>
-<td>" . tr('Check inverter messages') . "
-<select name='SENDMSGSx' title='" . tr('If available') . "'>";
+<td><label>" . tr('Check inverter messages') . "</label> <select name='SENDMSGSx' title='" . tr('If available') . "'>";
 if ("{${'SENDMSGS' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -401,8 +365,7 @@ echo "
 </select>
 </td>
 <td>
-" . tr('Warn connection lost') . "
-<select name='NORESPMx' title='" . tr('Check if the connection have been lost for more than 60 sec.') . "'>";
+<label>" . tr('Warn connection lost') . "</label> <select name='NORESPMx' title='" . tr('Check if the connection have been lost for more than 60 sec.') . "'>";
 if ("{${'NORESPM' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -412,8 +375,7 @@ echo "
 </select>
 </td>
 <td>
-" . tr('Log all measures') . "
-<select name='LOGMAWx' title='" . tr('Will log all measures even if they are between tolerances, as well as all alarms/warnings messages') . "'>";
+<label>" . tr('Log all measures') . "</label> <select name='LOGMAWx' title='" . tr('Will log all measures even if they are between tolerances, as well as all alarms/warnings messages') . "'>";
 if ("{${'LOGMAW' . $invt_num}}") {
 	echo "<option SELECTED value='true'>" . tr('Yes') . "</option><option value=''>" . tr('No') . "</option>";
 } else {
@@ -424,19 +386,19 @@ echo "
 </td>
 </tr>
 <tr>
-<td>" . tr('Grid tension range') . " < <input type='number' step='any' name='VGRIDUTx' value='${'VGRIDUT'.$invt_num}' style='width:60px' min=80 max=380> > <input type='number' step='any' name='VGRIDTx' value='${'VGRIDT'.$invt_num}' style='width:60px' min=110 max=380> V</td>
-<td>" . tr('Resistance insulation threshold') . " < <input type='number' step='any' name='RISOTx' value='${'RISOT'.$invt_num}' style='width:60px' min=1 max=20 title='" . tr('If available') . "'> MOhm</td>
-<td>" . tr('Current leak threshold') . " > <input type='number' step='any' name='ILEAKTx' value='${'ILEAKT'.$invt_num}' style='width:60px' min=0.1 max=500 title='" . tr('If available') . "'> mA</td>
-<td></td>
+<td><label>" . tr('Grid tension range') . "</label> < <input type='number' step='any' name='VGRIDUTx' value='${'VGRIDUT'.$invt_num}' style='width:60px' min=80 max=380></td>
+<td><label>&nbsp;</label> > <input type='number' step='any' name='VGRIDTx' value='${'VGRIDT'.$invt_num}' style='width:60px' min=110 max=380> V</td>
+<td><label>" . tr('Resistance insulation threshold') . "</label> < <input type='number' step='any' name='RISOTx' value='${'RISOT'.$invt_num}' style='width:60px' min=1 max=20 title='" . tr('If available') . "'> MOhm</td>
+<td><label>" . tr('Current leak threshold') . "</label> > <input type='number' step='any' name='ILEAKTx' value='${'ILEAKT'.$invt_num}' style='width:60px' min=0.1 max=500 title='" . tr('If available') . "'> mA</td>
 </tr>
 <tr>
-<td>Pushover <a href='https://pushover.net/' target='_blank'><img src='../images/link.png' width='16' height='16' border='0'></a></td>
-<td>" . tr('API key') . " <input type='text' size=42 name='POAKEYx' value='${'POAKEY'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td>
-<td>" . tr('User key') . " <input type='text' size=42 name='POUKEYx' value='${'POUKEY'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td> <td><button type='submit' name='bntsubmit' value='Test Pushover'>" . tr('Test Pushover') . "</button></td>
+<td colspan=2><b>Pushover</b> <a href='https://pushover.net/' target='_blank'><img src='../images/link.png' width='16' height='16' border='0'></a></td>
+<td><label>" . tr('API key') . "</label> <input type='text' size=42 name='POAKEYx' value='${'POAKEY'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td>
+<td><label>" . tr('User key') . "</label> <input type='text' size=42 name='POUKEYx' value='${'POUKEY'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td> <td><button type='submit' name='bntsubmit' value='Test Pushover'>" . tr('Test Pushover') . "</button></td>
 </tr><tr>
-<td>Telegram <a href='https://telegram.me/botfather' target='_blank'><img src='../images/link.png' width='16' height='16' border='0'></a></td>
-<td>" . tr('Bot token') . " <input type='text' size=42 name='TLGRTOKx' value='${'TLGRTOK'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td>
-<td>" . tr('Chat ID') . " <input type='number' size=42 name='TLGRCIDx' value='${'TLGRCID'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td>
+<td colspan=2><b>Telegram</b> <a href='https://telegram.me/botfather' target='_blank'><img src='../images/link.png' width='16' height='16' border='0'></a></td>
+<td><label>" . tr('Bot token') . "</label> <input type='text' size=42 name='TLGRTOKx' value='${'TLGRTOK'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td>
+<td><label>" . tr('Chat ID') . "</label> <input type='number' size=42 name='TLGRCIDx' value='${'TLGRCID'.$invt_num}' title='" . tr('Leave empty to disable.') . "'></td>
 <td><button type='submit' name='bntsubmit' value='Test Telegram'>" . tr('Test Telegram') . "</button></td>
 </tr>
 </table>
@@ -445,13 +407,6 @@ echo "
 <input type='hidden' name='invt_numx' value='$invt_num'>
 </form>
 ";
+echo '<script>recalculateSum();</script>';
+adminbottom();
 ?>
-<br>
-<br>
-<!-- #EndEditable -->
-          </td>
-          </tr>
-</table>
-<br>&nbsp;
-</body>
-</html>

@@ -14,20 +14,7 @@ include '../scripts/version.php';
 include '../scripts/links.php';
 $url = $UPDATEURL;
 
-if (isset($_SERVER["PHP_AUTH_USER"])) {
-	$me = $_SERVER["PHP_AUTH_USER"];
-} else {
-	$me = 'unknown';
-}
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title><?php echo tr('123Solar Administration'); ?></title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-<?php
+admintop('admin', '123Solar');
 echo "<script src='$JSjquery'></script>
 <script src='../js/version.js'></script>";
 ?>
@@ -50,7 +37,7 @@ echo $url;
 
 	if (isNewerVersion(lastvers, vers)) {
 	document.getElementById('status').src = '../images/24/sign-warning.png';
-	document.getElementById('msg').innerHTML = '<img src=\'../styles/default/images/sqe.gif\'><a href=\'update.php\'><?php echo tr('Update'); ?></a>';
+	document.getElementById('msg').innerHTML = '<a href=\'update.php\'><?php echo tr('Update'); ?></a>';
 	} else {
 	document.getElementById('status').src = '../images/24/sign-check.png';
 	document.getElementById('msg').innerHTML = '';
@@ -65,26 +52,7 @@ echo $url;
 
 })
 </script>
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-  <tr bgcolor="#FFFFFF" height="80">
-  <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
-  <td class="cadretopright" width="128" align="right"></td>
-  </tr>
-  <tr bgcolor="#CCCC66">
-<td COLSPAN="3" class="cadre" height="10">
-&nbsp;
-</td></tr>
-<tr valign="top">
-    <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
-<!-- #BeginEditable "mainbox" -->
-<br>
-<div align=center><b><?php echo tr('Welcome {1}', $me); ?></b></div>
-<hr>
-<br>&nbsp;
-<div align=center><span id='messageSpan'></span></div>
+<div id='messageSpan'></div>
 <?php
 $err_cfg = false;
 $err_txt = '';
@@ -201,53 +169,34 @@ if ($startstop == 'start' || $startstop == 'stop') {
 ";
 }
 echo "
-<table border=0 align='center' width='80%'>
-<tr><td align='left'>";
+";
 
 if ($startstop != 'start' && $startstop != 'stop') {
 	echo "<form action='admin.php' method='GET'>";
 	if (is_null($PID)) {
-		echo "<input type='image' src='../images/off.png' value='' width=121 height=57>
-		<input type='hidden' name='startstop' value='start'>";
+		echo "<p class='stato' data-tipo='avviso'><i></i>" . tr('123Solar is stopped') . "</p>
+		<button type='submit' name='startstop' value='start' class='primario'>" . tr('Start') . "</button>";
 		if ($SERVICE && !file_exists($stopfile)) {
 			echo "<br>" . tr('Waiting for the service manager to start 123Solar. If you don\'t run it as a service anymore, delete scripts/123solar.svc');
 		}
 	} else {
-		echo "<input type='image' src='../images/on.png' value='' title='" . tr('123s run as pid {1} since {2}', $PID, $PIDd) . "' width=121 height=57 onclick=\"if(!confirm('" . trjs('Stop 123Solar ?') . "')){return false;}\">
-		<input type='hidden' name='startstop' value='stop'>";
+		echo "<p class='stato' data-tipo='ok'><i></i>" . tr('123s run as pid {1} since {2}', $PID, $PIDd) . "</p>
+		<button type='submit' name='startstop' value='stop' onclick=\"return confirm('" . trjs('Stop 123Solar ?') . "')\">" . tr('Stop') . "</button>";
 	}
 	if ($err_cfg) {
 		echo "<br><img src='../images/24/sign-error.png' width='24' height='24' border='0'> " . tr('Your config need to be updated ! Please, check and save : {1} file(s)', $err_txt);
 	}
 	echo "</form>
-<br><img src='../styles/default/images/sqe.gif'><a href='admin_main.php'>" . tr('Main configuration') . "</a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_invt.php'>" . tr('Inverter(s) configuration') . "</a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_ui.php'>" . tr('Web interface configuration') . "</a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_pvo.php'>" . tr('PVoutput configuration') . "</a> <a href='http://www.pvoutput.org/listteam.jsp?tid=317' target='_blank'><img src='../images/link.png' width=16 height=16 border=0></a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='help.php'>" . tr('Help and debugger') . "</a>
-<br><br><span id='msg'><span>
-<br>
-<br>
-</tr></td>
-</table>
-<div align=center>
-<INPUT TYPE='button' onClick=\"location.href='../'\" value='" . tr('Back') . "'>
-</div>
-<hr>
-<table border=0 cellspacing=0 cellpadding=0 width='100%' align=center>
-<tr valign=top><td></td>
-<td width='33%'>
-<div align=center><a href='kiva.html'>" . tr('123solar is free !') . "</a></div>
-</td>
-<td width='33%' align=right><a href='update.php'><img src='../images/24/sign-sync.png' id='status' width=24 height=24> $VERSION</a></td>
-</tr>
-</table>
+<ul class='voci'>
+<li><a href='admin_main.php'>" . tr('Main configuration') . "</a></li>
+<li><a href='admin_invt.php'>" . tr('Inverter(s) configuration') . "</a></li>
+<li><a href='admin_ui.php'>" . tr('Web interface configuration') . "</a></li>
+<li><a href='admin_pvo.php'>" . tr('PVoutput configuration') . "</a></li>
+<li><a href='help.php'>" . tr('Help and debugger') . "</a></li>
+</ul>
+<p class='versione'><img src='../images/24/sign-sync.png' id='status' width=24 height=24 alt=''> <a href='update.php'>$VERSION</a> <span id='msg'></span></p>
+<p class='tenue'><a href='kiva.html'>" . tr('123solar is free !') . "</a></p>
 ";
 }
+adminbottom();
 ?>
-          <!-- #EndEditable -->
-          </td>
-          </tr>
-</table>
-</body>
-</html>

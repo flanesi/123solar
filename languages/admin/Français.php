@@ -9,7 +9,6 @@ return array(
 	'no' => 'non',
 	'or' => 'ou',
 	'Update' => 'Mettre à jour',
-	'Welcome {1}' => 'Bienvenue {1}',
 	'...Please wait...' => '...Veuillez patienter...',
 	'123s run as pid {1} since {2}' => '123Solar actif avec le pid {1} depuis {2}',
 	'Stop 123Solar ?' => 'Arrêter 123Solar ?',
@@ -183,8 +182,6 @@ return array(
 	'Inverter #{1}, line not correct: {2}' => 'Onduleur n° {1}, ligne incorrecte : {2}',
 	'Test your com app reliability hence you can adjust the parameters' => 'Testez la fiabilité du programme de communication pour ajuster les paramètres',
 	'{1} protocol' => 'protocole {1}',
-	'RS485 | IP adress :' => 'Adresse RS485 | IP :',
-	'Communication options :' => 'Options de communication :',
 	'ERROR !' => 'ERREUR !',
 	'Result : best {1} ms - worst {2} ms - {3} error(s)' => 'Résultat : meilleur {1} ms, pire {2} ms, erreurs : {3}',
 	'Errors while testing : {1}' => 'Erreurs pendant le test : {1}',
@@ -271,6 +268,16 @@ return array(
 	'If you have graphical issue, force the refresh of your browser cache' => 'Si l\'affichage est incorrect, forcez l\'actualisation du cache du navigateur',
 	'Please, take also this occasion to update your system.' => 'Profitez-en aussi pour mettre à jour le système.',
 	'The update didn\'t complete as expected !' => 'La mise à jour ne s\'est pas terminée correctement !',
-	'Total Execution Time: {1} secs' => 'Durée totale : {1} s'
+	'Total Execution Time: {1} secs' => 'Durée totale : {1} s',
+	'Status' => 'État',
+	'General' => 'Général',
+	'Web interface' => 'Interface web',
+	'Updates' => 'Mises à jour',
+	'Administration' => 'Administration',
+	'More' => 'Plus',
+	'Show the plant' => 'Voir l\'installation',
+	'123Solar is stopped' => '123Solar est arrêté',
+	'Start' => 'Démarrer',
+	'Stop' => 'Arrêter'
 );
 ?>

@@ -73,13 +73,17 @@ php -l "$NEW/admin/admin.php" > /dev/null && php -l "$NEW/admin/admin_invt2.php"
 
 touch "$NEW/.123solar-trial"
 chmod 755 "$NEW"
-chown -R "$(stat -c %u:%g "$SRC/config")" "$NEW" # before the link, that must not be followed
+# Everything belongs to the user of the web server, the owner of the configuration in use
+OWNER=$(stat -c %U:%G "$SRC/config")
+[ "$OWNER" != root:root ] || ! id www-data > /dev/null 2>&1 || OWNER=www-data:www-data
+chown -R "$OWNER" "$NEW" # before the link, that must not be followed
 ln -s "$SRC/data" "$NEW/data"
+chown -h "$OWNER" "$NEW/data"
 [ ! -e "$DST" ] || remove
 mv "$NEW" "$DST"
 
 echo "
-Done. The trial copy is in $DST
+Done. The trial copy is in $DST, all its files belong to $OWNER
 Open the address of your 123Solar, with -trial after 123solar.
 For example: http://$(hostname -I 2>/dev/null | cut -d' ' -f1)/$(basename "$DST")/
 To remove it: sudo bash $0 remove $([ "$SRC" = /var/www/123solar ] || echo "$SRC")"

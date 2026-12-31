@@ -21,26 +21,18 @@ $time_start = microtime(true);
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>123solar Updater</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-kbd {
-    background-color: #eee;
-    border-radius: 3px;
-    border: 1px solid #b4b4b4;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 0 0 rgba(255, 255, 255, .7) inset;
-    color: #333;
-    display: inline-block;
-    font-size: .85em;
-    font-weight: 700;
-    line-height: 1;
-    padding: 2px 4px;
-    white-space: nowrap;
-   }
+body { margin: 0; background: #f5f6f3; color: #17231d; font: 16px/1.5 system-ui, sans-serif; }
+header { background: #17342b; color: #fff; padding: 16px 24px; font-weight: 600; }
+main { padding: 24px; max-width: 760px; overflow-wrap: anywhere; }
+kbd { background: #fff; border: 1px solid #a9b7ad; border-radius: 4px; font-size: .85em; padding: 1px 5px; }
+input { font: inherit; background: #17342b; color: #fff; border: 0; border-radius: 6px; padding: 9px 18px; cursor: pointer; }
 </style>
 </head>
 <body>
-<br>
-<table width="70%" border=0 cellspacing=0 cellpadding=0 align="center">
-<tr><td>
+<header>123Solar</header>
+<main>
 <?php
 $error       = false;
 $log         = '';
@@ -310,8 +302,7 @@ session_destroy();
 $trimmed = str_replace($SRVDIR, '', $CURDIR);
 echo "<br><br><INPUT TYPE='button' onClick=\"location.href='..$trimmed/admin/'\" value='" . tr('Go back to admin') . "'>";
 ?>
-</tr></td>
-</table>
+</main>
 </body>
 </html>
 <?php

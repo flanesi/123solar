@@ -77,29 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 		}
 	}
 }
+admintop('admin_ui', tr('Web interface configuration'));
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title><?php echo tr('123Solar Administration'); ?></title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-  <tr bgcolor="#FFFFFF" height="80">
-  <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
-  <td class="cadretopright" width="128" align="right"></td>
-  </tr>
-  <tr bgcolor="#CCCC66">
-<td align=right COLSPAN="3" class="cadre" height="10">
-&nbsp;
-</td></tr>
-<tr valign="top">
-    <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
-<!-- #BeginEditable "mainbox" -->
 <br>
 <?php
 foreach ($errors as $error) {
@@ -114,14 +93,13 @@ if ($saved) {
 echo "
 <div align=center><form action='admin_ui.php' method='post'>
 <fieldset style='width:80%;'>
-<legend><b>" . tr('Web interface configuration') . "</b></legend>
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
-<tr><td width='35%'>" . tr('Interface to open first') . "</td><td><select name='UIDEFAULTx'>
+<tr><td class='largo'><label>" . tr('Interface to open first') . "</label> <select name='UIDEFAULTx'>
 <option value='modern'" . ($UIDEFAULT == 'modern' ? ' SELECTED' : '') . ">" . tr('Modern') . "</option>
 <option value='classic'" . ($UIDEFAULT == 'classic' ? ' SELECTED' : '') . ">" . tr('Classic') . "</option>
 </select> <font size='-1'>" . tr('Every browser remembers its last choice') . "</font></td></tr>
-<tr><td>" . tr('Link to meterN') . "</td><td><input type='text' name='UIMETERNx' value='" . h($UIMETERN) . "' size=40 placeholder='/metern/'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></td></tr>
-<tr><td>" . tr('Link to the server home') . "</td><td><input type='text' name='UIHOMEx' value='" . h($UIHOME) . "' size=40 placeholder='/'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></td></tr>";
+<tr><td class='largo'><label>" . tr('Link to meterN') . "</label> <input type='text' name='UIMETERNx' value='" . h($UIMETERN) . "' size=40 placeholder='/metern/'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></td></tr>
+<tr><td class='largo'><label>" . tr('Link to the server home') . "</label> <input type='text' name='UIHOMEx' value='" . h($UIHOME) . "' size=40 placeholder='/'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></td></tr>";
 for ($i = 1; $i <= $NUMINV; $i++) {
 	$lines = '';
 	if (!empty(${'UIHISTORY' . $i})) {
@@ -134,22 +112,14 @@ for ($i = 1; $i <= $NUMINV; $i++) {
 	}
 	$exp = empty(${'UIEXPKWP' . $i}) ? '' : ${'UIEXPKWP' . $i};
 	echo "
-<tr><td colspan=2><br><b>" . tr('Inverter #{1}', $i) . " " . ${'INVNAME' . $i} . "</b></td></tr>
-<tr valign=top><td>" . tr('Power of the panels over time') . "<br><font size='-1'>" . tr('Only if the plant has been extended. One line for each date:') . "<br>" . tr('year-month-day power in Wp') . "</font></td>
-<td><textarea name='UIHISTORY$i' rows=4 cols=30 placeholder='2014-08-01 3000&#10;2026-07-26 5900'>" . h($lines) . "</textarea></td></tr>
-<tr><td>" . tr('The expected production is for') . "</td><td><input type='number' name='UIEXPKWP$i' value='$exp' min=0 style='width:80px'> Wp <font size='-1'>" . tr('Empty: the current power') . "</font></td></tr>";
+<tr><td colspan=2><b>" . tr('Inverter #{1}', $i) . " " . ${'INVNAME' . $i} . "</b></td></tr>
+<tr><td class='largo'><label>" . tr('Power of the panels over time') . "</label> <textarea name='UIHISTORY$i' rows=4 cols=30 placeholder='2014-08-01 3000&#10;2026-07-26 5900'>" . h($lines) . "</textarea> <font size='-1'>" . tr('Only if the plant has been extended. One line for each date:') . "<br>" . tr('year-month-day power in Wp') . "</font></td></tr>
+<tr><td class='largo'><label>" . tr('The expected production is for') . "</label> <input type='number' name='UIEXPKWP$i' value='$exp' min=0 style='width:80px'> Wp <font size='-1'>" . tr('Empty: the current power') . "</font></td></tr>";
 }
 echo "
 </table>
 </fieldset>
 <div align=center><br><INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='" . tr('Back') . "'>&nbsp;<input type='submit' value='" . tr('Save interface cfg.') . "'></div>
 </form></div>";
+adminbottom();
 ?>
-<br>
-<br>
-          <!-- #EndEditable -->
-          </td>
-          </tr>
-</table>
-</body>
-</html>

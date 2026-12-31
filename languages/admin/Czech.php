@@ -9,7 +9,6 @@ return array(
 	'no' => 'ne',
 	'or' => 'nebo',
 	'Update' => 'Aktualizovat',
-	'Welcome {1}' => 'Vítejte {1}',
 	'...Please wait...' => '...Čekejte prosím...',
 	'123s run as pid {1} since {2}' => '123Solar běží s pid {1} od {2}',
 	'Stop 123Solar ?' => 'Zastavit 123Solar?',
@@ -183,8 +182,6 @@ return array(
 	'Inverter #{1}, line not correct: {2}' => 'Střídač č. {1}, nesprávný řádek: {2}',
 	'Test your com app reliability hence you can adjust the parameters' => 'Ověřte spolehlivost komunikačního programu a podle toho upravte parametry',
 	'{1} protocol' => 'protokol {1}',
-	'RS485 | IP adress :' => 'Adresa RS485 | IP:',
-	'Communication options :' => 'Volby komunikace:',
 	'ERROR !' => 'CHYBA!',
 	'Result : best {1} ms - worst {2} ms - {3} error(s)' => 'Výsledek: nejlepší {1} ms, nejhorší {2} ms, chyby: {3}',
 	'Errors while testing : {1}' => 'Chyby při zkoušce: {1}',
@@ -271,6 +268,16 @@ return array(
 	'If you have graphical issue, force the refresh of your browser cache' => 'Pokud vzhled není v pořádku, vynuťte obnovení mezipaměti prohlížeče',
 	'Please, take also this occasion to update your system.' => 'Využijte příležitost a aktualizujte i systém.',
 	'The update didn\'t complete as expected !' => 'Aktualizace se nedokončila správně!',
-	'Total Execution Time: {1} secs' => 'Celková doba: {1} s'
+	'Total Execution Time: {1} secs' => 'Celková doba: {1} s',
+	'Status' => 'Stav',
+	'General' => 'Obecné',
+	'Web interface' => 'Webové rozhraní',
+	'Updates' => 'Aktualizace',
+	'Administration' => 'Správa',
+	'More' => 'Další',
+	'Show the plant' => 'Zobrazit elektrárnu',
+	'123Solar is stopped' => '123Solar je zastaven',
+	'Start' => 'Spustit',
+	'Stop' => 'Zastavit'
 );
 ?>

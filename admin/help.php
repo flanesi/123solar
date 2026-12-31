@@ -14,30 +14,7 @@ include '../config/memory.php';
 include '../config/config_invt1.php';
 date_default_timezone_set($DTZ);
 $nowUTC = strtotime(date("Ymd H:i:s"));
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title><?php echo tr('123Solar Debug'); ?></title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-  <tr bgcolor="#FFFFFF" height="64">
-  <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b><?php echo tr('123Solar Debug'); ?></b></td>
-  <td class="cadretopright" width="128" align="right"></td>
-  </tr>
-  <tr bgcolor="#CCCC66">
-<td COLSPAN="3" class="cadre" height="10">
-&nbsp;
-</td></tr>
-<tr valign="top">
-    <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
-<!-- #BeginEditable "mainbox" -->
-<?php
+admintop('help', tr('Help and debugger'));
 $cpu = 0;
 $mem = 0;
 $PID = '--';
@@ -49,8 +26,7 @@ if (file_exists('../scripts/123solar.pid')) {
 	$tag = date("$DATEFORMAT H:i:s", filemtime('../scripts/123solar.pid'));
 }
 echo "
-<br>
-<table border=1 width='95%' cellspacing=0 cellpadding=5 align='center'>
+<table class='sezioni'>
 <tr><td>
 <b>$VERSION</b> - " . tr('PID {1} since {2} - Usage : Memory {3}% CPU {4}%', $PID, $tag, $mem, $cpu) . "
 </td></tr>
@@ -194,11 +170,6 @@ echo "
 ?>
 <br>
 <div align=center><INPUT TYPE='button' onClick="location.href='admin.php'" value='<?php echo tr('Back'); ?>'></div>
-<br>
-<br>
-<!-- #EndEditable -->
-</td>
-</tr>
-</table>
-</body>
-</html>
+<?php
+adminbottom();
+?>

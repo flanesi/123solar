@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>meterN Debug</title>
-<META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
-<link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
-</head>
-<body>
-<table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
-<tr><td>
 <?php
+/**
+ * /srv/http/123solar/admin/fsyntax.php
+ *
+ * @package default
+ */
+
+
 include 'secure.php';
+admintop('help', rtrim(tr('Files checker tool :'), ' :'));
 set_time_limit(40);
 $err = null;
 
@@ -93,7 +90,6 @@ if ($err) {
 }
 ?>
 <div align=center><br><br><INPUT TYPE='button' onClick="location.href='help.php'" value='<?php echo tr('Back'); ?>'></div>
-</tr></td>
-</table>
-</body>
-</html>
+<?php
+adminbottom();
+?>
