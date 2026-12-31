@@ -128,7 +128,7 @@ return array(
 	'share' => 'Udział',
 	'energy_on' => 'Energia, {d}',
 	'strings_energy' => 'Energia każdego stringu',
-	'strings_calc' => 'Energia stringów: obliczona z ich mocy przez podział energii zliczonej przez falownik.',
+	'strings_calc' => 'Energia stringów: moc zmierzona na każdym stringu, zsumowana w czasie (jeden odczyt co 5 minut) i dopasowana do sumy zliczonej przez falownik.',
 	'strings_part' => 'Od {a} do {b}: szczegóły stringów ma {n} z {m} dni.',
 	'chart_view' => 'Widok wykresu',
 	'whole_day' => 'Dzień',

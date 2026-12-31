@@ -128,7 +128,7 @@ return array(
 	'share' => 'Part',
 	'energy_on' => 'Énergie, {d}',
 	'strings_energy' => 'Énergie de chaque chaîne',
-	'strings_calc' => 'Énergie des chaînes : calculée à partir de leur puissance, en répartissant l\'énergie comptée par l\'onduleur.',
+	'strings_calc' => 'Énergie des chaînes : puissance mesurée sur chaque chaîne, cumulée dans le temps (une mesure toutes les 5 minutes) et ajustée au total compté par l\'onduleur.',
 	'strings_part' => 'Du {a} au {b} : {n} jours sur {m} ont les détails des chaînes.',
 	'chart_view' => 'Vue du graphique',
 	'whole_day' => 'Journée',

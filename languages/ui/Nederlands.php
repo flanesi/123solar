@@ -128,7 +128,7 @@ return array(
 	'share' => 'Aandeel',
 	'energy_on' => 'Energie, {d}',
 	'strings_energy' => 'Energie per string',
-	'strings_calc' => 'Energie van de strings: berekend uit hun vermogen, door de door de omvormer getelde energie te verdelen.',
+	'strings_calc' => 'Energie van de strings: het op elke string gemeten vermogen, opgeteld in de tijd (één meting per 5 minuten) en aangepast aan het totaal dat de omvormer telt.',
 	'strings_part' => 'Van {a} tot {b}: {n} van {m} dagen hebben de details van de strings.',
 	'chart_view' => 'Grafiekweergave',
 	'whole_day' => 'Dag',

@@ -128,7 +128,7 @@ return array(
 	'share' => 'Quota',
 	'energy_on' => 'Energia, {d}',
 	'strings_energy' => 'Energia di ogni stringa',
-	'strings_calc' => 'Energia delle stringhe: calcolata dalla loro potenza, dividendo l\'energia contata dall\'inverter.',
+	'strings_calc' => 'Energia delle stringhe: potenza misurata su ogni stringa, sommata nel tempo (una lettura ogni 5 minuti) e adeguata al totale contato dall\'inverter.',
 	'strings_part' => 'Dal {a} al {b}: {n} giorni su {m} hanno i dettagli delle stringhe.',
 	'chart_view' => 'Vista del grafico',
 	'whole_day' => 'Giornata',

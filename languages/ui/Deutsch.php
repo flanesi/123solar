@@ -128,7 +128,7 @@ return array(
 	'share' => 'Anteil',
 	'energy_on' => 'Energie, {d}',
 	'strings_energy' => 'Energie je String',
-	'strings_calc' => 'Energie der Strings: aus ihrer Leistung berechnet, durch Aufteilung der vom Wechselrichter gezählten Energie.',
+	'strings_calc' => 'Energie der Strings: die an jedem String gemessene Leistung, über die Zeit summiert (ein Messwert alle 5 Minuten) und an die vom Wechselrichter gezählte Summe angepasst.',
 	'strings_part' => 'Vom {a} bis {b}: {n} von {m} Tagen enthalten die Details der Strings.',
 	'chart_view' => 'Diagrammansicht',
 	'whole_day' => 'Tag',

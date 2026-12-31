@@ -128,7 +128,7 @@ return array(
 	'share' => 'Share',
 	'energy_on' => 'Energy, {d}',
 	'strings_energy' => 'Energy of each string',
-	'strings_calc' => 'Energy of the strings: worked out from their power, sharing out the energy counted by the inverter.',
+	'strings_calc' => 'Energy of the strings: the power measured on each string, added up over time (one reading every 5 minutes) and adjusted to the total counted by the inverter.',
 	'strings_part' => 'From {a} to {b}: {n} of {m} days have the details of the strings.',
 	'chart_view' => 'Chart view',
 	'whole_day' => 'Day',
