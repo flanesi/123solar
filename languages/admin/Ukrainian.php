@@ -175,7 +175,7 @@ return array(
 	'Power of the panels over time' => 'Потужність панелей у часі',
 	'Only if the plant has been extended. One line for each date:' => 'Лише якщо станцію розширювали. Один рядок на кожну дату:',
 	'year-month-day power in Wp' => 'рік-місяць-день потужність у Вт',
-	'The expected production is for' => 'Очікуване виробництво розраховано на',
+	'Power used for the expected production' => 'Потужність для очікуваної генерації',
 	'Empty: the current power' => 'Порожньо: поточна потужність',
 	'Save interface cfg.' => 'Зберегти налаштування інтерфейсу',
 	'An address must start with http://, https:// or / : {1}' => 'Адреса має починатися з http://, https:// або /: {1}',
@@ -285,6 +285,6 @@ return array(
 	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Додає meterN до меню нового інтерфейсу. Введіть адресу свого meterN, наприклад /metern/. Це лише посилання: дані не передаються.',
 	'Adds to the menu a link to the first page of your web server, for example /' => 'Додає до меню посилання на головну сторінку вашого вебсервера, наприклад /',
 	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'kWh/kWp кожного періоду використовують тодішню потужність. Перший рядок: запуск станції. Останній рядок: сьогоднішня потужність. Енергія кожного стрингу рахується з останньої дати.',
-	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Потужність, для якої ви розрахували очікувану місячну генерацію в конфігурації інвертора. В інших періодах вона перераховується на тодішню потужність.'
+	'The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.' => 'Очікувані кВт·год за кожен місяць вказані на сторінці Інвертори і розраховані для станції певної потужності: введіть тут цю потужність. Приклад: 2500 кВт·год на рік очікується при 3000 Wp, потім станцію розширено до 6000 Wp. Введіть 3000, і сторінка Порівняння очікуватиме 5000 кВт·год на рік від моменту розширення. Порожньо: очікувані кВт·год уже відповідають сьогоднішній потужності.'
 );
 ?>

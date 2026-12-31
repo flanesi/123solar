@@ -37,7 +37,7 @@
 .admin form table:not(.tabella) td:not([colspan]):has(> label, > button) { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
 .admin td > label { align-self: end; margin: 0; } .admin td > .campo, .admin td > button { grid-row: 2; align-self: start; justify-self: start; } .admin td > .campo { width: 100%; }
 .admin .campo > button { margin-top: 8px; }
-.admin .campo > font { display: block; margin-top: 5px; line-height: 1.45; } .admin td[title] > label { cursor: help; text-decoration: underline dotted #a9b7ad; text-underline-offset: 4px; justify-self: start; }
+.admin .campo > font { display: block; margin-top: 5px; line-height: 1.45; }
 .admin td.largo > input, .admin td.largo > .campo > input[type=text], .admin td.largo > .campo > input[type=email], .admin td.largo > .campo > textarea { width: 100%; }
 .admin td.largo > .campo > input[type=number] { width: 118px; }
 

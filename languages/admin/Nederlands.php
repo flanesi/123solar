@@ -175,7 +175,7 @@ return array(
 	'Power of the panels over time' => 'Vermogen van de panelen in de tijd',
 	'Only if the plant has been extended. One line for each date:' => 'Alleen als de installatie is uitgebreid. Eén regel per datum:',
 	'year-month-day power in Wp' => 'jaar-maand-dag vermogen in Wp',
-	'The expected production is for' => 'De verwachte opbrengst geldt voor',
+	'Power used for the expected production' => 'Vermogen voor de verwachte opbrengst',
 	'Empty: the current power' => 'Leeg: het huidige vermogen',
 	'Save interface cfg.' => 'Configuratie van de interface opslaan',
 	'An address must start with http://, https:// or / : {1}' => 'Een adres moet beginnen met http://, https:// of /: {1}',
@@ -285,6 +285,6 @@ return array(
 	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Voegt meterN toe aan het menu van de nieuwe interface. Vul het adres van je meterN in, bijvoorbeeld /metern/. Het is alleen een link: er worden geen gegevens uitgewisseld.',
 	'Adds to the menu a link to the first page of your web server, for example /' => 'Voegt aan het menu een link toe naar de startpagina van je webserver, bijvoorbeeld /',
 	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'De kWh/kWp van elke periode gebruiken het vermogen van toen. Eerste regel: de start van de installatie. Laatste regel: het vermogen van nu. De energie van elke string telt vanaf de laatste datum.',
-	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Het vermogen waarvoor je de verwachte maandopbrengst hebt berekend, in de configuratie van de omvormer. In de andere perioden wordt die omgerekend naar het vermogen van toen.'
+	'The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.' => 'De verwachte kWh per maand staan op de pagina Omvormer(s) en zijn berekend voor een installatie met een bepaald vermogen: vul dat vermogen hier in. Voorbeeld: 2500 kWh per jaar verwacht met 3000 Wp, daarna wordt de installatie uitgebreid naar 6000 Wp. Vul 3000 in, en de pagina Vergelijking verwacht vanaf de uitbreiding 5000 kWh per jaar. Leeg: de verwachte kWh gelden al voor het vermogen van nu.'
 );
 ?>

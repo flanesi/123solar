@@ -175,7 +175,7 @@ return array(
 	'Power of the panels over time' => 'Výkon panelů v čase',
 	'Only if the plant has been extended. One line for each date:' => 'Jen pokud byla elektrárna rozšířena. Jeden řádek pro každé datum:',
 	'year-month-day power in Wp' => 'rok-měsíc-den výkon ve Wp',
-	'The expected production is for' => 'Očekávaná výroba platí pro',
+	'Power used for the expected production' => 'Výkon použitý pro očekávanou výrobu',
 	'Empty: the current power' => 'Prázdné: současný výkon',
 	'Save interface cfg.' => 'Uložit nastavení rozhraní',
 	'An address must start with http://, https:// or / : {1}' => 'Adresa musí začínat http://, https:// nebo /: {1}',
@@ -285,6 +285,6 @@ return array(
 	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Přidá meterN do nabídky nového rozhraní. Zadejte adresu svého meterN, například /metern/. Je to jen odkaz: žádná data se nevyměňují.',
 	'Adds to the menu a link to the first page of your web server, for example /' => 'Přidá do nabídky odkaz na úvodní stránku vašeho webového serveru, například /',
 	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'kWh/kWp každého období používají tehdejší výkon. První řádek: kdy byla elektrárna spuštěna. Poslední řádek: dnešní výkon. Energie každého stringu se počítá od posledního data.',
-	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Výkon, pro který jste vypočítali očekávanou měsíční výrobu v konfiguraci střídače. V ostatních obdobích se přepočítá na tehdejší výkon.'
+	'The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.' => 'kWh očekávané v jednotlivých měsících jsou na stránce Střídače a vypočítali jste je pro elektrárnu určitého výkonu: zadejte sem tento výkon. Příklad: 2500 kWh ročně očekávaných při 3000 Wp, poté je elektrárna rozšířena na 6000 Wp. Zadejte 3000 a stránka Porovnání bude od rozšíření očekávat 5000 kWh ročně. Prázdné: očekávané kWh už odpovídají dnešnímu výkonu.'
 );
 ?>

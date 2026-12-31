@@ -175,7 +175,7 @@ return array(
 	'Power of the panels over time' => 'Puissance des panneaux dans le temps',
 	'Only if the plant has been extended. One line for each date:' => 'Seulement si l\'installation a été agrandie. Une ligne par date :',
 	'year-month-day power in Wp' => 'année-mois-jour puissance en Wc',
-	'The expected production is for' => 'La production attendue correspond à',
+	'Power used for the expected production' => 'Puissance utilisée pour la production attendue',
 	'Empty: the current power' => 'Vide : la puissance actuelle',
 	'Save interface cfg.' => 'Enregistrer la configuration de l\'interface',
 	'An address must start with http://, https:// or / : {1}' => 'Une adresse doit commencer par http://, https:// ou / : {1}',
@@ -285,6 +285,6 @@ return array(
 	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Ajoute meterN au menu de la nouvelle interface. Écrivez l\'adresse de votre meterN, par exemple /metern/. Ce n\'est qu\'un lien : aucune donnée n\'est échangée.',
 	'Adds to the menu a link to the first page of your web server, for example /' => 'Ajoute au menu un lien vers la première page de votre serveur web, par exemple /',
 	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'Les kWh/kWp de chaque période utilisent la puissance de l\'époque. Première ligne : le démarrage de l\'installation. Dernière ligne : la puissance d\'aujourd\'hui. L\'énergie de chaque chaîne est comptée à partir de la dernière date.',
-	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'La puissance pour laquelle vous avez calculé la production mensuelle attendue, dans la configuration de l\'onduleur. Pour les autres périodes, elle est adaptée à la puissance de l\'époque.'
+	'The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.' => 'Les kWh attendus chaque mois sont dans la page Onduleur(s), et vous les avez calculés pour une installation d\'une certaine puissance : écrivez ici cette puissance. Exemple : 2500 kWh par an attendus avec 3000 Wc, puis l\'installation est étendue à 6000 Wc. Écrivez 3000, et la page Comparaison attendra 5000 kWh par an à partir de l\'extension. Vide : les kWh attendus sont déjà ceux de la puissance actuelle.'
 );
 ?>

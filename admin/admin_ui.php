@@ -94,12 +94,12 @@ echo "
 <div align=center><form action='admin_ui.php' method='post'>
 <fieldset style='width:80%;'>
 <table border=0 cellspacing=5 cellpadding=0 width='100%' align='center'>
-<tr><td class='intero' title='" . tr('What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.') . "'><label>" . tr('Interface to open first') . "</label><div class=campo> <select name='UIDEFAULTx'>
+<tr><td class='intero'><label>" . tr('Interface to open first') . "</label><div class=campo> <select name='UIDEFAULTx' title='" . tr('What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.') . "'>
 <option value='modern'" . ($UIDEFAULT == 'modern' ? ' SELECTED' : '') . ">" . tr('Modern') . "</option>
 <option value='classic'" . ($UIDEFAULT == 'classic' ? ' SELECTED' : '') . ">" . tr('Classic') . "</option>
 </select> <font size='-1'>" . tr('Every browser remembers its last choice') . "</font></div></td></tr>
-<tr><td class='largo' title='" . tr('Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.') . "'><label>" . tr('Link to meterN') . "</label><div class=campo> <input type='text' name='UIMETERNx' value='" . h($UIMETERN) . "' size=40 placeholder='" . tr('e.g. {1}', '/metern/') . "'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></div></td></tr>
-<tr><td class='largo' title='" . tr('Adds to the menu a link to the first page of your web server, for example /') . "'><label>" . tr('Link to the server home') . "</label><div class=campo> <input type='text' name='UIHOMEx' value='" . h($UIHOME) . "' size=40 placeholder='" . tr('e.g. {1}', '/') . "'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></div></td></tr>";
+<tr><td class='largo'><label>" . tr('Link to meterN') . "</label><div class=campo> <input type='text' name='UIMETERNx' title='" . tr('Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.') . "' value='" . h($UIMETERN) . "' size=40 placeholder='" . tr('e.g. {1}', '/metern/') . "'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></div></td></tr>
+<tr><td class='largo'><label>" . tr('Link to the server home') . "</label><div class=campo> <input type='text' name='UIHOMEx' title='" . tr('Adds to the menu a link to the first page of your web server, for example /') . "' value='" . h($UIHOME) . "' size=40 placeholder='" . tr('e.g. {1}', '/') . "'> <font size='-1'>" . tr('Empty: no link in the menu') . "</font></div></td></tr>";
 for ($i = 1; $i <= $NUMINV; $i++) {
 	$lines = '';
 	if (!empty(${'UIHISTORY' . $i})) {
@@ -113,8 +113,8 @@ for ($i = 1; $i <= $NUMINV; $i++) {
 	$exp = empty(${'UIEXPKWP' . $i}) ? '' : ${'UIEXPKWP' . $i};
 	echo "
 <tr><td colspan=2><b>" . tr('Inverter #{1}', $i) . " " . ${'INVNAME' . $i} . "</b></td></tr>
-<tr><td class='largo' title='" . tr('The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.') . "'><label>" . tr('Power of the panels over time') . "</label><div class=campo> <textarea name='UIHISTORY$i' rows=4 cols=30 placeholder='" . tr('e.g. {1}', '') . "&#10;2015-01-01 3000&#10;2020-06-15 4500'>" . h($lines) . "</textarea> <font size='-1'>" . tr('Only if the plant has been extended. One line for each date:') . "<br>" . tr('year-month-day power in Wp') . "</font></div></td></tr>
-<tr><td class='largo' title='" . tr('The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.') . "'><label>" . tr('The expected production is for') . "</label><div class=campo> <input type='number' name='UIEXPKWP$i' value='$exp' min=0 style='width:80px'> Wp <font size='-1'>" . tr('Empty: the current power') . "</font></div></td></tr>";
+<tr><td class='largo'><label>" . tr('Power of the panels over time') . "</label><div class=campo> <textarea name='UIHISTORY$i' title='" . tr('The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.') . "' rows=4 cols=30 placeholder='" . tr('e.g. {1}', '') . "&#10;2015-01-01 3000&#10;2020-06-15 4500'>" . h($lines) . "</textarea> <font size='-1'>" . tr('Only if the plant has been extended. One line for each date:') . "<br>" . tr('year-month-day power in Wp') . "</font></div></td></tr>
+<tr><td class='largo'><label>" . tr('Power used for the expected production') . "</label><div class=campo> <input type='number' name='UIEXPKWP$i' title='" . tr('The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.') . "' value='$exp' min=0 style='width:80px'> Wp <font size='-1'>" . tr('Empty: the current power') . "</font></div></td></tr>";
 }
 echo "
 </table>

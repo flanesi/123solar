@@ -175,7 +175,7 @@ return array(
 	'Power of the panels over time' => 'Moc paneli w czasie',
 	'Only if the plant has been extended. One line for each date:' => 'Tylko jeśli instalację rozbudowano. Jeden wiersz na każdą datę:',
 	'year-month-day power in Wp' => 'rok-miesiąc-dzień moc w Wp',
-	'The expected production is for' => 'Oczekiwana produkcja dotyczy',
+	'Power used for the expected production' => 'Moc użyta do oczekiwanej produkcji',
 	'Empty: the current power' => 'Puste: obecna moc',
 	'Save interface cfg.' => 'Zapisz konfigurację interfejsu',
 	'An address must start with http://, https:// or / : {1}' => 'Adres musi zaczynać się od http://, https:// lub /: {1}',
@@ -285,6 +285,6 @@ return array(
 	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Dodaje meterN do menu nowego interfejsu. Wpisz adres swojego meterN, na przykład /metern/. To tylko odnośnik: żadne dane nie są wymieniane.',
 	'Adds to the menu a link to the first page of your web server, for example /' => 'Dodaje do menu odnośnik do strony głównej serwera WWW, na przykład /',
 	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'kWh/kWp każdego okresu używają ówczesnej mocy. Pierwszy wiersz: uruchomienie instalacji. Ostatni wiersz: dzisiejsza moc. Energia każdego stringu jest liczona od ostatniej daty.',
-	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Moc, dla której obliczono oczekiwaną produkcję miesięczną w konfiguracji falownika. W innych okresach jest przeliczana na ówczesną moc.'
+	'The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.' => 'kWh oczekiwane w każdym miesiącu są na stronie Falowniki i zostały obliczone dla instalacji o określonej mocy: wpisz tu tę moc. Przykład: 2500 kWh rocznie oczekiwane przy 3000 Wp, potem instalacja zostaje rozbudowana do 6000 Wp. Wpisz 3000, a strona Porównanie będzie od rozbudowy oczekiwać 5000 kWh rocznie. Puste: oczekiwane kWh odpowiadają już dzisiejszej mocy.'
 );
 ?>

@@ -175,7 +175,7 @@ return array(
 	'Power of the panels over time' => 'Modulleistung im Zeitverlauf',
 	'Only if the plant has been extended. One line for each date:' => 'Nur wenn die Anlage erweitert wurde. Eine Zeile pro Datum:',
 	'year-month-day power in Wp' => 'Jahr-Monat-Tag Leistung in Wp',
-	'The expected production is for' => 'Der erwartete Ertrag gilt für',
+	'Power used for the expected production' => 'Leistung für den erwarteten Ertrag',
 	'Empty: the current power' => 'Leer: die aktuelle Leistung',
 	'Save interface cfg.' => 'Konfiguration der Oberfläche speichern',
 	'An address must start with http://, https:// or / : {1}' => 'Eine Adresse muss mit http://, https:// oder / beginnen: {1}',
@@ -285,6 +285,6 @@ return array(
 	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Fügt meterN dem Menü der neuen Oberfläche hinzu. Geben Sie die Adresse Ihres meterN ein, zum Beispiel /metern/. Es ist nur ein Link: Es werden keine Daten ausgetauscht.',
 	'Adds to the menu a link to the first page of your web server, for example /' => 'Fügt dem Menü einen Link zur Startseite Ihres Webservers hinzu, zum Beispiel /',
 	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'Die kWh/kWp jedes Zeitraums verwenden die damalige Leistung. Erste Zeile: Start der Anlage. Letzte Zeile: die heutige Leistung. Die Energie jedes Strings wird ab dem letzten Datum gezählt.',
-	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Die Leistung, für die Sie den erwarteten Monatsertrag in der Konfiguration des Wechselrichters berechnet haben. In den anderen Zeiträumen wird er auf die damalige Leistung umgerechnet.'
+	'The kWh you expect in each month are in the Inverter page, and you worked them out for a plant of a certain power: write that power here. Example: 2500 kWh a year expected with 3000 Wp, then the plant is extended to 6000 Wp. Write 3000, and the Comparison page will expect 5000 kWh a year from the extension on. Empty: the expected kWh are already those for the power of today.' => 'Die für jeden Monat erwarteten kWh stehen auf der Seite Wechselrichter und wurden für eine Anlage mit einer bestimmten Leistung berechnet: Geben Sie diese Leistung hier ein. Beispiel: 2500 kWh pro Jahr bei 3000 Wp erwartet, dann wird die Anlage auf 6000 Wp erweitert. Geben Sie 3000 ein, und die Seite Vergleich erwartet ab der Erweiterung 5000 kWh pro Jahr. Leer: Die erwarteten kWh gelten bereits für die heutige Leistung.'
 );
 ?>
