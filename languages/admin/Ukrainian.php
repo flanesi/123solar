@@ -278,6 +278,7 @@ return array(
 	'Show the plant' => 'Перейти до станції',
 	'123Solar is stopped' => '123Solar зупинено',
 	'Start' => 'Запустити',
-	'Stop' => 'Зупинити'
+	'Stop' => 'Зупинити',
+	'Open the administration' => 'Відкрити адміністрування'
 );
 ?>

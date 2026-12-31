@@ -87,8 +87,12 @@ if (strstr($CURDIR, '_INSTALL')) {
 <br><br>" . tr('Credentials have been created as {1}', 'config/.htpasswd') . "
 <br>
 <br>" . tr('The administration access is currently only permitted from your local network :') . "
-<br><br><INPUT TYPE='button' onClick=\"location.href='http://$localip$trimmed/admin/admin.php'\" value='http://$localip'> " . tr('or') . " <INPUT TYPE='button' onClick=\"location.href='https://$localip$trimmed/admin/admin.php'\" value='https://$localip'></div>
-";
+<br><br>";
+	if (is_private($_SERVER['REMOTE_ADDR'])) {
+		echo "<button type='button' class='primario' onClick=\"location.href='admin.php'\">" . tr('Open the administration') . "</button></div>\n";
+	} else {
+		echo "<INPUT TYPE='button' onClick=\"location.href='http://$localip$trimmed/admin/admin.php'\" value='http://$localip'> " . tr('or') . " <INPUT TYPE='button' onClick=\"location.href='https://$localip$trimmed/admin/admin.php'\" value='https://$localip'></div>\n";
+	}
 } elseif (isset($_SERVER["PHP_AUTH_USER"])) {
 	header('Location: admin.php');
 }

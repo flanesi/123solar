@@ -278,6 +278,7 @@ return array(
 	'Show the plant' => 'Zobrazit elektrárnu',
 	'123Solar is stopped' => '123Solar je zastaven',
 	'Start' => 'Spustit',
-	'Stop' => 'Zastavit'
+	'Stop' => 'Zastavit',
+	'Open the administration' => 'Otevřít správu'
 );
 ?>

@@ -278,6 +278,7 @@ return array(
 	'Show the plant' => 'Vai all\'impianto',
 	'123Solar is stopped' => '123Solar è fermo',
 	'Start' => 'Avvia',
-	'Stop' => 'Ferma'
+	'Stop' => 'Ferma',
+	'Open the administration' => 'Entra nell\'amministrazione'
 );
 ?>

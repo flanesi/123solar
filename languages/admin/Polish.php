@@ -278,6 +278,7 @@ return array(
 	'Show the plant' => 'Pokaż instalację',
 	'123Solar is stopped' => '123Solar jest zatrzymany',
 	'Start' => 'Uruchom',
-	'Stop' => 'Zatrzymaj'
+	'Stop' => 'Zatrzymaj',
+	'Open the administration' => 'Otwórz administrację'
 );
 ?>
