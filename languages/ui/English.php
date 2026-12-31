@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Energy of each string',
 	'strings_calc' => 'Energy of the strings: the power measured on each string, added up over time (one reading every 5 minutes) and adjusted to the total counted by the inverter.',
 	'strings_part' => 'From {a} to {b}: {n} of {m} days have the details of the strings.',
+	'strings_since' => 'Only since {d}: before the extension of the plant the strings were not those of today.',
 	'chart_view' => 'Chart view',
 	'whole_day' => 'Day',
 	'live' => 'Live',

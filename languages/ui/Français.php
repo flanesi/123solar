@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Énergie de chaque chaîne',
 	'strings_calc' => 'Énergie des chaînes : puissance mesurée sur chaque chaîne, cumulée dans le temps (une mesure toutes les 5 minutes) et ajustée au total compté par l\'onduleur.',
 	'strings_part' => 'Du {a} au {b} : {n} jours sur {m} ont les détails des chaînes.',
+	'strings_since' => 'Seulement depuis le {d} : avant l\'extension de l\'installation, les chaînes n\'étaient pas celles d\'aujourd\'hui.',
 	'chart_view' => 'Vue du graphique',
 	'whole_day' => 'Journée',
 	'live' => 'En direct',

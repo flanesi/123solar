@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Energia di ogni stringa',
 	'strings_calc' => 'Energia delle stringhe: potenza misurata su ogni stringa, sommata nel tempo (una lettura ogni 5 minuti) e adeguata al totale contato dall\'inverter.',
 	'strings_part' => 'Dal {a} al {b}: {n} giorni su {m} hanno i dettagli delle stringhe.',
+	'strings_since' => 'Solo dal {d}: prima dell\'ampliamento le stringhe non erano quelle attuali.',
 	'chart_view' => 'Vista del grafico',
 	'whole_day' => 'Giornata',
 	'live' => 'Dal vivo',

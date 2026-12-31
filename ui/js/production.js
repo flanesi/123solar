@@ -110,11 +110,14 @@ function disegna() {
 }
 
 /* ---------- Energia delle stringhe ----------
- * Un anno alla volta, solo quando serve: la prima volta il calcolo può richiedere tempo */
+ * Un anno alla volta, solo quando serve: la prima volta il calcolo può richiedere tempo.
+ * Prima dell'ultimo ampliamento le stringhe erano altre, o collegate in un altro modo: quei giorni non si contano */
 const STR = { anni: {}, attesa: false }, ampliamento = Date.parse(uno.history[uno.history.length - 1].from);
 function mostraStringhe(giorni) {
   if (tutti || uno.strings.length < 2) return;
   S.giorni = giorni;
+  const primi = giorni.length; giorni = giorni.filter(x => x.g >= ampliamento);
+  if (!giorni.length) { $('blocco-stringhe').hidden = true; return; }
   const anni = [...new Set(giorni.map(x => new Date(x.g).getUTCFullYear()))], manca = anni.reverse().find(a => !STR.anni[a] || !STR.anni[a].fine);
   if (manca !== undefined) leggiStringhe(manca);
   const e = [null, null, null, null], noti = giorni.filter(x => {
@@ -124,9 +127,10 @@ function mostraStringhe(giorni) {
   });
   $('blocco-stringhe').hidden = manca === undefined && !noti.length;
   $('stringhe').hidden = !noti.length;
-  if (noti.length) tabellaStringhe('stringhe', e, noti[0].g >= ampliamento);
+  if (noti.length) tabellaStringhe('stringhe', e, true);
   const lungo = g => data(g, { day: 'numeric', month: 'long', year: 'numeric' }), prodotti = giorni.filter(x => x.k > 0).length, coperti = noti.filter(x => x.k > 0).length;
-  scrivi('periodo-stringhe', manca !== undefined ? t(STR.errore ? 'no_data_retry' : 'loading') : noti.length && coperti < prodotti ? t('strings_part', { a: lungo(noti[0].g), b: lungo(noti[noti.length - 1].g), n: noti.length, m: giorni.length }) : '');
+  const solo = giorni.length < primi ? t('strings_since', { d: lungo(ampliamento) }) + ' ' : '';
+  scrivi('periodo-stringhe', solo + (manca !== undefined ? t(STR.errore ? 'no_data_retry' : 'loading') : noti.length && coperti < prodotti ? t('strings_part', { a: lungo(noti[0].g), b: lungo(noti[noti.length - 1].g), n: noti.length, m: giorni.length }) : ''));
 }
 async function leggiStringhe(anno) {
   if (STR.attesa) return;

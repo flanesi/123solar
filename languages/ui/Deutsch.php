@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Energie je String',
 	'strings_calc' => 'Energie der Strings: die an jedem String gemessene Leistung, über die Zeit summiert (ein Messwert alle 5 Minuten) und an die vom Wechselrichter gezählte Summe angepasst.',
 	'strings_part' => 'Vom {a} bis {b}: {n} von {m} Tagen enthalten die Details der Strings.',
+	'strings_since' => 'Erst ab {d}: vor der Erweiterung der Anlage waren die Strings nicht die heutigen.',
 	'chart_view' => 'Diagrammansicht',
 	'whole_day' => 'Tag',
 	'live' => 'Live',

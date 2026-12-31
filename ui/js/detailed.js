@@ -76,8 +76,8 @@ function mostra() {
   const m = D && D.uscita.length ? D.uscita.reduce((a, b) => b[1] > a[1] ? b : a) : null;
   scrivi('massimo', m ? f(m[1]) : n); scrivi('ora-massimo', m && m[1] > 0 ? t('at', { h: hhmm(m[0]) }) : ' ');
   scrivi('letture', D ? f(D.n) : n); scrivi('orario', D ? t('from_to', { a: hhmm(D.da), b: hhmm(D.a) }) : ' ');
-  $('blocco-stringhe').hidden = !D || !D.stringhe || uno.strings.length < 2;
-  if (!$('blocco-stringhe').hidden) tabellaStringhe('stringhe', D.stringhe, S.g >= ampliamento);
+  $('blocco-stringhe').hidden = !D || !D.stringhe || uno.strings.length < 2 || S.g < ampliamento; // prima le stringhe erano altre
+  if (!$('blocco-stringhe').hidden) tabellaStringhe('stringhe', D.stringhe, true);
   // Le misure assenti in questo giorno non si propongono
   G.forEach(x => { $('c-' + x.id).closest('label').hidden = !!D && !ha(D, x); });
   document.querySelectorAll('#gruppi fieldset').forEach(e => { e.hidden = !e.querySelector('label:not([hidden])'); });

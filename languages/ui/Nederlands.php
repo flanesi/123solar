@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Energie per string',
 	'strings_calc' => 'Energie van de strings: het op elke string gemeten vermogen, opgeteld in de tijd (één meting per 5 minuten) en aangepast aan het totaal dat de omvormer telt.',
 	'strings_part' => 'Van {a} tot {b}: {n} van {m} dagen hebben de details van de strings.',
+	'strings_since' => 'Alleen vanaf {d}: vóór de uitbreiding van de installatie waren de strings niet die van nu.',
 	'chart_view' => 'Grafiekweergave',
 	'whole_day' => 'Dag',
 	'live' => 'Live',

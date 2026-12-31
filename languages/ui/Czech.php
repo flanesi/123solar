@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Energie jednotlivých stringů',
 	'strings_calc' => 'Energie stringů: výkon naměřený na každém stringu, sečtený v čase (jedno čtení každých 5 minut) a přizpůsobený celku změřenému střídačem.',
 	'strings_part' => 'Od {a} do {b}: podrobnosti o strinzích má {n} z {m} dnů.',
+	'strings_since' => 'Pouze od {d}: před rozšířením elektrárny nebyly stringy stejné jako dnes.',
 	'chart_view' => 'Zobrazení grafu',
 	'whole_day' => 'Den',
 	'live' => 'Živě',

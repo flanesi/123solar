@@ -130,6 +130,7 @@ return array(
 	'strings_energy' => 'Energia każdego stringu',
 	'strings_calc' => 'Energia stringów: moc zmierzona na każdym stringu, zsumowana w czasie (jeden odczyt co 5 minut) i dopasowana do sumy zliczonej przez falownik.',
 	'strings_part' => 'Od {a} do {b}: szczegóły stringów ma {n} z {m} dni.',
+	'strings_since' => 'Tylko od {d}: przed rozbudową instalacji stringi nie były takie jak dziś.',
 	'chart_view' => 'Widok wykresu',
 	'whole_day' => 'Dzień',
 	'live' => 'Na żywo',
