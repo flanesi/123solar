@@ -226,6 +226,7 @@ if ($startstop != 'start' && $startstop != 'stop') {
 	echo "</form>
 <br><img src='../styles/default/images/sqe.gif'><a href='admin_main.php'>Main configuration</a>
 <br><br><img src='../styles/default/images/sqe.gif'><a href='admin_invt.php'>Inverter(s) configuration</a>
+<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_ui.php'>Web interface configuration</a>
 <br><br><img src='../styles/default/images/sqe.gif'><a href='admin_pvo.php'>PVoutput configuration</a> <a href='http://www.pvoutput.org/listteam.jsp?tid=317' target='_blank'><img src='../images/link.png' width=16 height=16 border=0></a>
 <br><br><img src='../styles/default/images/sqe.gif'><a href='help.php'>Help and debugger</a>
 <br><br><span id='msg'><span>

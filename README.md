@@ -21,6 +21,11 @@ Both AC and DC power must always be disconnected. Even though, this will not be 
 - Go then in your browser for configuration http://yourIP/123solar/admin/
 - If the systemd unit is used, a sudoers file is needed, like www-data.sudoers file in examples 
 
+# Web interface
+Two interfaces read the same data: the modern one in ui/, for computers and phones, and the classic one with its styles.
+Choose which one opens first in the administration (Web interface configuration). Every browser remembers its last choice.
+The texts of the modern interface are in languages/ui/, a missing text or language is shown in English.
+
 # Support, Update & Contact
 Check the wiki and the 'Help and debugger' section in the administration section. It usually respond to most common(s) issue(s).
   

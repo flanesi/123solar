@@ -193,13 +193,13 @@ if (isset($latestfile)) {
 	for ($invt_num = $strto; $invt_num <= $upto; $invt_num++) {
 		if ($fileUTCdate[$invt_num] == $latestfile) { // skip older files
 			$data[$m] = array(
-				'name' => "${'INVNAME'.$invt_num}",
+				'name' => ${'INVNAME' . $invt_num},
 				'data' => $stack[$invt_num],
 				'type' => 'areaspline'
 			);
 		} else {
 			$data[$m] = array(
-				'name' => "${'INVNAME'.$invt_num}",
+				'name' => ${'INVNAME' . $invt_num},
 				'data' => array(
 					array(
 						$LastTime,
@@ -224,7 +224,7 @@ if (isset($latestfile)) {
 
 } else {
 	$data[0]    = array(
-		'name' => "${'INVNAME'.$invt_num}",
+		'name' => ${'INVNAME' . $invt_num},
 		'data' => null,
 		'type' => 'areaspline'
 	);

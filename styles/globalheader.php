@@ -6,7 +6,9 @@
  */
 
 
-define('checkaccess', TRUE);
+if (!defined('checkaccess')) {
+	define('checkaccess', TRUE);
+}
 include 'config/config_main.php';
 include 'scripts/links.php';
 date_default_timezone_set($DTZ);
@@ -50,5 +52,11 @@ echo '</head>';
 if ($DEBUG) {
 	echo "(Debug mode shouldn't be left permanently)";
 }
+// Way back to the modern interface, whatever the style
+$uitxt = include 'languages/ui/English.php';
+if (is_file("languages/ui/$LANG.php")) {
+	$uitxt = array_merge($uitxt, include "languages/ui/$LANG.php");
+}
+echo "<a href='index.php?ui=modern' style='position:fixed;right:10px;bottom:10px;z-index:9;padding:8px 14px;border-radius:6px;background:#17342b;color:#fff;font:14px sans-serif;text-decoration:none'>" . htmlspecialchars($uitxt['modern'], ENT_QUOTES, 'UTF-8') . '</a>';
 include "styles/$STYLE/header.php";
 ?>

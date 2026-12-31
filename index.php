@@ -6,6 +6,7 @@
  */
 
 
+include 'scripts/uichoice.php';
 include 'styles/globalheader.php';
 include 'config/memory.php';
 if (!file_exists($MEMORY)) {

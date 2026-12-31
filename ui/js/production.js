@@ -1,0 +1,142 @@
+/* Pagina Storico produzione: anni, mesi e giorni.
+ * Tutto si ricava dai valori giornalieri di programproduction. Il periodo mostrato
+ * sta nell'indirizzo (#2026 oppure #2026-08), così funziona il tasto Indietro. */
+(function () {
+'use strict';
+const { $, t, html, scrivi, f, due, data, iso, oggi, scelti, kwp, pagina, leggi, ripeti, giorniProduzione, vuoto, colonne, avvia, alRidimensionamento, scelta } = UI;
+const S = { anni: null, primo: 0, unita: 'kwh', vista: { anno: null, mese: null }, errore: false };
+
+const maiuscola = s => s[0].toUpperCase() + s.slice(1);
+const nomeMese = (a, m, stile = 'long') => data(Date.UTC(a, m, 1), { month: stile });
+const val = x => S.unita === 'resa' ? x.r : x.k;
+const unita = () => S.unita === 'resa' ? 'kWh/kWp' : 'kWh';
+const num = (v, grande) => f(v, S.unita === 'resa' ? (v >= 100 ? 0 : v >= 20 ? 1 : 2) : grande || v >= 1000 ? 0 : 1);
+const somma = g => g.reduce((s, x) => ({ k: s.k + x.k, r: s.r + x.r }), { k: 0, r: 0 });
+
+/* Da programproduction a { anno: [12 mesi di giorni {g, k: kWh, r: kWh/kWp}] } */
+function prepara(j) {
+  const giorni = giorniProduzione(j);
+  if (!giorni.length) return false;
+  S.primo = giorni[0].g; S.anni = {};
+  giorni.forEach(x => {
+    const d = new Date(x.g), a = d.getUTCFullYear();
+    (S.anni[a] = S.anni[a] || Array.from({ length: 12 }, () => []))[d.getUTCMonth()].push(x);
+  });
+  return true;
+}
+const elenco = () => Object.keys(S.anni).map(Number);
+
+/* ---------- Riepilogo ---------- */
+function mostraNumeri() {
+  document.querySelectorAll('.u').forEach(e => { e.textContent = unita(); });
+  const anni = elenco(), a = anni[anni.length - 1], questo = S.anni[a].flat(), fine = questo[questo.length - 1].g;
+  const tot = val(somma(questo));
+  scrivi('et-anno', t('year_n', { y: a })); scrivi('anno', num(tot, true));
+  if (S.anni[a - 1]) {
+    const d = new Date(fine), limite = Date.UTC(a - 1, d.getUTCMonth(), d.getUTCDate());
+    const p = val(somma(S.anni[a - 1].flat().filter(x => x.g <= limite)));
+    // Se l'anno prima è cominciato a impianto spento il confronto non avrebbe senso
+    if (p > 0 && S.primo <= Date.UTC(a - 1, 0, 1)) { const q = Math.round((tot / p - 1) * 100); scrivi('cfr-anno', (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q) + t('percent_same_date', { y: a - 1 })); }
+    else scrivi('cfr-anno', ' ');
+  }
+  const tutti = anni.flatMap(x => S.anni[x].flat());
+  scrivi('totale', num(val(somma(tutti)), true)); scrivi('dal', t('since', { d: data(S.primo, { day: 'numeric', month: 'long', year: 'numeric' }) }));
+  const mesi = anni.flatMap(x => S.anni[x].map((g, m) => ({ a: x, m, v: val(somma(g)) }))), mm = mesi.reduce((x, y) => y.v > x.v ? y : x);
+  scrivi('mese', num(mm.v)); scrivi('quale-mese', nomeMese(mm.a, mm.m) + ' ' + mm.a);
+  const gg = tutti.reduce((x, y) => val(y) > val(x) ? y : x);
+  scrivi('giorno', num(val(gg))); scrivi('quale-giorno', data(gg.g, { day: 'numeric', month: 'long', year: 'numeric' }));
+  const cambi = [...new Set(scelti.flatMap(i => i.history.map(p => Date.parse(p.from))))].filter(x => x > S.primo).sort((x, y) => x - y);
+  scrivi('nota-potenza', cambi.length ? t('extension_note', { l: cambi.map(x => t('kwp_from', { k: f(kwp(x), 1), d: data(x, { day: 'numeric', month: 'long', year: 'numeric' }) })).join(', ') }) : '');
+}
+
+/* ---------- Grafico ---------- */
+function leggiIndirizzo() {
+  const m = /^#(\d{4})(?:-(\d{2}))?$/.exec(location.hash), a = m && +m[1], n = m && m[2] ? +m[2] - 1 : null;
+  S.vista = a && S.anni[a] ? { anno: a, mese: n !== null && n < 12 && S.anni[a][n].length ? n : null } : { anno: null, mese: null };
+}
+const indirizzo = (a, m) => a === null ? '#' : '#' + a + (m === null || m === undefined ? '' : '-' + due(m + 1));
+
+function vicini() {
+  const { anno: a, mese: m } = S.vista;
+  if (a === null) return [null, null];
+  if (m === null) return [S.anni[a - 1] ? indirizzo(a - 1) : null, S.anni[a + 1] ? indirizzo(a + 1) : null];
+  const passo = d => { const t = new Date(Date.UTC(a, m + d, 1)), y = t.getUTCFullYear(), n = t.getUTCMonth(); return S.anni[y] && S.anni[y][n].length ? indirizzo(y, n) : null; };
+  return [passo(-1), passo(1)];
+}
+
+function disegna() {
+  if (!S.anni) return vuoto('g-storico', S.errore ? t('no_data_retry') : t('loading'));
+  const { anno: a, mese: m } = S.vista, og = new Date(oggi()), u = ' ' + unita();
+  const pezzi = [a === null ? `<b aria-current="page">${html(t('all_years'))}</b>` : `<a href="#">${html(t('all_years'))}</a>`];
+  if (a !== null) pezzi.push(m === null ? `<b aria-current="page">${a}</b>` : `<a href="${indirizzo(a)}">${a}</a>`);
+  if (m !== null) pezzi.push(`<b aria-current="page">${maiuscola(nomeMese(a, m))}</b>`);
+  $('percorso').innerHTML = pezzi.join('<span aria-hidden="true">/</span>');
+  const [p, d] = vicini();
+  $('frecce').hidden = a === null; $('prima').disabled = !p; $('dopo').disabled = !d;
+
+  let voci, corso, o, giorni;
+  if (a === null) {
+    giorni = elenco().flatMap(x => S.anni[x].flat());
+    voci = elenco().map(x => {
+      const g = S.anni[x].flat(), z = g.filter(y => !y.k).length, parziale = g[0].g > Date.UTC(x, 0, 1) || x === og.getUTCFullYear();
+      return { v: val(somma(g)), sotto: String(x), nome: String(x), href: indirizzo(x), parziale, righe: z ? [t('days_zero', { n: z })] : [] };
+    });
+    o = { largo: 40, aria: t('aria_years') }; corso = 'year';
+  } else if (m === null) {
+    giorni = S.anni[a].flat();
+    voci = S.anni[a].map((g, i) => {
+      const prec = S.anni[a - 1] && S.anni[a - 1][i], rif = prec && prec.length ? val(somma(prec)) : null;
+      const righe = rif === null ? [] : [(a - 1) + ': ' + num(rif) + u], z = g.filter(y => !y.k).length;
+      if (z) righe.push(t('days_zero', { n: z }));
+      return { v: g.length ? val(somma(g)) : null, rif, sotto: nomeMese(a, i, 'short'), nome: maiuscola(nomeMese(a, i)) + ' ' + a, href: g.length ? indirizzo(a, i) : null, righe,
+        parziale: a === og.getUTCFullYear() && i === og.getUTCMonth() || g.length > 0 && g[0].g > Date.UTC(a, i, 1) };
+    });
+    o = { largo: 32, aria: t('aria_months', { y: a }) }; corso = 'month';
+  } else {
+    giorni = S.anni[a][m];
+    voci = giorni.map(x => ({ v: val(x), sotto: data(x.g, { day: 'numeric' }), nome: data(x.g, { weekday: 'long', day: 'numeric', month: 'long' }), href: pagina('detailed', '#' + iso(x.g)), parziale: x.g === oggi(), righe: [S.unita === 'kwh' ? f(x.r, 2) + ' kWh/kWp' : f(x.k, 1) + ' kWh'] }));
+    o = { largo: 24, aria: t('aria_days', { m: nomeMese(a, m) + ' ' + a }), toccoMostra: true }; corso = 'day';
+  }
+  voci.forEach(x => { x.testo = x.v === null ? t('no_value') : num(x.v) + u; if (x.v !== null) x.cima = m !== null ? f(x.v, S.unita === 'resa' ? 2 : 1) : f(x.v, S.unita === 'resa' && a !== null ? 1 : 0); if (x.parziale) x.nome += ' (' + t('partial') + ')'; });
+  // I periodi incompleti restano fuori dalla media
+  const chiusi = voci.filter(x => x.v !== null && !x.parziale), media = chiusi.length > 1 ? chiusi.reduce((s, x) => s + x.v, 0) / chiusi.length : 0;
+  const zeri = giorni.filter(x => !x.k && x.g !== oggi()).length;
+  scrivi('riepilogo', t(media ? 'total_avg_' + corso : 'total_is', { t: num(val(somma(giorni))) + u, a: num(media) }) + (m !== null && zeri ? ', ' + t('days_zero', { n: zeri }) : ''));
+  const rif = voci.some(x => x.rif);
+  $('legenda').hidden = !rif; if (rif) scrivi('leg-rif', t('same_month', { y: a - 1 }));
+  scrivi('aiuto', t(a === null ? 'pick_year' : m === null ? 'pick_month' : matchMedia('(pointer: coarse)').matches ? 'touch_day' : 'pick_day'));
+  colonne('g-storico', voci, { ...o, media });
+}
+
+/* ---------- Tabella mese per mese ---------- */
+function mostraMesi() {
+  const anni = elenco().reverse(), mesi = {}, S0 = [255, 246, 226], S1 = [240, 160, 32];
+  let max = 0;
+  anni.forEach(a => { mesi[a] = S.anni[a].map(g => g.length ? val(somma(g)) : null); max = Math.max(max, ...mesi[a].map(v => v || 0)); });
+  const dec = S.unita === 'resa' ? 1 : 0;
+  const cella = (a, v, i) => {
+    if (v === null) return '<td></td>';
+    const q = v / max, c = S0.map((x, k) => Math.round(x + (S1[k] - x) * q)).join();
+    return `<td style="background:rgb(${c})"><a href="${indirizzo(a, i)}" aria-label="${nomeMese(a, i)} ${a}: ${num(v)} ${unita()}">${f(v, dec)}</a></td>`;
+  };
+  $('mesi').innerHTML = `<thead><tr><th scope="col">${html(t('year'))}</th>${Array.from({ length: 12 }, (_, i) => `<th scope="col">${nomeMese(2024, i, 'short')}</th>`).join('')}<th scope="col">${html(t('total'))}</th></tr></thead><tbody>${anni.map(a => `<tr><th scope="row"><a href="${indirizzo(a)}">${a}</a></th>${mesi[a].map((v, i) => cella(a, v, i)).join('')}<td class="tot">${f(mesi[a].reduce((s, v) => s + (v || 0), 0))}</td></tr>`).join('')}</tbody>`;
+}
+
+function mostra() { mostraNumeri(); leggiIndirizzo(); disegna(); mostraMesi(); }
+async function aggiorna() {
+  try {
+    const j = await leggi('programproduction');
+    if (!prepara(j)) return vuoto('g-storico', t('no_records'));
+    S.errore = false; mostra();
+  } catch (e) { S.errore = true; if (!S.anni) disegna(); throw e; }
+}
+
+avvia();
+scelta('unita', x => { S.unita = x; if (S.anni) mostra(); });
+$('prima').onclick = () => { location.hash = vicini()[0]; };
+$('dopo').onclick = () => { location.hash = vicini()[1]; };
+$('mesi').addEventListener('click', e => { if (e.target.closest('a')) $('percorso').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+addEventListener('hashchange', () => { if (S.anni) { leggiIndirizzo(); disegna(); } });
+alRidimensionamento(disegna);
+ripeti(aggiorna, 1800000);
+})();
