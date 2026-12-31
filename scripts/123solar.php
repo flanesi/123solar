@@ -379,6 +379,12 @@ while (true) { // To infinity ... and beyond!
 				$myFile     = $INVTDIR . "/csv/$today.csv";
 				file_put_contents($myFile, $stringData, FILE_APPEND);
 
+				// Energy of the strings today, in kWh: I1E, I2E, I3E, I4E
+				foreach (stringsadjusted($myFile, (float) ${'PASSO' . $invt_num}, (float) ${'CORRECTFACTOR' . $invt_num}) as $i => $kwh) {
+					$livememarray['I' . ($i + 1) . "E$invt_num"] = $kwh;
+				}
+				file_put_contents($LIVEMEMORY, json_encode($livememarray));
+
 				$memarray["Last$invt_num"] = $KWHT;
 				$memarray['status']        = '123Solar running';
 

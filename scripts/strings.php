@@ -57,6 +57,40 @@ function stringsday($file) {
 
 
 /**
+ * Energy of the strings in a day, as the modern interface shows it: adjusted so that
+ * their sum is the energy counted by the inverter
+ *
+ * @param string  $file   data/invtX/csv/YYYYMMDD.csv
+ * @param float   $passo  pass-over value of the counter
+ * @param float   $factor correction factor
+ * @return array kWh of the 4 strings, null if it is not known
+ */
+function stringsadjusted($file, $passo, $factor) {
+	$sum   = stringsday($file);
+	$total = 0;
+	$prev  = null;
+	foreach (is_file($file) ? file($file, FILE_IGNORE_NEW_LINES) : array() as $line) {
+		$line = explode(',', $line);
+		$kwht = isset($line[27]) ? trim($line[27]) : '';
+		if (!is_numeric($kwht)) {
+			continue;
+		}
+		if ($prev !== null) {
+			$total += $kwht - $prev + ($kwht < $prev && $prev > $passo / 2 ? $passo : 0);
+		}
+		$prev = (float) $kwht;
+	}
+	$dc = array_sum($sum);
+	foreach ($sum as $i => $kwh) {
+		if ($kwh !== null) {
+			$sum[$i] = $dc > 0 ? round($kwh / $dc * $total * $factor, 3) : ($total > 0 ? null : 0);
+		}
+	}
+	return $sum;
+}
+
+
+/**
  * Read the days already worked out
  *
  * @param string  $file
