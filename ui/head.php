@@ -45,13 +45,13 @@ header('Content-type: text/html; charset=utf-8');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#17342b">
+<meta name="theme-color" content="#f6f7f4">
 <title><?php echo t("page_$PAGE") . ', ' . htmlspecialchars($cfg['title'], ENT_QUOTES, 'UTF-8'); ?></title>
 <link rel="icon" href="<?php echo $ICON; ?>">
 <link rel="stylesheet" href="css/style.css?v=<?php echo $VER; ?>">
 </head>
 <body>
-<nav class="menu" id="menu" aria-label="<?php echo t('main_menu'); ?>"></nav>
+<header class="cima" id="menu"></header>
 <noscript><?php echo t('no_script'); ?> <a href="../index.php?ui=classic"><?php echo t('classic'); ?></a></noscript>
 
 <main>

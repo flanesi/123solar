@@ -274,7 +274,6 @@ return array(
 	'Web interface' => 'Вебінтерфейс',
 	'Updates' => 'Оновлення',
 	'Administration' => 'Адміністрування',
-	'More' => 'Більше',
 	'Show the plant' => 'Перейти до станції',
 	'123Solar is stopped' => '123Solar зупинено',
 	'Start' => 'Запустити',

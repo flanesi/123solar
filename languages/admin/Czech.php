@@ -274,7 +274,6 @@ return array(
 	'Web interface' => 'Webové rozhraní',
 	'Updates' => 'Aktualizace',
 	'Administration' => 'Správa',
-	'More' => 'Další',
 	'Show the plant' => 'Zobrazit elektrárnu',
 	'123Solar is stopped' => '123Solar je zastaven',
 	'Start' => 'Spustit',

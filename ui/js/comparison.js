@@ -1,10 +1,10 @@
-/* Pagina Confronto: due mesi o due anni, oppure un periodo e la produzione attesa.
- * I periodi stanno nell'indirizzo: #2026-08_2025-08, #2026_2025, #2026-08_expected.
+/* Storico, confronto: due mesi o due anni, oppure un periodo e la produzione attesa.
+ * I giorni arrivano da production.js, che decide anche quando mostrarlo. I periodi stanno nell'indirizzo: #2026-08_2025-08, #2026_2025, #2026-08_expected.
  * I totali contano solo i giorni che entrambi i periodi hanno, e solo giornate concluse. */
 (function () {
 'use strict';
-const { GIORNO, $, t, html, scrivi, f, due, data, iso, oggi, scelti, kwpDi, kwp, pagina, leggi, ripeti, scala, tela, monta, fumetto, colonne, giorniProduzione, avvia, alRidimensionamento, scelta } = UI;
-const S = { giorni: null, attesa: null, unita: 'kwh', a: null, b: null, stato: 'attesa' };
+const { GIORNO, $, t, html, scrivi, f, due, data, iso, oggi, scelti, kwpDi, kwp, giorno, viste, scala, tela, monta, fumetto, colonne, alRidimensionamento } = UI;
+const S = { giorni: null, attesa: null, unita: 'kwh', a: null, b: null, stato: 'attesa', attiva: false };
 const PASSI = [.05, .1, .2, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
 
 const maiuscola = s => s[0].toUpperCase() + s.slice(1);
@@ -45,6 +45,7 @@ function giorniAttesi(p, annuale) {
 
 /* ---------- Pagina ---------- */
 function mostra() {
+  if (!S.attiva) return;
   document.querySelectorAll('.u').forEach(e => { e.textContent = unita(); });
   if (S.giorni) riempiScelte();
   const avviso = x => {
@@ -134,11 +135,11 @@ function perPeriodo(A, B, da, a, annuale, nB) {
       cima: v === null ? '' : f(v, annuale ? (S.unita === 'resa' ? 1 : 0) : S.unita === 'resa' ? 2 : 1),
       sotto: annuale ? nomeMese(i, 'short') : String(i + 1),
       nome: annuale ? maiuscola(nomeMese(i)) + (parziale ? ' (' + t('partial') + ')' : '') : gA.length ? data(gA[0].g, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : maiuscola(t('day_n', { d: i + 1 })),
-      href: v === null ? null : annuale ? indirizzo({ anno, mese: i }, S.b === 'attesa' ? 'attesa' : { anno: S.b.anno, mese: i }) : pagina('detailed', '#' + iso(gA[0].g))
+      href: v === null ? null : annuale ? indirizzo({ anno, mese: i }, S.b === 'attesa' ? 'attesa' : { anno: S.b.anno, mese: i }) : giorno(gA[0].g)
     };
   });
   const tocco = matchMedia('(pointer: coarse)').matches;
-  scrivi('aiuto', t((tocco ? 'touch_' : 'pick_') + (annuale ? 'month_compare' : 'day')));
+  scrivi('aiuto-confronto', t((tocco ? 'touch_' : 'pick_') + (annuale ? 'month_compare' : 'day')));
   colonne('g-colonne', voci, { largo: annuale ? 32 : 24, aria: t(annuale ? 'month_by_month' : 'day_by_day'), toccoMostra: true });
 }
 
@@ -146,25 +147,19 @@ function perPeriodo(A, B, da, a, annuale, nB) {
 const anni = () => [...new Set(S.giorni.map(x => new Date(x.g).getUTCFullYear()))].reverse();
 const opzioni = (id, voci, scelto) => { const h = voci.map(([v, x]) => `<option value="${v}">${html(x)}</option>`).join(''), e = $(id); if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } e.value = String(scelto); };
 const MESI = Array.from({ length: 12 }, (_, i) => [i, maiuscola(nomeMese(i))]);
+/* I pulsanti sopra il grafico bastano per l'anno prima e per la produzione attesa: le altre scelte compaiono solo se servono */
+const annoPrima = () => S.b !== 'attesa' && S.b.anno === S.a.anno - 1 && S.b.mese === S.a.mese;
 function riempiScelte() {
-  $('periodi').hidden = false;
-  const an = anni().map(a => [a, a]), annuale = S.a.mese === null;
-  opzioni('mese-a', [['', t('whole_year')], ...MESI], annuale ? '' : S.a.mese); opzioni('anno-a', an, S.a.anno);
-  opzioni('mese-b', annuale ? [['', t('whole_year')]] : MESI, annuale ? '' : S.b === 'attesa' ? S.a.mese : S.b.mese);
-  $('mese-b').disabled = annuale || S.b === 'attesa';
-  opzioni('anno-b', [...(S.attesa ? [['attesa', t('expected')]] : []), ...an], S.b === 'attesa' ? 'attesa' : S.b.anno);
-  $('anno-prima').disabled = !an.some(x => x[0] === S.a.anno - 1);
+  $('periodi').hidden = S.b === 'attesa' || annoPrima() && !S.altro;
+  if (S.b === 'attesa') return;
+  const annuale = S.a.mese === null;
+  opzioni('mese-b', annuale ? [['', t('whole_year')]] : MESI, annuale ? '' : S.b.mese);
+  $('mese-b').disabled = annuale;
+  opzioni('anno-b', anni().map(a => [a, a]), S.b.anno);
 }
 const vai = (a, b) => { location.hash = indirizzo(a, b); };
 $('periodi').addEventListener('submit', e => e.preventDefault());
-$('periodi').addEventListener('change', () => {
-  const m = $('mese-a').value === '' ? null : +$('mese-a').value, a = { anno: +$('anno-a').value, mese: m };
-  if ($('anno-b').value === 'attesa') return vai(a, 'attesa');
-  // Se i due mesi erano uguali, cambiando il primo si sposta anche il secondo
-  const mB = $('mese-b').value, insieme = S.b === 'attesa' || S.b.mese === null || S.b.mese === S.a.mese;
-  vai(a, { anno: +$('anno-b').value, mese: m === null ? null : mB === '' || (insieme && m !== S.a.mese) ? m : +mB });
-});
-$('anno-prima').onclick = () => vai(S.a, { anno: S.a.anno - 1, mese: S.a.mese });
+$('periodi').addEventListener('change', () => { S.altro = true; vai(S.a, { anno: +$('anno-b').value, mese: S.a.mese === null ? null : +$('mese-b').value }); });
 
 function dallIndirizzo() {
   const m = /^#(\d{4})(?:-(\d{2}))?_(?:(expected)|(\d{4})(?:-(\d{2}))?)$/.exec(location.hash), an = anni();
@@ -178,19 +173,32 @@ function dallIndirizzo() {
   S.a = { anno, mese: ieri.getUTCMonth() }; S.b = { anno: an.includes(anno - 1) ? anno - 1 : anno, mese: S.a.mese };
 }
 
-async function aggiorna() {
-  try {
-    const p = await leggi('programproduction');
-    const g = giorniProduzione(p);
-    S.attesa = scelti.some(i => i.expected.some(x => x > 0));
-    if (!g.length) S.stato = 'vuoto'; else { S.giorni = g; S.stato = 'ok'; dallIndirizzo(); }
-    mostra();
-  } catch (e) { S.stato = 'errore'; if (!S.giorni) mostra(); throw e; }
+/* Il periodo prima o dopo: si spostano insieme tutti e due */
+function vicini() {
+  if (!S.a) return [null, null];
+  const an = anni(), passo = d => {
+    const sposta = p => { if (p === 'attesa') return p; const x = new Date(Date.UTC(p.anno + (p.mese === null ? d : 0), (p.mese || 0) + (p.mese === null ? 0 : d), 1)); return { anno: x.getUTCFullYear(), mese: p.mese === null ? null : x.getUTCMonth() }; };
+    const a = sposta(S.a), b = sposta(S.b), c = p => p === 'attesa' || S.giorni.some(x => x.g >= limiti(p)[0] && x.g <= limiti(p)[1]);
+    return an.includes(a.anno) && c(a) && c(b) ? indirizzo(a, b) : null;
+  };
+  return [passo(-1), passo(1)];
 }
-
-avvia();
-scelta('unita', x => { S.unita = x; mostra(); });
-addEventListener('hashchange', () => { if (S.giorni) { dallIndirizzo(); mostra(); } });
+viste.confronto = {
+  dati(g) { S.giorni = g; S.stato = g.length ? 'ok' : 'vuoto'; if (!g.length) S.giorni = null; S.attesa = scelti.some(i => i.expected.some(x => x > 0)); },
+  errore() { if (!S.giorni) { S.stato = 'errore'; mostra(); } },
+  unita(u) { S.unita = u; mostra(); },
+  mostra() { S.attiva = true; if (S.giorni) dallIndirizzo(); mostra(); },
+  nascondi() { S.attiva = false; S.altro = false; },
+  vicini, periodo: () => S.a,
+  scelta: () => !S.b ? '' : S.b === 'attesa' ? 'attesa' : annoPrima() && !S.altro ? 'prima' : 'altro',
+  /* Indirizzo del confronto scelto per un periodo; null se non è possibile */
+  verso(a, come) {
+    S.altro = come === 'altro';
+    if (come === 'attesa') return indirizzo(a, 'attesa');
+    const b = { anno: a.anno - 1, mese: a.mese }, an = anni();
+    if (an.includes(b.anno)) return indirizzo(a, b);
+    return come === 'altro' ? indirizzo(a, { anno: an.find(x => x !== a.anno) || a.anno, mese: a.mese }) : null;
+  }
+};
 alRidimensionamento(() => { if (S.giorni) mostra(); });
-ripeti(aggiorna, 1800000);
 })();

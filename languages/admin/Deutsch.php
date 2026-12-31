@@ -274,7 +274,6 @@ return array(
 	'Web interface' => 'Weboberfläche',
 	'Updates' => 'Aktualisierungen',
 	'Administration' => 'Verwaltung',
-	'More' => 'Mehr',
 	'Show the plant' => 'Zur Anlage',
 	'123Solar is stopped' => '123Solar ist gestoppt',
 	'Start' => 'Starten',

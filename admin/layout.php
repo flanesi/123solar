@@ -3,7 +3,7 @@
  * /srv/http/123solar/admin/layout.php
  *
  * Start and end of the administration pages, with the look of the modern
- * interface: ui/css/style.css has the colors and the menu, css/admin.css the rest
+ * interface: ui/css/style.css has the colors and the bar at the top, css/admin.css the rest
  *
  * @package default
  */
@@ -18,12 +18,10 @@
  */
 function admintop($page, $title, $menu = true) {
 	global $TITLE;
-	$main = array(
+	$pages = array(
 		'admin' => tr('Status'),
 		'admin_main' => tr('General'),
-		'admin_invt' => tr('Inverter(s)')
-	);
-	$more = array(
+		'admin_invt' => tr('Inverter(s)'),
 		'admin_ui' => tr('Web interface'),
 		'admin_pvo' => 'PVoutput',
 		'help' => tr('Help and debugger'),
@@ -39,25 +37,22 @@ function admintop($page, $title, $menu = true) {
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
 <meta name='robots' content='noindex, nofollow'>
-<meta name='theme-color' content='#17342b'>
+<meta name='theme-color' content='#f6f7f4'>
 <title>" . tr('123Solar Administration') . "</title>
 <link rel='icon' href='../images/favicon.ico'>
 <link rel='stylesheet' href='../ui/css/style.css?v=" . filemtime(__DIR__ . '/../ui/css/style.css') . "'>
 <link rel='stylesheet' href='css/admin.css?v=" . filemtime(__DIR__ . '/css/admin.css') . "'>
 </head>
 <body>
-<nav class='menu'><div class='marca'><strong>$TITLE</strong><span>" . tr('Administration') . "</span></div>\n";
+<header class='cima'><div class='cima-dentro'><div class='marca'><strong>$TITLE</strong><span>" . tr('Administration') . "</span></div><a class='torna' href='../'>" . tr('Show the plant') . "</a></div>\n";
 	if ($menu) {
-		foreach ($main as $name => $text) {
+		echo "<nav class='sezioni-admin' aria-label='" . tr('Administration') . "'><div>\n";
+		foreach ($pages as $name => $text) {
 			echo $link($name, $text);
 		}
-		echo "<details class='altro' id='altro' open><summary>" . tr('More') . "</summary><div>\n";
-		foreach ($more as $name => $text) {
-			echo $link($name, $text);
-		}
-		echo "<span class='stacco'></span>\n<a href='../'>" . tr('Show the plant') . "</a>\n</div></details>\n";
+		echo "</div></nav>\n";
 	}
-	echo "</nav>
+	echo "</header>
 <main class='admin'>
 <h1>$title</h1>
 ";
@@ -71,13 +66,9 @@ function adminbottom() {
 	echo "
 </main>
 <script>
-(function () { // On small screens the menu is at the bottom, and the last entries are in a list to open
-	var altro = document.getElementById('altro'), stretto = matchMedia('(max-width: 860px)');
-	if (!altro) { return; }
-	function adatta() { altro.open = !stretto.matches; }
-	adatta();
-	stretto.addEventListener('change', adatta);
-	document.addEventListener('click', function (e) { if (stretto.matches && !altro.contains(e.target)) { altro.open = false; } });
+(function () { // On small screens the entries scroll sideways: the current one stays in sight
+	var a = document.querySelector('.sezioni-admin .attiva');
+	if (a) { a.parentNode.parentNode.scrollLeft = a.offsetLeft - 40; }
 })();
 </script>
 </body>

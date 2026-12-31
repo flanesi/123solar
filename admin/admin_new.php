@@ -189,7 +189,7 @@ if ($startstop != 'start' && $startstop != 'stop') {
 		echo "<br><img src='../images/24/sign-error.png' width='24' height='24' border='0'> " . tr('Your config need to be updated ! Please, check and save : {1} file(s)', $err_txt);
 	}
 	echo "</form>
-<ul class='voci'>
+<ul class='elenco'>
 <li><a href='admin_main.php'>" . tr('Main configuration') . "</a></li>
 <li><a href='admin_invt.php'>" . tr('Inverter(s) configuration') . "</a></li>
 <li><a href='admin_ui.php'>" . tr('Web interface configuration') . "</a></li>

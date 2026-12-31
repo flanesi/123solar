@@ -1,5 +1,12 @@
-/* Administration: forms and messages. Colors, menu and base are in ui/css/style.css */
-.admin { max-width: 1240px; }
+/* Administration: forms and messages. Colors, top bar and base are in ui/css/style.css */
+/* Entries under the top bar, on one line that scrolls when there is no room */
+.cima-dentro { grid-template-columns: minmax(0, 1fr) auto; }
+.torna { color: #1c6b45; font-size: 15px; }
+.sezioni-admin { overflow-x: auto; scrollbar-width: none; max-width: 1400px; margin: 0 auto; }
+.sezioni-admin > div { display: flex; gap: 28px; width: max-content; padding: 0 32px; position: relative; }
+.sezioni-admin a { padding: 8px 0 10px; color: var(--tenue); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+.sezioni-admin a:hover { color: var(--testo); } .sezioni-admin a.attiva { color: var(--testo); font-weight: 600; border-bottom-color: var(--sole); }
+@media (max-width: 860px) { .sezioni-admin > div { padding: 0 18px; gap: 24px; } .cima-dentro { padding: 0 18px; } }
 .admin h1 { font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 18px; }
 .admin a { color: #1c6b45; }
 .admin hr, .admin > br, .admin form > br { display: none; }
@@ -57,9 +64,9 @@
 
 /* Status page */
 .admin .stato { margin-bottom: 14px; font-size: 18px; }
-.voci { list-style: none; padding: 0; margin: 30px 0; border-top: 1px solid var(--linea); max-width: 620px; }
-.voci a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--linea); text-decoration: none; font-weight: 600; }
-.voci a:hover { background: #eaefe9; }
+.elenco { list-style: none; padding: 0; margin: 30px 0; border-top: 1px solid var(--linea); max-width: 620px; }
+.elenco a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--linea); text-decoration: none; font-weight: 600; }
+.elenco a:hover { background: #eaefe9; }
 
 /* Lists and diagnostics */
 .admin .quale { margin-bottom: 22px; font-size: 15px; } .admin form > div.quale, .admin form:has(.quale) > div.quale { display: block; position: static; border: 0; padding: 0; }
@@ -73,11 +80,10 @@
 .admin table[width='40%'] { width: auto; } .admin table[width='40%'] td { text-align: left; padding: 5px 26px 5px 0; }
 .admin table[width='50%'] { width: 100%; max-width: 720px; }
 
-@media (max-width: 860px) { .admin form:has(fieldset) > div:last-of-type { bottom: calc(60px + env(safe-area-inset-bottom)); } }
+@media (max-width: 860px) { body { padding-bottom: 0; } }
 @media (max-width: 600px) {
   .admin form fieldset, .admin form:has(> table) { grid-template-columns: 1fr 1fr; gap: 16px; }
   .admin form table:not(.tabella) td.largo, .admin form table:not(.tabella) td:has(input[size='42']) { grid-column: 1 / -1; }
   .admin input[type=text], .admin input[type=email], .admin select { width: 100%; }
   .admin form:has(fieldset) > div:last-of-type { position: static; }
-  .menu:not(:has(.altro)) { display: none; }
 }

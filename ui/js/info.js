@@ -1,7 +1,7 @@
 /* Pagina Informazioni: impianto, inverter, stato del server ed eventi (data.php?get=info). */
 (function () {
 'use strict';
-const { C, $, t, scrivi, f, data, uno, kwp, oggi, pagina, iso, leggi, leggiDati, ripeti, riga, avvia } = UI;
+const { C, $, t, scrivi, f, data, uno, kwp, oggi, giorno, leggi, leggiDati, ripeti, riga, avvia } = UI;
 const S = { eventi: null, filtro: 'controllare', giorni: 15, info: false };
 const maiuscola = s => s[0].toUpperCase() + s.slice(1);
 const tabella = (id, righe) => $(id).replaceChildren(...righe.filter(r => r && r[1]).map(r => riga(...r)));
@@ -110,7 +110,7 @@ function mostraEventi() {
   const chiavi = [...G.keys()].sort((a, b) => b - a), nodo = (tag, c, x) => { const e = document.createElement(tag); if (c) e.className = c; if (x) e.textContent = x; return e; };
   $('eventi').replaceChildren(...(chiavi.length ? chiavi.slice(0, S.giorni).map(g => {
     const s = nodo('section', 'giornata'), h = nodo('h3'), l = nodo('a', '', maiuscola(data(g, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))), ul = nodo('ul');
-    l.href = pagina('detailed', '#' + iso(g)); h.append(l);
+    l.href = giorno(g); h.append(l);
     [...G.get(g).values()].sort((a, b) => b.a.localeCompare(a.a)).forEach(x => {
       const li = nodo('li', x.avviso ? 'avviso' : ''), d = [];
       if (x.n > 1) d.push(t('times', { n: x.n }));
@@ -134,7 +134,7 @@ async function aggiornaInfo() {
 
 avvia();
 $('filtro').value = S.filtro;
-$('filtro').onchange = e => { S.filtro = e.target.value; S.giorni = 15; mostraEventi(); };
+$('filtro').onchange = e => { S.filtro = e.target.value; S.giorni = 15; mostraEventi(); $('riquadro').scrollTop = 0; };
 $('altri').onclick = () => { S.giorni += 30; mostraEventi(); };
 ripeti(aggiornaStato, 10000);
 ripeti(aggiornaInfo, 300000);

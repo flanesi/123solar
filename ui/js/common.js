@@ -40,6 +40,9 @@ const kwp = g => scelti.reduce((s, i) => s + kwpDi(i, g), 0);
 /* Indirizzo di una pagina, per lo stesso inverter */
 const pagina = (nome, ancora = '', inv = C.inverter) => nome + '.php' + (inv && C.inverters.length > 1 ? '?inv=' + inv : '') + ancora;
 
+/* Un giorno nello Storico: è sempre di un solo inverter */
+const giorno = g => pagina('production', '#' + iso(g), C.inverter || 1);
+
 /* ---------- Lettura ---------- */
 async function scarica(indirizzo) {
   const stop = new AbortController(), scade = setTimeout(() => stop.abort(), 12000);
@@ -136,7 +139,6 @@ function calcolaStato() {
   if (V.live.KWHT === undefined) return giorno ? ['avviso', t('state_old')] : ['attesa', t('state_waiting')];
   return potenza() > 0 ? ['ok', t('state_ok')] : ['attesa', t('state_zero')];
 }
-/* Aggiorna la testata. Restituisce la potenza in W, oppure null se non è attendibile */
 /* Il pallino si accende a ogni nuova lettura dell'inverter. Senza KWHT la risposta non è una lettura */
 let letture = null;
 function battito(attivo) {
@@ -148,9 +150,14 @@ function battito(attivo) {
   if (letture !== null && ora !== letture) e.animate([{ background: '#35c27a', boxShadow: '0 0 0 0 rgba(53,194,122,.75)' }, { background: '#35c27a', boxShadow: '0 0 0 9px rgba(53,194,122,0)', offset: .55 }, {}], { duration: 1300, easing: 'ease-out' });
   letture = ora;
 }
+function mostraTestata() {
+  const s = calcolaStato();
+  $('stato').dataset.tipo = s[0]; $('stato').title = s[1]; scrivi('stato-testo', s[1]);
+  return s;
+}
+/* Potenza istantanea della pagina Oggi. Restituisce i W, oppure null se non sono attendibili */
 function mostraStato() {
-  const [tipo, testo, fermo] = calcolaStato();
-  $('stato').dataset.tipo = tipo; scrivi('stato-testo', testo);
+  const [tipo, , fermo] = mostraTestata();
   if (V.ultimo) {
     const d = new Date(V.ultimo), g = new Intl.DateTimeFormat(LINGUA, { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
     scrivi('aggiornato', t('read_at', { d: g[0].toUpperCase() + g.slice(1), h: due(d.getHours()) + ':' + due(d.getMinutes()) + ':' + due(d.getSeconds()) }));
@@ -287,20 +294,30 @@ function colonne(id, voci, o) {
 }
 
 /* ---------- Struttura della pagina ---------- */
+const COMANDI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>';
 function avvia() {
-  const VOCI = ['index', 'dashboard', 'production'], ALTRE = ['detailed', 'comparison', 'info'];
-  const inv = C.inverters.length > 1, voce = p => `<a href="${p === 'index' ? './' + pagina(p).replace(/^index\.php/, '') : pagina(p)}"${p === C.page ? ' class="attiva" aria-current="page"' : ''}>${html(t('page_' + p))}</a>`;
+  const indice = './' + pagina('index').replace(/^index\.php/, '');
+  const voce = p => `<a href="${p === 'index' ? indice : pagina(p)}"${p === C.page ? ' class="attiva" aria-current="page"' : ''}>${html(t('page_' + p))}</a>`;
   const fuori = (u, k) => u ? `<a href="${html(u)}">${html(t(k))}</a>` : '';
-  const solo = ['dashboard', 'detailed', 'info'].includes(C.page); // pagine di un solo inverter
-  const lista = inv ? `<select id="quale-inverter" aria-label="${html(t('inverter'))}">${solo ? '' : `<option value="0">${html(t('all_inverters'))}</option>`}${C.inverters.map(i => `<option value="${i.n}">${html(i.name)}</option>`).join('')}</select>` : '';
-  $('menu').innerHTML = `<div class="marca"><strong id="titolo"></strong><span id="impianto"></span></div>${VOCI.map(voce).join('')}<details class="altro" id="altro"><summary>${html(t('more'))}</summary><div>${ALTRE.map(voce).join('')}${fuori(C.metern, 'metern')}<span class="stacco"></span>${fuori(C.home, 'server_home')}${fuori('../admin/', 'admin')}${fuori('../index.php?ui=classic', 'classic')}</div></details>`;
+  $('menu').innerHTML = `<div class="cima-dentro"><a class="marca" href="${indice}"><strong id="titolo"></strong><span id="impianto"></span></a>
+    <nav class="voci" aria-label="${html(t('main_menu'))}">${['index', 'production', 'info'].map(voce).join('')}</nav>
+    <div class="destra"><p class="stato" id="stato" data-tipo="attesa" role="status"><i></i><span id="stato-testo">${html(t('connecting'))}</span></p>
+    <details class="altro" id="altro"><summary aria-label="${html(t('more'))}" title="${html(t('more'))}">${COMANDI}</summary><div>${fuori('../admin/', 'admin')}${fuori(C.metern, 'metern')}${fuori(C.home, 'server_home')}${fuori('../index.php?ui=classic', 'classic')}</div></details></div></div>`;
   scrivi('titolo', C.title); scrivi('impianto', C.subtitle || t('plant_of', { k: f(C.inverters.reduce((s, i) => s + kwpDi(i, oggi()), 0), 1) }));
-  if (inv) { const d = document.createElement('div'); d.className = 'quale'; d.innerHTML = lista; document.querySelector('main').prepend(d); $('quale-inverter').value = C.inverter; $('quale-inverter').onchange = e => { location.href = pagina(C.page, location.hash, +e.target.value); }; }
-  const altro = $('altro'), stretto = matchMedia('(max-width: 860px)');
-  const adatta = () => { altro.open = !stretto.matches; };
-  adatta(); stretto.addEventListener('change', adatta);
-  document.addEventListener('click', e => { if (stretto.matches && !altro.contains(e.target)) altro.open = false; });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && stretto.matches) altro.open = false; });
+  if (C.inverters.length > 1) {
+    const d = document.createElement('div'); d.className = 'quale';
+    d.innerHTML = `<select id="quale-inverter" aria-label="${html(t('inverter'))}">${C.page === 'info' ? '' : `<option value="0">${html(t('all_inverters'))}</option>`}${C.inverters.map(i => `<option value="${i.n}">${html(i.name)}</option>`).join('')}</select>`;
+    document.querySelector('main').prepend(d); $('quale-inverter').value = C.inverter;
+    // Un giorno si vede per un solo inverter: con tutti si passa al suo mese
+    $('quale-inverter').onchange = e => { location.href = pagina(C.page, +e.target.value ? location.hash : location.hash.replace(/^(#\d{4}-\d\d)-\d\d$/, '$1'), +e.target.value); };
+  }
+  const altro = $('altro');
+  document.addEventListener('click', e => { if (!altro.contains(e.target)) altro.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && altro.open) { altro.open = false; altro.firstElementChild.focus(); } });
+  if (C.page !== 'index') { // la pagina Oggi legge già di suo
+    ripeti(async () => { if (!V.sole) V.sole = orariSole(await leggi('programday')); }, 3600000);
+    ripeti(async () => { await leggiLive(); mostraTestata(); }, 30000);
+  }
 }
 /* Ridisegna i grafici quando cambia la larghezza */
 function alRidimensionamento(fn) {
@@ -316,5 +333,5 @@ function scelta(attributo, fn) {
   b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); fn(x.dataset[attributo]); }));
 }
 
-return { C, GIORNO, $, V, t, html, scrivi, f, due, data, iso, hhmm, minuti, inizio, oggi, adesso, nomeGiorno, scelti, uno, tutti, kwpDi, kwp, pagina, leggi, leggiDati, leggiGiorno, ripartisci, tabellaStringhe, ripeti, giorniProduzione, orariSole, mostraStato, leggiLive, potenza, rendimento, riga, scala, tela, monta, vuoto, fumetto, linee, colonne, avvia, alRidimensionamento, scelta };
+return { C, GIORNO, $, V, t, html, scrivi, f, due, data, iso, hhmm, minuti, inizio, oggi, adesso, nomeGiorno, scelti, uno, tutti, kwpDi, kwp, pagina, giorno, viste: {}, leggi, leggiDati, leggiGiorno, ripartisci, tabellaStringhe, ripeti, giorniProduzione, orariSole, mostraStato, leggiLive, potenza, rendimento, riga, scala, tela, monta, vuoto, fumetto, linee, colonne, avvia, alRidimensionamento, scelta };
 })();

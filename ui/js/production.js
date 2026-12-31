@@ -1,10 +1,10 @@
-/* Pagina Storico produzione: anni, mesi e giorni.
+/* Pagina Storico: anni, mesi e giorni. Il confronto è in comparison.js, il singolo giorno in detailed.js.
  * Tutto si ricava dai valori giornalieri di programproduction. Il periodo mostrato
- * sta nell'indirizzo (#2026 oppure #2026-08), così funziona il tasto Indietro. */
+ * sta nell'indirizzo (#2026, #2026-08, #2026-08-10, #2026-08_2025-08), così funziona il tasto Indietro. */
 (function () {
 'use strict';
-const { $, t, html, scrivi, f, due, data, iso, oggi, scelti, uno, tutti, kwp, pagina, leggi, leggiDati, ripartisci, tabellaStringhe, ripeti, giorniProduzione, vuoto, colonne, avvia, alRidimensionamento, scelta } = UI;
-const S = { anni: null, primo: 0, unita: 'kwh', vista: { anno: null, mese: null }, errore: false };
+const { $, t, html, scrivi, f, due, data, iso, oggi, scelti, uno, tutti, kwp, pagina, giorno, viste, leggi, leggiDati, ripartisci, tabellaStringhe, ripeti, giorniProduzione, vuoto, colonne, avvia, alRidimensionamento, scelta } = UI;
+const S = { anni: null, primo: 0, unita: 'kwh', vista: { anno: null, mese: null }, errore: false, modo: null };
 
 const maiuscola = s => s[0].toUpperCase() + s.slice(1);
 const nomeMese = (a, m, stile = 'long') => data(Date.UTC(a, m, 1), { month: stile });
@@ -17,7 +17,7 @@ const somma = g => g.reduce((s, x) => ({ k: s.k + x.k, r: s.r + x.r }), { k: 0, 
 function prepara(j) {
   const giorni = giorniProduzione(j);
   if (!giorni.length) return false;
-  S.primo = giorni[0].g; S.anni = {};
+  S.primo = giorni[0].g; S.anni = {}; S.tutti = giorni;
   giorni.forEach(x => {
     const d = new Date(x.g), a = d.getUTCFullYear();
     (S.anni[a] = S.anni[a] || Array.from({ length: 12 }, () => []))[d.getUTCMonth()].push(x);
@@ -65,15 +65,9 @@ function vicini() {
 }
 
 function disegna() {
+  if (S.modo !== 'periodi') return;
   if (!S.anni) return vuoto('g-storico', S.errore ? t('no_data_retry') : t('loading'));
   const { anno: a, mese: m } = S.vista, og = new Date(oggi()), u = ' ' + unita();
-  const pezzi = [a === null ? `<b aria-current="page">${html(t('all_years'))}</b>` : `<a href="#">${html(t('all_years'))}</a>`];
-  if (a !== null) pezzi.push(m === null ? `<b aria-current="page">${a}</b>` : `<a href="${indirizzo(a)}">${a}</a>`);
-  if (m !== null) pezzi.push(`<b aria-current="page">${maiuscola(nomeMese(a, m))}</b>`);
-  $('percorso').innerHTML = pezzi.join('<span aria-hidden="true">/</span>');
-  const [p, d] = vicini();
-  $('frecce').hidden = a === null; $('prima').disabled = !p; $('dopo').disabled = !d;
-
   let voci, corso, o, giorni;
   if (a === null) {
     giorni = elenco().flatMap(x => S.anni[x].flat());
@@ -94,7 +88,7 @@ function disegna() {
     o = { largo: 32, aria: t('aria_months', { y: a }) }; corso = 'month';
   } else {
     giorni = S.anni[a][m];
-    voci = giorni.map(x => ({ v: val(x), sotto: data(x.g, { day: 'numeric' }), nome: data(x.g, { weekday: 'long', day: 'numeric', month: 'long' }), href: pagina('detailed', '#' + iso(x.g)), parziale: x.g === oggi(), righe: [S.unita === 'kwh' ? f(x.r, 2) + ' kWh/kWp' : f(x.k, 1) + ' kWh'] }));
+    voci = giorni.map(x => ({ v: val(x), sotto: data(x.g, { day: 'numeric' }), nome: data(x.g, { weekday: 'long', day: 'numeric', month: 'long' }), href: giorno(x.g), parziale: x.g === oggi(), righe: [S.unita === 'kwh' ? f(x.r, 2) + ' kWh/kWp' : f(x.k, 1) + ' kWh'] }));
     o = { largo: 24, aria: t('aria_days', { m: nomeMese(a, m) + ' ' + a }), toccoMostra: true }; corso = 'day';
   }
   voci.forEach(x => { x.testo = x.v === null ? t('no_value') : num(x.v) + u; if (x.v !== null) x.cima = m !== null ? f(x.v, S.unita === 'resa' ? 2 : 1) : f(x.v, S.unita === 'resa' && a !== null ? 1 : 0); if (x.parziale) x.nome += ' (' + t('partial') + ')'; });
@@ -159,22 +153,65 @@ function mostraMesi() {
   $('mesi').innerHTML = `<thead><tr><th scope="col">${html(t('year'))}</th>${Array.from({ length: 12 }, (_, i) => `<th scope="col">${nomeMese(2024, i, 'short')}</th>`).join('')}<th scope="col">${html(t('total'))}</th></tr></thead><tbody>${anni.map(a => `<tr><th scope="row"><a href="${indirizzo(a)}">${a}</a></th>${mesi[a].map((v, i) => cella(a, v, i)).join('')}<td class="tot">${f(mesi[a].reduce((s, v) => s + (v || 0), 0))}</td></tr>`).join('')}</tbody>`;
 }
 
-function mostra() { mostraNumeri(); leggiIndirizzo(); disegna(); mostraMesi(); }
+/* ---------- Che cosa si mostra ----------
+ * Il percorso, le frecce e il confronto valgono per tutte le viste */
+const leggiModo = () => /^#(day|\d{4}-\d\d-\d\d)$/.test(location.hash) ? 'giorno' : /^#(compare$|\d{4}.*_)/.test(location.hash) ? 'confronto' : 'periodi';
+viste.barra = () => {
+  const g = S.modo === 'giorno' ? viste.giorno.giorno() : null, x = g !== null ? new Date(g) : null, p = S.modo === 'confronto' && viste.confronto.periodo();
+  const [a, m] = x ? [x.getUTCFullYear(), x.getUTCMonth()] : p ? [p.anno, p.mese] : S.modo === 'periodi' ? [S.vista.anno, S.vista.mese] : [null, null];
+  const passi = [[t('all_years'), '#']];
+  if (a !== null) passi.push([String(a), indirizzo(a)]);
+  if (a !== null && m !== null) passi.push([maiuscola(nomeMese(a, m)), indirizzo(a, m)]);
+  if (x) passi.push([data(g, { weekday: 'short', day: 'numeric' }), '#']);
+  const u = passi.length - 1, h = passi.map(([n, i], k) => k === u ? `<b aria-current="page">${html(n)}</b>` : `<a href="${i}">${html(n)}</a>`).join('<span aria-hidden="true">/</span>');
+  if ($('percorso').dataset.h !== h) { $('percorso').innerHTML = h; $('percorso').dataset.h = h; }
+  const [prima, dopo] = S.modo === 'periodi' ? S.anni ? vicini() : [null, null] : S.modo === 'giorno' || S.anni ? viste[S.modo].vicini() : [null, null];
+  $('frecce').hidden = a === null; $('prima').disabled = !prima; $('dopo').disabled = !dopo; S.vicini = [prima, dopo];
+  $('confronta').hidden = !S.anni || a === null || S.modo === 'giorno';
+  if (S.anni && !$('confronta').hidden) {
+    const c = $('con'); c.value = S.modo === 'confronto' ? viste.confronto.scelta() : '';
+    c.querySelector('[value=prima]').disabled = !S.anni[a - 1]; c.querySelector('[value=attesa]').hidden = !scelti.some(i => i.expected.some(v => v > 0));
+  }
+  if (document.activeElement !== $('data') || g !== null) $('data').value = g === null ? '' : iso(g);
+  $('data').max = iso(oggi()); if (S.anni) $('data').min = iso(S.primo);
+};
+function mostraVista() {
+  const modo = leggiModo();
+  if (modo === 'giorno' && tutti) return location.replace(pagina('production', location.hash, 1));
+  if (modo !== S.modo) {
+    if (S.modo && viste[S.modo]) viste[S.modo].nascondi();
+    S.modo = modo; document.querySelector('main').dataset.mostra = modo;
+    $('blocco-stringhe').hidden = true;
+  }
+  if (modo === 'periodi') { if (S.anni) leggiIndirizzo(); viste.barra(); disegna(); } else { viste[modo].mostra(); viste.barra(); }
+}
+function mostra() { mostraNumeri(); mostraMesi(); mostraVista(); }
 async function aggiorna() {
   try {
-    const j = await leggi('programproduction');
-    if (!prepara(j)) return vuoto('g-storico', t('no_records'));
+    const j = await leggi('programproduction'), ok = prepara(j);
+    viste.confronto.dati(ok ? S.tutti : []); if (ok) viste.giorno.dati(S.primo);
+    S.errore = false;
+    if (!ok) { mostraVista(); return S.modo === 'periodi' && vuoto('g-storico', t('no_records')); }
     const a = STR.anni[new Date(oggi()).getUTCFullYear()]; if (a) a.fine = false; // la giornata in corso cresce
-    S.errore = false; mostra();
-  } catch (e) { S.errore = true; if (!S.anni) disegna(); throw e; }
+    mostra();
+  } catch (e) { S.errore = true; viste.confronto.errore(); if (!S.anni) disegna(); throw e; }
 }
 
 avvia();
-scelta('unita', x => { S.unita = x; if (S.anni) mostra(); });
-$('prima').onclick = () => { location.hash = vicini()[0]; };
-$('dopo').onclick = () => { location.hash = vicini()[1]; };
-$('mesi').addEventListener('click', e => { if (e.target.closest('a')) $('percorso').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-addEventListener('hashchange', () => { if (S.anni) { leggiIndirizzo(); disegna(); } });
+// Dai vecchi indirizzi detailed.php e comparison.php
+const da = new URLSearchParams(location.search).get('view');
+if (da) history.replaceState(null, '', pagina('production', location.hash || (da === 'day' ? '#day' : '#compare')));
+scelta('unita', x => { S.unita = x; if (S.anni) { mostraNumeri(); mostraMesi(); disegna(); } viste.confronto.unita(x); });
+$('prima').onclick = () => { location.hash = S.vicini[0]; };
+$('dopo').onclick = () => { location.hash = S.vicini[1]; };
+$('con').onchange = e => {
+  const p = S.modo === 'confronto' ? viste.confronto.periodo() : S.vista, h = e.target.value ? viste.confronto.verso(p, e.target.value) : indirizzo(p.anno, p.mese);
+  if (h && h !== location.hash) location.hash = h; else mostraVista();
+};
+$('data').addEventListener('change', e => { const g = Date.parse(e.target.value); if (g && g <= oggi() && g >= (S.primo || 0)) location.href = giorno(g); else viste.barra(); });
+$('mesi').addEventListener('click', e => { if (e.target.closest('a')) $('strumenti').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+addEventListener('hashchange', mostraVista);
 alRidimensionamento(disegna);
+mostraVista();
 ripeti(aggiorna, 1800000);
 })();

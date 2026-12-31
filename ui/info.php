@@ -10,7 +10,8 @@ $PAGE   = 'info';
 $ONEINV = true;
 include __DIR__ . '/head.php';
 ?>
-  <header class="testata"><h1><?php echo t('page_info'); ?></h1><p class="tenue" id="avviso" role="status"><?php echo t('loading'); ?></p></header>
+  <h1 class="solo-lettori"><?php echo t('page_info'); ?></h1>
+  <p class="tenue" id="avviso" role="status"><?php echo t('loading'); ?></p>
 
   <section class="numeri quattro" aria-label="<?php echo t('server_state'); ?>">
     <div><h2><?php echo t('server_up'); ?></h2><p class="num" id="acceso">–</p><p class="tenue" id="acceso-nota">&nbsp;</p></div>
@@ -32,8 +33,10 @@ include __DIR__ . '/head.php';
         <option value="controllare"><?php echo t('ev_check'); ?></option><option value="rete"><?php echo t('ev_grid'); ?></option><option value="comunicazione"><?php echo t('ev_com'); ?></option><option value="inverter"><?php echo t('inverter'); ?></option><option value="tutti"><?php echo t('ev_all'); ?></option>
       </select></label></div>
     <p class="tenue" id="sintesi">&nbsp;</p>
-    <div id="eventi"></div>
-    <button type="button" class="bottone" id="altri" hidden><?php echo t('more_days'); ?></button>
+    <div class="riquadro" id="riquadro" tabindex="0" role="region" aria-label="<?php echo t('events'); ?>">
+      <div id="eventi"></div>
+      <button type="button" class="bottone" id="altri" hidden><?php echo t('more_days'); ?></button>
+    </div>
   </section>
 <?php
 include __DIR__ . '/foot.php';
