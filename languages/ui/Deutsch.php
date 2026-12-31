@@ -97,7 +97,8 @@ return array(
 
 	// Overview
 	'main_values' => 'Wichtigste Werte',
-	'power_now' => 'Aktuelle Leistung',
+	'power_now' => 'Momentanleistung',
+	'beat' => 'Leuchtet bei jedem neuen Messwert des Wechselrichters auf',
 	'percent_of' => '{p}% von {k} kW',
 	'produced_today' => 'Heute erzeugt',
 	'produced_yesterday' => 'Gestern erzeugt',

@@ -97,7 +97,8 @@ return array(
 
 	// Overview
 	'main_values' => 'Valeurs principales',
-	'power_now' => 'Puissance actuelle',
+	'power_now' => 'Puissance instantanée',
+	'beat' => 'S\'allume à chaque nouvelle lecture de l\'onduleur',
 	'percent_of' => '{p}% de {k} kW',
 	'produced_today' => 'Produit aujourd\'hui',
 	'produced_yesterday' => 'Produit hier',

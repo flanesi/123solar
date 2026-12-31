@@ -42,8 +42,8 @@ function admintop($page, $title, $menu = true) {
 <meta name='theme-color' content='#17342b'>
 <title>" . tr('123Solar Administration') . "</title>
 <link rel='icon' href='../images/favicon.ico'>
-<link rel='stylesheet' href='../ui/css/style.css'>
-<link rel='stylesheet' href='css/admin.css'>
+<link rel='stylesheet' href='../ui/css/style.css?v=" . filemtime(__DIR__ . '/../ui/css/style.css') . "'>
+<link rel='stylesheet' href='css/admin.css?v=" . filemtime(__DIR__ . '/css/admin.css') . "'>
 </head>
 <body>
 <nav class='menu'><div class='marca'><strong>$TITLE</strong><span>" . tr('Administration') . "</span></div>\n";

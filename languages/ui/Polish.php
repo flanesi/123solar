@@ -97,7 +97,8 @@ return array(
 
 	// Overview
 	'main_values' => 'Główne wartości',
-	'power_now' => 'Aktualna moc',
+	'power_now' => 'Moc chwilowa',
+	'beat' => 'Zapala się przy każdym nowym odczycie z falownika',
 	'percent_of' => '{p}% z {k} kW',
 	'produced_today' => 'Produkcja dzisiaj',
 	'produced_yesterday' => 'Produkcja wczoraj',

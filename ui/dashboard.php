@@ -17,7 +17,7 @@ include __DIR__ . '/head.php';
 
   <section class="numeri" aria-label="<?php echo t('grid_output'); ?>">
     <div class="adesso">
-      <h2><?php echo t('output_power'); ?></h2>
+      <h2><?php echo t('output_power'); ?> <i class="battito" id="battito" title="<?php echo t('beat'); ?>"></i></h2>
       <p class="num grande"><span id="potenza">–</span> <small>W</small></p>
       <div class="barra"><i id="barra"></i></div>
       <p class="tenue" id="percento">&nbsp;</p>

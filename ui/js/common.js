@@ -137,6 +137,17 @@ function calcolaStato() {
   return potenza() > 0 ? ['ok', t('state_ok')] : ['attesa', t('state_zero')];
 }
 /* Aggiorna la testata. Restituisce la potenza in W, oppure null se non è attendibile */
+/* Il pallino si accende a ogni nuova lettura dell'inverter. Senza KWHT la risposta non è una lettura */
+let letture = null;
+function battito(attivo) {
+  const e = $('battito'), l = tutti ? V.singoli : [V.live];
+  if (!e) return;
+  e.classList.toggle('attivo', !!attivo);
+  if (!attivo || !l) return;
+  const ora = l.map(x => x && x.KWHT !== undefined ? x.SDTE : 0).join();
+  if (letture !== null && ora !== letture) e.animate([{ background: '#35c27a', boxShadow: '0 0 0 0 rgba(53,194,122,.75)' }, { background: '#35c27a', boxShadow: '0 0 0 9px rgba(53,194,122,0)', offset: .55 }, {}], { duration: 1300, easing: 'ease-out' });
+  letture = ora;
+}
 function mostraStato() {
   const [tipo, testo, fermo] = calcolaStato();
   $('stato').dataset.tipo = tipo; scrivi('stato-testo', testo);
@@ -148,6 +159,7 @@ function mostraStato() {
   const massima = scelti.reduce((s, i) => s + i.power, 0), w = valido ? potenza() : null, pc = w === null ? 0 : w / massima * 100;
   scrivi('potenza', w === null ? '–' : f(w));
   $('barra').style.width = Math.min(100, Math.max(0, pc)) + '%';
+  battito(valido && tipo !== 'notte');
   scrivi('percento', w === null ? t('not_available') : t('percent_of', { p: f(pc), k: f(massima / 1000, 1) }));
   return w;
 }

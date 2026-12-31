@@ -97,7 +97,8 @@ return array(
 
 	// Overview
 	'main_values' => 'Hlavní hodnoty',
-	'power_now' => 'Aktuální výkon',
+	'power_now' => 'Okamžitý výkon',
+	'beat' => 'Rozsvítí se při každém novém čtení ze střídače',
 	'percent_of' => '{p}% z {k} kW',
 	'produced_today' => 'Vyrobeno dnes',
 	'produced_yesterday' => 'Vyrobeno včera',

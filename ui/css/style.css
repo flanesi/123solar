@@ -29,6 +29,7 @@ main { padding: 22px 32px 32px; max-width: 1500px; width: 100%; }
 .testata { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 18px; }
 .stato { display: flex; align-items: center; gap: 9px; font-weight: 600; }
 .stato i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+.battito { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-left: 8px; background: #c3ccc5; } .battito.attivo { background: #1c6b45; }
 .stato[data-tipo=ok] { color: #1c6b45; }
 .stato[data-tipo=notte] { color: #45566f; }
 .stato[data-tipo=attesa] { color: var(--tenue); }

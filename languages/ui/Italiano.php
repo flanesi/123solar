@@ -97,7 +97,8 @@ return array(
 
 	// Overview
 	'main_values' => 'Valori principali',
-	'power_now' => 'Potenza adesso',
+	'power_now' => 'Potenza istantanea',
+	'beat' => 'Si illumina a ogni nuova lettura dell\'inverter',
 	'percent_of' => '{p}% di {k} kW',
 	'produced_today' => 'Prodotta oggi',
 	'produced_yesterday' => 'Prodotta ieri',

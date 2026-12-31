@@ -97,7 +97,8 @@ return array(
 
 	// Overview
 	'main_values' => 'Belangrijkste waarden',
-	'power_now' => 'Huidig vermogen',
+	'power_now' => 'Momentaan vermogen',
+	'beat' => 'Licht op bij elke nieuwe meting van de omvormer',
 	'percent_of' => '{p}% van {k} kW',
 	'produced_today' => 'Vandaag opgewekt',
 	'produced_yesterday' => 'Gisteren opgewekt',
