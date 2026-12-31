@@ -279,6 +279,12 @@ return array(
 	'123Solar is stopped' => '123Solar is gestopt',
 	'Start' => 'Starten',
 	'Stop' => 'Stoppen',
-	'Open the administration' => 'Beheer openen'
+	'Open the administration' => 'Beheer openen',
+	'e.g. {1}' => 'Bijv. {1}',
+	'What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.' => 'Wat opent op het adres van 123Solar. Met een klik in het menu ga je naar de andere interface, en die browser onthoudt dat.',
+	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Voegt meterN toe aan het menu van de nieuwe interface. Vul het adres van je meterN in, bijvoorbeeld /metern/. Het is alleen een link: er worden geen gegevens uitgewisseld.',
+	'Adds to the menu a link to the first page of your web server, for example /' => 'Voegt aan het menu een link toe naar de startpagina van je webserver, bijvoorbeeld /',
+	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'De kWh/kWp van elke periode gebruiken het vermogen van toen. Eerste regel: de start van de installatie. Laatste regel: het vermogen van nu. De energie van elke string telt vanaf de laatste datum.',
+	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Het vermogen waarvoor je de verwachte maandopbrengst hebt berekend, in de configuratie van de omvormer. In de andere perioden wordt die omgerekend naar het vermogen van toen.'
 );
 ?>

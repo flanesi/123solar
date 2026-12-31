@@ -279,6 +279,12 @@ return array(
 	'123Solar is stopped' => '123Solar ist gestoppt',
 	'Start' => 'Starten',
 	'Stop' => 'Stoppen',
-	'Open the administration' => 'Verwaltung öffnen'
+	'Open the administration' => 'Verwaltung öffnen',
+	'e.g. {1}' => 'z. B. {1}',
+	'What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.' => 'Was unter der Adresse von 123Solar geöffnet wird. Ein Klick im Menü wechselt zur anderen Oberfläche, und der Browser merkt sich das.',
+	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Fügt meterN dem Menü der neuen Oberfläche hinzu. Geben Sie die Adresse Ihres meterN ein, zum Beispiel /metern/. Es ist nur ein Link: Es werden keine Daten ausgetauscht.',
+	'Adds to the menu a link to the first page of your web server, for example /' => 'Fügt dem Menü einen Link zur Startseite Ihres Webservers hinzu, zum Beispiel /',
+	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'Die kWh/kWp jedes Zeitraums verwenden die damalige Leistung. Erste Zeile: Start der Anlage. Letzte Zeile: die heutige Leistung. Die Energie jedes Strings wird ab dem letzten Datum gezählt.',
+	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Die Leistung, für die Sie den erwarteten Monatsertrag in der Konfiguration des Wechselrichters berechnet haben. In den anderen Zeiträumen wird er auf die damalige Leistung umgerechnet.'
 );
 ?>

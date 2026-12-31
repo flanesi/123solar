@@ -14,7 +14,7 @@ echo "
 <div align=center><form action='admin_pvo2.php' method='post'>
 <fieldset style='width:90%;'>
 <table border='0' cellspacing='5' cellpadding='0' width='100%' align='center'>
-<tr><td><label>" . tr('Number of PVoutput system(s)') . "</label> <input type='number' name='NUMPVO2' value='$NUMPVO' min='0' max='$NUMINV' style='width:40px'></td></tr>
+<tr><td><label>" . tr('Number of PVoutput system(s)') . "</label><div class=campo> <input type='number' name='NUMPVO2' value='$NUMPVO' min='0' max='$NUMINV' style='width:40px'></div></td></tr>
 </table>
 ";
 if ($NUMPVO > 0) {

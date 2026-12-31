@@ -279,6 +279,12 @@ return array(
 	'123Solar is stopped' => '123Solar je zastaven',
 	'Start' => 'Spustit',
 	'Stop' => 'Zastavit',
-	'Open the administration' => 'Otevřít správu'
+	'Open the administration' => 'Otevřít správu',
+	'e.g. {1}' => 'Např. {1}',
+	'What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.' => 'Co se otevře na adrese 123Solar. Kliknutím v nabídce přejdete na druhé rozhraní a prohlížeč si to zapamatuje.',
+	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Přidá meterN do nabídky nového rozhraní. Zadejte adresu svého meterN, například /metern/. Je to jen odkaz: žádná data se nevyměňují.',
+	'Adds to the menu a link to the first page of your web server, for example /' => 'Přidá do nabídky odkaz na úvodní stránku vašeho webového serveru, například /',
+	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'kWh/kWp každého období používají tehdejší výkon. První řádek: kdy byla elektrárna spuštěna. Poslední řádek: dnešní výkon. Energie každého stringu se počítá od posledního data.',
+	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Výkon, pro který jste vypočítali očekávanou měsíční výrobu v konfiguraci střídače. V ostatních obdobích se přepočítá na tehdejší výkon.'
 );
 ?>

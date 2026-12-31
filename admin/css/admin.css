@@ -20,7 +20,7 @@
   color: inherit; background: #fff; border: 1px solid #a9b7ad; border-radius: 6px; padding: 7px 10px; min-height: 40px; max-width: 100%; }
 .admin input[type=number] { width: 118px !important; }
 .admin input[type=text][style*=width] { width: 130px !important; }
-.admin td > select { min-width: 118px; }
+.admin .campo > select { min-width: 118px; }
 .admin input:disabled { background: #e8ece7; color: #7a8880; }
 .admin textarea { font-family: Consolas, ui-monospace, monospace; font-size: 14px; }
 .admin input[type=checkbox] { width: 19px; height: 19px; accent-color: var(--verde); vertical-align: middle; margin: 0 6px 0 0; }
@@ -32,8 +32,14 @@
 .admin form table:not(.tabella) td[colspan] { grid-column: 1 / -1; border-top: 1px solid var(--linea); padding-top: 20px; margin-top: 10px; }
 .admin td[colspan] > b { font-size: 17px; font-weight: 600; }
 .admin form table:not(.tabella) td.largo { grid-column: span 2; }
-.admin td.largo > input, .admin td.largo > textarea { width: 100%; }
-.admin td.largo > input[type=number] { width: 118px; }
+.admin form table:not(.tabella) td.intero { grid-column: 1 / -1; }
+/* Two rows for each cell, so that the fields side by side start at the same height, whatever is above or below them */
+.admin form table:not(.tabella) td:not([colspan]):has(> label, > button) { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+.admin td > label { align-self: end; margin: 0; } .admin td > .campo, .admin td > button { grid-row: 2; align-self: start; justify-self: start; } .admin td > .campo { width: 100%; }
+.admin .campo > button { margin-top: 8px; }
+.admin .campo > font { display: block; margin-top: 5px; line-height: 1.45; } .admin td[title] > label { cursor: help; text-decoration: underline dotted #a9b7ad; text-underline-offset: 4px; justify-self: start; }
+.admin td.largo > input, .admin td.largo > .campo > input[type=text], .admin td.largo > .campo > input[type=email], .admin td.largo > .campo > textarea { width: 100%; }
+.admin td.largo > .campo > input[type=number] { width: 118px; }
 
 /* Buttons */
 .admin button, .admin input[type=submit], .admin input[type=button] { min-height: 40px; padding: 8px 18px; border: 1px solid #a9b7ad; border-radius: 6px; background: #fff; color: var(--testo); cursor: pointer; white-space: normal; }
@@ -70,7 +76,7 @@
 @media (max-width: 860px) { .admin form:has(fieldset) > div:last-of-type { bottom: calc(60px + env(safe-area-inset-bottom)); } }
 @media (max-width: 600px) {
   .admin form fieldset, .admin form:has(> table) { grid-template-columns: 1fr 1fr; gap: 16px; }
-  .admin form table:not(.tabella) td.largo, .admin form table:not(.tabella) td:has(> input[size='42']) { grid-column: 1 / -1; }
+  .admin form table:not(.tabella) td.largo, .admin form table:not(.tabella) td:has(input[size='42']) { grid-column: 1 / -1; }
   .admin input[type=text], .admin input[type=email], .admin select { width: 100%; }
   .admin form:has(fieldset) > div:last-of-type { position: static; }
   .menu:not(:has(.altro)) { display: none; }

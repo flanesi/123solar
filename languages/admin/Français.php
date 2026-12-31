@@ -279,6 +279,12 @@ return array(
 	'123Solar is stopped' => '123Solar est arrêté',
 	'Start' => 'Démarrer',
 	'Stop' => 'Arrêter',
-	'Open the administration' => 'Ouvrir l\'administration'
+	'Open the administration' => 'Ouvrir l\'administration',
+	'e.g. {1}' => 'Ex. {1}',
+	'What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.' => 'Ce qui s\'ouvre à l\'adresse de 123Solar. Un clic dans le menu passe à l\'autre interface, et ce navigateur s\'en souvient.',
+	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Ajoute meterN au menu de la nouvelle interface. Écrivez l\'adresse de votre meterN, par exemple /metern/. Ce n\'est qu\'un lien : aucune donnée n\'est échangée.',
+	'Adds to the menu a link to the first page of your web server, for example /' => 'Ajoute au menu un lien vers la première page de votre serveur web, par exemple /',
+	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'Les kWh/kWp de chaque période utilisent la puissance de l\'époque. Première ligne : le démarrage de l\'installation. Dernière ligne : la puissance d\'aujourd\'hui. L\'énergie de chaque chaîne est comptée à partir de la dernière date.',
+	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'La puissance pour laquelle vous avez calculé la production mensuelle attendue, dans la configuration de l\'onduleur. Pour les autres périodes, elle est adaptée à la puissance de l\'époque.'
 );
 ?>

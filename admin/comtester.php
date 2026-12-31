@@ -74,17 +74,17 @@ echo '</select>';
 echo " <b> " . tr('{1} protocol', ${'PROTOCOL' . $invtnum}) . "</b></form>
 <form method='POST' action='comtester.php'>
 <table>
-<tr><td><label>" . tr('phase') . "</label> <select name='PHASEx'>";
+<tr><td><label>" . tr('phase') . "</label><div class=campo> <select name='PHASEx'>";
 if ($PHASEx == 'true') {
 	echo "<option value='false'>" . tr('Single') . "</option><option SELECTED value='true'>" . tr('Three') . "</option>";
 } else {
 	echo "<option SELECTED value='false'>" . tr('Single') . "</option><option value='true'>" . tr('Three') . "</option>";
 }
 echo "
-</select></td>
-<td><label>" . tr('Port') . "</label> <input type='text' name='PORTx' size=10 value=\"$PORTx\"></td>
-<td><label>" . tr('RS485 | IP adress') . "</label> <input type='text' name='ADRx' value=\"$ADRx\" style='width:80px'></td>
-<td><label>" . tr('Communication options') . "</label> <input type='text' name='COMOPTIONx' value=\"$COMOPTIONx\" size=10></td>
+</select></div></td>
+<td><label>" . tr('Port') . "</label><div class=campo> <input type='text' name='PORTx' size=10 value=\"$PORTx\"></div></td>
+<td><label>" . tr('RS485 | IP adress') . "</label><div class=campo> <input type='text' name='ADRx' value=\"$ADRx\" style='width:80px'></div></td>
+<td><label>" . tr('Communication options') . "</label><div class=campo> <input type='text' name='COMOPTIONx' value=\"$COMOPTIONx\" size=10></div></td>
 </tr></table>
 <div align=center><br><INPUT TYPE='button' onClick=\"location.href='help.php'\" value='" . tr('Back') . "'>&nbsp;<button type='submit' name='bntsubmit' value='Test communication' ";
 if (file_exists('../scripts/123solar.pid')) {

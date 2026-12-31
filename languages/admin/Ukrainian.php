@@ -279,6 +279,12 @@ return array(
 	'123Solar is stopped' => '123Solar зупинено',
 	'Start' => 'Запустити',
 	'Stop' => 'Зупинити',
-	'Open the administration' => 'Відкрити адміністрування'
+	'Open the administration' => 'Відкрити адміністрування',
+	'e.g. {1}' => 'Напр. {1}',
+	'What opens at the address of 123Solar. A click in the menu switches to the other interface, and that browser remembers it.' => 'Що відкривається за адресою 123Solar. Клацання в меню перемикає на інший інтерфейс, і браузер це запам\'ятовує.',
+	'Adds meterN to the menu of the modern interface. Write the address of your meterN, for example /metern/. It is only a link: no data are exchanged.' => 'Додає meterN до меню нового інтерфейсу. Введіть адресу свого meterN, наприклад /metern/. Це лише посилання: дані не передаються.',
+	'Adds to the menu a link to the first page of your web server, for example /' => 'Додає до меню посилання на головну сторінку вашого вебсервера, наприклад /',
+	'The kWh/kWp of each period use the power of that time. First line: when the plant started. Last line: the power of today. The energy of each string is counted from the last date.' => 'kWh/kWp кожного періоду використовують тодішню потужність. Перший рядок: запуск станції. Останній рядок: сьогоднішня потужність. Енергія кожного стрингу рахується з останньої дати.',
+	'The power for which you worked out the expected monthly production, in the configuration of the inverter. In the other periods it is scaled to the power of that time.' => 'Потужність, для якої ви розрахували очікувану місячну генерацію в конфігурації інвертора. В інших періодах вона перераховується на тодішню потужність.'
 );
 ?>
