@@ -46,7 +46,8 @@ $error       = false;
 $log         = '';
 $destination = 'temp.tar.gz';
 
-$json   = file_get_contents('https://raw.githubusercontent.com/jeanmarc77/123solar/main/misc/latest_version.json');
+include "$CURDIR/scripts/version.php";
+$json   = file_get_contents($UPDATEURL);
 $data   = json_decode($json, true);
 $lastv  = $data['LASTVERSION'];
 $source = $data['LINK'];
@@ -135,9 +136,7 @@ if (!$error) { // download
 }
 
 if (!$error) {
-	exec("md5sum $destination", $output);
-	$pieces = explode(' ', $output[0]);
-	if (!$pieces[0] == $md5) {
+	if (empty($md5) || md5_file($destination) !== $md5) {
 		$error = true;
 		$log .= "ERROR: md5sum<br>";
 	} else {
@@ -170,13 +169,8 @@ if (!$error) {
 	}
 }
 
-// Import user styles
-$stylist = array(
-    'default',
-    'bluepanel',
-    'jeanmarc',
-    'mobile'
-);
+// Import user styles: those that the new release does not ship
+$stylist = $error ? array() : scandir("$SRVDIR/_INSTALL/123solar/styles/");
 
 if (!$error) {
     $styldir = scandir("$CURDIR/styles/");

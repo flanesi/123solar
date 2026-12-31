@@ -10,7 +10,7 @@ include 'secure.php';
 include '../scripts/version.php';
 include '../scripts/links.php';
 
-$url = 'https://raw.githubusercontent.com/jeanmarc77/123solar/main/misc/latest_version.json';
+$url = $UPDATEURL;
 ?>
 <!DOCTYPE html>
 <html>
@@ -20,7 +20,8 @@ $url = 'https://raw.githubusercontent.com/jeanmarc77/123solar/main/misc/latest_v
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 <?php
-echo "<script src='$JSjquery'></script>";
+echo "<script src='$JSjquery'></script>
+<script src='../js/version.js'></script>";
 ?>
 <script type='text/javascript'>
 $(document).ready(function()
@@ -35,7 +36,7 @@ $.ajax({
 	json =eval(response);
 	lastvers =json['LASTVERSION'];
 
-	if (vers!=lastvers) {
+	if (isNewerVersion(lastvers, vers)) {
 	document.getElementById('status').src = '../images/24/sign-warning.png';
 	document.getElementById('msg').innerHTML = 'You are running <?php echo $VERSION; ?>, ' + lastvers + ' is available '+
 	'<br><br><form method=\'POST\' action=\'update2.php\'>'+

@@ -112,6 +112,7 @@ if (file_exists('../config/config_invt' . $invt_num . '.php')) {
 	${'PLANT_POWER' . $invt_num}    = $PLANT_POWER1;
 	${'PHASE' . $invt_num}          = $PHASE1;
 	${'CORRECTFACTOR' . $invt_num}  = 1;
+	${'KWHTOFFSET' . $invt_num}     = 0;
 	${'PASSO' . $invt_num}          = $PASSO1;
 	${'SR' . $invt_num}             = 'no';
 	${'PORT' . $invt_num}           = $PORT1;
@@ -157,6 +158,9 @@ if (file_exists('../config/config_invt' . $invt_num . '.php')) {
 	${'RPITOK' . $invt_num}         = $RPITOK1;
 	${'POUKEY' . $invt_num}         = $POUKEY1;
 }
+if (!isset(${'KWHTOFFSET' . $invt_num})) { // Configuration saved before 2.0.0
+	${'KWHTOFFSET' . $invt_num} = 0;
+}
 echo "
 <div align=center><form action='admin_invt2.php' method='post'>
 <fieldset style='width:90%;'>
@@ -181,6 +185,7 @@ echo "
 </td>
 <td>
 Pass-over value <input type='number' name='PASSOx' value='${'PASSO'.$invt_num}' size=3 min=0 style='width:80px' title='Up to where your counter can count until it return to zero'> kWh
+<br>Counter offset <input type='text' name='KWHTOFFSETx' value='${'KWHTOFFSET'.$invt_num}' size=3 style='width:80px' title='Added to the total counter of the inverter. After replacing an inverter, set it to the last total of the old one minus the first total of the new one'> kWh
 </td>
 <td>
 Sensor <select name='SRx' title='Solar radiation sensor'>";

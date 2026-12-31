@@ -57,6 +57,11 @@ if (!empty($_POST['CORRECTFACTORx']) && is_numeric($_POST['CORRECTFACTORx'])) {
 } else {
 	$CORRECTFACTORx = 1;
 }
+if (!empty($_POST['KWHTOFFSETx']) && is_numeric($_POST['KWHTOFFSETx'])) {
+	$KWHTOFFSETx = (float) $_POST['KWHTOFFSETx'];
+} else {
+	$KWHTOFFSETx = 0;
+}
 if (!empty($_POST['PASSOx']) && is_numeric($_POST['PASSOx'])) {
 	$PASSOx = $_POST['PASSOx'];
 } else {
@@ -522,6 +527,7 @@ if(!defined('checkaccess')){die('Direct access not permitted');}
 \$PLANT_POWER$invt_numx=$PLANT_POWERx;
 \$PHASE$invt_numx=$PHASEx;
 \$CORRECTFACTOR$invt_numx=$CORRECTFACTORx;
+\$KWHTOFFSET$invt_numx=$KWHTOFFSETx;
 \$PASSO$invt_numx=$PASSOx;
 \$SR$invt_numx='$SRx';
 

@@ -147,7 +147,7 @@ while (true) { // To infinity ... and beyond!
 		}
 
 		if ($memarray['awake'] && !${'SKIPMONITORING' . $invt_num}) {
-			include "protocols/${'PROTOCOL'.$invt_num}.php"; // Main request com. app.
+			include 'readinvt.php'; // Main request com. app.
 		}
 
 		if (($RET == 'OK' && $memarray['awake']) && !${'SKIPMONITORING' . $invt_num}) {
@@ -224,7 +224,7 @@ while (true) { // To infinity ... and beyond!
 
 			if ($memarray['awake'] && $RET != 'OK' && !${'SKIPMONITORING' . $invt_num}) {
 				while ($RET != 'OK' && $giveup < 3) { // Insist 3 times
-					include "protocols/${'PROTOCOL'.$invt_num}.php";
+					include 'readinvt.php';
 					sleep($giveup);
 					$giveup++;
 				}

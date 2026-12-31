@@ -12,7 +12,7 @@ include '../scripts/distros/' . $DISTRO . '.php';
 include '../config/memory.php';
 include '../scripts/version.php';
 include '../scripts/links.php';
-$url = 'https://raw.githubusercontent.com/jeanmarc77/123solar/main/misc/latest_version.json';
+$url = $UPDATEURL;
 
 if (isset($_SERVER["PHP_AUTH_USER"])) {
 	$me = $_SERVER["PHP_AUTH_USER"];
@@ -28,7 +28,8 @@ if (isset($_SERVER["PHP_AUTH_USER"])) {
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 <?php
-echo "<script src='$JSjquery'></script>";
+echo "<script src='$JSjquery'></script>
+<script src='../js/version.js'></script>";
 ?>
 <script type='text/javascript'>
 $(document).ready(function()
@@ -47,7 +48,7 @@ echo $url;
 	json =eval(response);
 	lastvers =json['LASTVERSION'];
 
-	if (vers!=lastvers) {
+	if (isNewerVersion(lastvers, vers)) {
 	document.getElementById('status').src = '../images/24/sign-warning.png';
 	document.getElementById('msg').innerHTML = '<img src=\'../styles/default/images/sqe.gif\'><a href=\'update.php\'>Update</a>';
 	} else {
