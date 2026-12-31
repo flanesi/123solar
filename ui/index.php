@@ -25,8 +25,6 @@ include __DIR__ . '/head.php';
     <div><h2><?php echo t('yield'); ?></h2><p class="num"><span id="resa">–</span> <small>kWh/kWp</small></p><p class="tenue" id="cfr-resa"></p></div>
   </section>
 
-  <div class="stringhe" id="stringhe" hidden></div>
-
   <div class="griglia">
     <section class="g-potenza">
       <div class="titolo"><h2><?php echo t('power'); ?> (W)</h2>
@@ -36,6 +34,8 @@ include __DIR__ . '/head.php';
       <div class="titolo sotto"><p class="tenue" id="nota-grafico">&nbsp;</p><p class="legenda" id="legenda"></p></div>
       <div class="grafico" id="g-potenza"></div>
     </section>
+
+    <div class="stringhe" id="stringhe" hidden></div>
 
     <div class="colonna-dati">
       <section>

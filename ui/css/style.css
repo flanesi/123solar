@@ -116,6 +116,11 @@ noscript { padding: 24px; }
   .voci a.attiva { border-bottom-color: transparent; border-top-color: var(--sole); }
   #strumenti { scroll-margin-top: 70px; }
 }
+@media (min-width: 601px) and (max-width: 760px) {
+  .numeri:not(.quattro) { grid-template-columns: repeat(3, 1fr); }
+  .numeri > .adesso { grid-column: 1 / -1; border-bottom: 1px solid var(--linea); }
+  .numeri > .adesso + div { border-left: 0; padding-left: 0; }
+}
 @media (max-width: 600px) {
   .numeri { grid-template-columns: 1fr 1fr 1.15fr; }
   .numeri > .adesso { grid-column: 1 / -1; padding: 12px 0; border-bottom: 1px solid var(--linea); }
@@ -139,6 +144,8 @@ noscript { padding: 24px; }
 .allerta { color: #a3300f; font-weight: 600; }
 .stringhe[hidden], [hidden] { display: none !important; }
 .stringhe { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border-bottom: 1px solid var(--linea); }
+/* Sotto il grafico, a tutta larghezza: la colonna dei dati sale di fianco al grafico */
+.griglia { grid-auto-flow: dense; } .griglia > .stringhe { grid-column: 1 / -1; border-top: 1px solid var(--linea); }
 .stringa { padding: 18px 28px 16px 0; min-width: 0; }
 .stringa + .stringa { padding-left: 28px; border-left: 1px solid var(--linea); }
 .stringa h2 i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 8px; }
