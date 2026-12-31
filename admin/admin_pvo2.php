@@ -14,7 +14,7 @@ include '../config/config_pvoutput.php';
 <html>
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>123Solar Administration</title>
+<title><?php echo tr('123Solar Administration'); ?></title>
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 </head>
@@ -22,7 +22,7 @@ include '../config/config_pvoutput.php';
 <table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
   <tr bgcolor="#FFFFFF" height="80">
   <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b>123Solar Administration</font></td>
+  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
   <td class="cadretopright" width="128" align="right"></td>
   </tr>
   <tr bgcolor="#CCCC66">
@@ -84,7 +84,7 @@ for ($i = 1; $i <= $NUMPVO; $i++) {
 $Err = false;
 if ($Err != true) {
 	$myFile = '../config/config_pvoutput.php';
-	$fh = fopen($myFile, 'w+') or die("<font color='#8B0000'><b>Can't open $myFile file. Configuration not saved !</b></font>");
+	$fh = fopen($myFile, 'w+') or die("<font color='#8B0000'><b>" . tr('Can\'t open {1} file. Configuration not saved !', $myFile) . "</b></font>");
 	$stringData = "<?php
 if(!defined('checkaccess')){die('Direct access not permitted');}
 
@@ -152,18 +152,18 @@ if(!defined('checkaccess')){die('Direct access not permitted');}
 	fclose($fh);
 
 	echo "
-<br><div align=center><font color='#228B22'><b>Configuration for PVoutput saved</b></font>
+<br><div align=center><font color='#228B22'><b>" . tr('Configuration for PVoutput saved') . "</b></font>
 <br>&nbsp;
-<br><font size='-1'>123Solar must be restarted for these changes to take effect</font>
+<br><font size='-1'>" . tr('123Solar must be restarted for these changes to take effect') . "</font>
 <br>&nbsp;
 <br>&nbsp;
-<INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='" . tr('Back') . "'>
 </div>
 ";
 } else {
 	echo "
-<br><div align=center><font color='#8B0000'><b>Error configuration not saved !</b></font><br>
-<INPUT TYPE='button' onClick=\"location.href='admin_pvo.php'\" value='Back'>
+<br><div align=center><font color='#8B0000'><b>" . tr('Error configuration not saved !') . "</b></font><br>
+<INPUT TYPE='button' onClick=\"location.href='admin_pvo.php'\" value='" . tr('Back') . "'>
 </div>
 ";
 }

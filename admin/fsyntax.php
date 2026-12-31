@@ -22,14 +22,14 @@ if (!empty($_POST['bntsubmit'])) {
 
 echo "
 <form action='fsyntax.php' method='post'>
-Checking
+" . tr('Checking') . "
 <select name='bntsubmit'>";
 if ($bntsubmit=='csv') {
 	echo "<option value='php'>PHP</option><option SELECTED value='csv'>CSV</option>";
 } else {
 	echo "<option SELECTED value='php'>PHP</option><option value='csv'>CSV</option>";
 }
-echo "</select> files <input type='submit' value='Test'>
+echo "</select> " . tr('files') . " <input type='submit' value='" . tr('Test') . "'>
 </form>
 <br>
 ";
@@ -59,7 +59,7 @@ foreach ($iterator as $file) {
         $cnt     = count($headers);
         if ($cnt < 2) {
             $err = true;
-            echo "<br><b>$path<b>: is corrupted<br>";
+            echo "<br><b>$path<b>: " . tr('is corrupted') . "<br>";
         } else {
             $row_number = 0;
             while ($csv_row = fgetcsv($csv, 0, ',')) {
@@ -73,11 +73,11 @@ foreach ($iterator as $file) {
                 // to do.
                 if (count($csv_row) != $cnt) {
                     $err = true;
-                    echo "<br><b>$path</b>: length of row $row_number does not match the header length ($cnt)<br>";
+                    echo "<br><b>$path</b>: " . tr('length of row {1} does not match the header length ({2})', $row_number, $cnt) . "<br>";
                 }
                 if ($row_number > 400) {
                     $err = true;
-                    echo "<br><b>$path</b>: file too big<br>";
+                    echo "<br><b>$path</b>: " . tr('file too big') . "<br>";
                 }
             }
         }
@@ -85,14 +85,14 @@ foreach ($iterator as $file) {
     
 }
 if ($err) {
-    echo "<br><img src='../images/24/sign-error.png' width=24 height=24 border=0><b>-NOT- OK</b>";
+    echo "<br><img src='../images/24/sign-error.png' width=24 height=24 border=0><b>" . tr('-NOT- OK') . "</b>";
 } else {
-    echo "<br><img src='../images/24/sign-check.png' width=24 height=24 border=0>All $bntsubmit files are OK";
+    echo "<br><img src='../images/24/sign-check.png' width=24 height=24 border=0>" . tr('All {1} files are OK', $bntsubmit);
 }
 
 }
 ?>
-<div align=center><br><br><INPUT TYPE='button' onClick="location.href='help.php'" value='Back'></div>
+<div align=center><br><br><INPUT TYPE='button' onClick="location.href='help.php'" value='<?php echo tr('Back'); ?>'></div>
 </tr></td>
 </table>
 </body>

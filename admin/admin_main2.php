@@ -13,7 +13,7 @@ include '../scripts/version.php';
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>123Solar Administration</title>
+<title><?php echo tr('123Solar Administration'); ?></title>
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 </head>
@@ -21,7 +21,7 @@ include '../scripts/version.php';
 <table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
   <tr bgcolor="#FFFFFF" height="80">
   <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b>123Solar Administration</font></td>
+  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
   <td class="cadretopright" width="128" align="right"></td>
   </tr>
   <tr bgcolor="#CCCC66">
@@ -102,11 +102,11 @@ if (!empty($_POST['AMOUNTLOG2']) && is_numeric($_POST['AMOUNTLOG2'])) {
 	$AMOUNTLOG2 = 2500;
 }
 if (!is_numeric($LATITUDE2)) {
-	echo "LATITUDE value not correct<br>";
+	echo tr('{1} value not correct', tr('Latitude')) . "<br>";
 	$Err = true;
 }
 if (!is_numeric($LONGITUDE2)) {
-	echo "LONGITUDE value not correct<br>";
+	echo tr('{1} value not correct', tr('Longitude')) . "<br>";
 	$Err = true;
 }
 
@@ -115,7 +115,7 @@ if (!isset($Err)) {
 }
 if ($Err != true) {
 	$myFile = '../config/config_main.php';
-	$fh = fopen($myFile, 'w+') or die("<font color='#8B0000'><b>Can't open $myFile file. Configuration not saved !</b></font>");
+	$fh = fopen($myFile, 'w+') or die("<font color='#8B0000'><b>" . tr('Can\'t open {1} file. Configuration not saved !', $myFile) . "</b></font>");
 	$stringData = "<?php
 if(!defined('checkaccess')){die('Direct access not permitted');}
 // ### GENERAL
@@ -148,18 +148,18 @@ if(!defined('checkaccess')){die('Direct access not permitted');}
 	fclose($fh);
 
 	echo "
-<br><div align=center><font color='#228B22'><b>Main configuration saved</b></font>
+<br><div align=center><font color='#228B22'><b>" . tr('Main configuration saved') . "</b></font>
 <br>&nbsp;
-<br><br><font size='-1'>123Solar must be restarted for these changes to take effect</font>
+<br><br><font size='-1'>" . tr('123Solar must be restarted for these changes to take effect') . "</font>
 <br>&nbsp;
 <br>&nbsp;
-<INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='" . tr('Back') . "'>
 </div>
 ";
 } else {
 	echo "
-<br><div align=center><font color='#8B0000'><b>Error configuration not saved !</b></font><br>
-<INPUT type='button' value='Back' onclick='history.back()'>
+<br><div align=center><font color='#8B0000'><b>" . tr('Error configuration not saved !') . "</b></font><br>
+<INPUT type='button' value='" . tr('Back') . "' onclick='history.back()'>
 </div>
 ";
 }

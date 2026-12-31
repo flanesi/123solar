@@ -24,7 +24,7 @@ if (isset($_SERVER["PHP_AUTH_USER"])) {
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>123Solar Administration</title>
+<title><?php echo tr('123Solar Administration'); ?></title>
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 <?php
@@ -50,7 +50,7 @@ echo $url;
 
 	if (isNewerVersion(lastvers, vers)) {
 	document.getElementById('status').src = '../images/24/sign-warning.png';
-	document.getElementById('msg').innerHTML = '<img src=\'../styles/default/images/sqe.gif\'><a href=\'update.php\'>Update</a>';
+	document.getElementById('msg').innerHTML = '<img src=\'../styles/default/images/sqe.gif\'><a href=\'update.php\'><?php echo tr('Update'); ?></a>';
 	} else {
 	document.getElementById('status').src = '../images/24/sign-check.png';
 	document.getElementById('msg').innerHTML = '';
@@ -70,7 +70,7 @@ echo $url;
 <table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
   <tr bgcolor="#FFFFFF" height="80">
   <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b>123Solar Administration</font></td>
+  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
   <td class="cadretopright" width="128" align="right"></td>
   </tr>
   <tr bgcolor="#CCCC66">
@@ -81,9 +81,7 @@ echo $url;
     <td COLSPAN="3" class="cadrebot" bgcolor="#d3dae2">
 <!-- #BeginEditable "mainbox" -->
 <br>
-<div align=center><b>Welcome <?php
-echo $me;
-?></b></div>
+<div align=center><b><?php echo tr('Welcome {1}', $me); ?></b></div>
 <hr>
 <br>&nbsp;
 <div align=center><span id='messageSpan'></span></div>
@@ -195,7 +193,7 @@ if ($startstop == 'start' || $startstop == 'stop') {
 	}
 	echo "
 <script type='text/javascript'>
-  document.getElementById('messageSpan').innerHTML = \"...Please wait...<br><img src=\'../images/loading.gif\'>\";
+  document.getElementById('messageSpan').innerHTML = \"" . trjs('...Please wait...') . "<br><img src=\'../images/loading.gif\'>\";
   setTimeout(function () {
     window.location.href = 'admin.php?startstop=done';
   }, 1000);
@@ -212,34 +210,34 @@ if ($startstop != 'start' && $startstop != 'stop') {
 		echo "<input type='image' src='../images/off.png' value='' width=121 height=57>
 		<input type='hidden' name='startstop' value='start'>";
 		if ($SERVICE && !file_exists($stopfile)) {
-			echo "<br>Waiting for the service manager to start 123Solar. If you don't run it as a service anymore, delete scripts/123solar.svc";
+			echo "<br>" . tr('Waiting for the service manager to start 123Solar. If you don\'t run it as a service anymore, delete scripts/123solar.svc');
 		}
 	} else {
-		echo "<input type='image' src='../images/on.png' value='' title='123s run as pid $PID since $PIDd' width=121 height=57 onclick=\"if(!confirm('Stop 123Solar ?')){return false;}\">
+		echo "<input type='image' src='../images/on.png' value='' title='" . tr('123s run as pid {1} since {2}', $PID, $PIDd) . "' width=121 height=57 onclick=\"if(!confirm('" . trjs('Stop 123Solar ?') . "')){return false;}\">
 		<input type='hidden' name='startstop' value='stop'>";
 	}
 	if ($err_cfg) {
-		echo "<br><img src='../images/24/sign-error.png' width='24' height='24' border='0'> Your config need to be updated ! Please, check and save : $err_txt file(s)";
+		echo "<br><img src='../images/24/sign-error.png' width='24' height='24' border='0'> " . tr('Your config need to be updated ! Please, check and save : {1} file(s)', $err_txt);
 	}
 	echo "</form>
-<br><img src='../styles/default/images/sqe.gif'><a href='admin_main.php'>Main configuration</a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_invt.php'>Inverter(s) configuration</a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_ui.php'>Web interface configuration</a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_pvo.php'>PVoutput configuration</a> <a href='http://www.pvoutput.org/listteam.jsp?tid=317' target='_blank'><img src='../images/link.png' width=16 height=16 border=0></a>
-<br><br><img src='../styles/default/images/sqe.gif'><a href='help.php'>Help and debugger</a>
+<br><img src='../styles/default/images/sqe.gif'><a href='admin_main.php'>" . tr('Main configuration') . "</a>
+<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_invt.php'>" . tr('Inverter(s) configuration') . "</a>
+<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_ui.php'>" . tr('Web interface configuration') . "</a>
+<br><br><img src='../styles/default/images/sqe.gif'><a href='admin_pvo.php'>" . tr('PVoutput configuration') . "</a> <a href='http://www.pvoutput.org/listteam.jsp?tid=317' target='_blank'><img src='../images/link.png' width=16 height=16 border=0></a>
+<br><br><img src='../styles/default/images/sqe.gif'><a href='help.php'>" . tr('Help and debugger') . "</a>
 <br><br><span id='msg'><span>
 <br>
 <br>
 </tr></td>
 </table>
 <div align=center>
-<INPUT TYPE='button' onClick=\"location.href='../'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='../'\" value='" . tr('Back') . "'>
 </div>
 <hr>
 <table border=0 cellspacing=0 cellpadding=0 width='100%' align=center>
 <tr valign=top><td></td>
 <td width='33%'>
-<div align=center><a href='kiva.html'>123solar is free !</a></div>
+<div align=center><a href='kiva.html'>" . tr('123solar is free !') . "</a></div>
 </td>
 <td width='33%' align=right><a href='update.php'><img src='../images/24/sign-sync.png' id='status' width=24 height=24> $VERSION</a></td>
 </tr>

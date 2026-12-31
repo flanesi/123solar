@@ -8,6 +8,7 @@
 
 define('checkaccess', TRUE);
 include '../config/config_main.php';
+include '../scripts/adminlang.php';
 
 
 /**

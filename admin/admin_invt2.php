@@ -15,7 +15,7 @@ include '../scripts/version.php';
 <html>
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>123Solar Administration</title>
+<title><?php echo tr('123Solar Administration'); ?></title>
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 </head>
@@ -23,7 +23,7 @@ include '../scripts/version.php';
 <table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
   <tr bgcolor="#FFFFFF" height="80">
   <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b>123Solar Administration</font></td>
+  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
   <td class="cadretopright" width="128" align="right"></td>
   </tr>
   <tr bgcolor="#CCCC66">
@@ -318,31 +318,31 @@ $Err = false;
 
 if (is_null($PROTOCOLx)) { // Don't replace it silently by another one
 	echo "
-<br><div align=center><font color='#8B0000'><b>Unknown protocol, configuration not saved !</b></font><br>
-<br>There is no such file in scripts/protocols/
+<br><div align=center><font color='#8B0000'><b>" . tr('Unknown protocol, configuration not saved !') . "</b></font><br>
+<br>" . tr('There is no such file in scripts/protocols/') . "
 <br>&nbsp;
 <br>&nbsp;
-<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
 </div>
 ";
 } elseif ($bntsubmit == 'Test mail') {
 	if (!testemail($EMAILx) || empty($EMAILx)) {
-		echo 'EMAIL is not correct<br>';
+		echo tr('EMAIL is not correct') . '<br>';
 	} else {
 		$sent = mail($EMAILx, "123Solar: Hello", "Hi,\r\n\r\nThanks for using 123Solar !", "From: \"123Solar\" <$EMAILx>");
 		if ($sent) {
 			echo "
-    <br><div align=center><font color='#228B22'><b>Mail sent to $EMAILx</b></font>
+    <br><div align=center><font color='#228B22'><b>" . tr('Mail sent to {1}', $EMAILx) . "</b></font>
     <br>&nbsp;
     <br>&nbsp;
-    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
     </div>";
 		} else {
 			echo "
-    <br><div align=center><font color='#8B0000'><b>We encountered an error sending your mail</b></font>
+    <br><div align=center><font color='#8B0000'><b>" . tr('We encountered an error sending your mail') . "</b></font>
     <br>&nbsp;
     <br>&nbsp;
-    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
     </div>";
 		}
 	}
@@ -363,18 +363,18 @@ if (is_null($PROTOCOLx)) { // Don't replace it silently by another one
 
 	if (preg_match('/"status":1/', $output)) {
 		echo "
-      <br><div align=center><font color='#228B22'><b>Push message send !</b></font>
+      <br><div align=center><font color='#228B22'><b>" . tr('Push message send !') . "</b></font>
       <br>&nbsp;
       <br>&nbsp;
-      <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+      <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
       </div>";
 	} else {
 		echo "
-      <br><div align=center><br><font color='#8B0000'><b>We encountered an error sending the message</b></font>
+      <br><div align=center><br><font color='#8B0000'><b>" . tr('We encountered an error sending the message') . "</b></font>
       <br>&nbsp;
       <br>$output;
       <br>&nbsp;
-      <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+      <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
       </div>";
 	}
 } elseif ($bntsubmit == 'Test Telegram') {
@@ -390,29 +390,29 @@ if (is_null($PROTOCOLx)) { // Don't replace it silently by another one
 	$output = json_decode($output, true);
 	if ($output['ok']) {
 		echo "
-<br><div align=center><font color='#228B22'><b>Push message send !</b></font>
+<br><div align=center><font color='#228B22'><b>" . tr('Push message send !') . "</b></font>
 <br>
 <br>
-<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?met_num=$invt_numx'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?met_num=$invt_numx'\" value='" . tr('Back') . "'>
 </div>";
 	} else {
 		echo "
-      <br><div align=center><br><font color='#8B0000'><b>We encountered an error sending the message</b></font>
+      <br><div align=center><br><font color='#8B0000'><b>" . tr('We encountered an error sending the message') . "</b></font>
       <br>&nbsp;
 	  <br>";
 		print_r($output);
 		echo "
 	  <br>
       <br>&nbsp;
-      <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'></div>";
+      <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'></div>";
 	}
 } elseif (!checkcom($PORTx) || !checkcom($ADRx) || !checkcom($COMOPTIONx)) {
 	echo "
-<br><div align=center><font color='#8B0000'><b>Port, address or communication options not accepted, configuration not saved !</b></font><br>
-<br>These characters can't be used : | &amp; ; &lt; &gt; ( ) \$ ` \\ \" '
+<br><div align=center><font color='#8B0000'><b>" . tr('Port, address or communication options not accepted, configuration not saved !') . "</b></font><br>
+<br>" . tr('These characters can\'t be used :') . " | &amp; ; &lt; &gt; ( ) \$ ` \\ \" '
 <br>&nbsp;
 <br>&nbsp;
-<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
 </div>
 ";
 } elseif ($bntsubmit == 'Test communication') {
@@ -474,39 +474,39 @@ if (is_null($PROTOCOLx)) { // Don't replace it silently by another one
 	if ($RET == 'OK') {
 		echo "
     <div align=center>
-    <br><br><font color='#228B22'><b>Communication is ok !</b></font>
+    <br><br><font color='#228B22'><b>" . tr('Communication is ok !') . "</b></font>
     <br>&nbsp;
     <br>&nbsp;
-    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
     </div>
     <table width='40%' border=0 cellspacing=0 cellpadding=2 align='center'>
-    <tr><td colspan= 3 align='left'><br><b>Command</b></td></tr>
+    <tr><td colspan= 3 align='left'><br><b>" . tr('Command') . "</b></td></tr>
     <tr><td colspan= 3 align='left'>$CMD_POOLING</td></tr>
-    <tr><td colspan= 3 align='left'><br><b>Arrays values</b></td></tr>
+    <tr><td colspan= 3 align='left'><br><b>" . tr('Arrays values') . "</b></td></tr>
     <tr><td> I1V : $I1V V </td><td> I1A : $I1A A </td><td> I1P : $I1P W</td></tr>
     <tr><td> I2V : $I2V V </td><td> I2A : $I2A A </td><td> I2P : $I2P W</td></tr>
     <tr><td> I3V : $I3V V </td><td> I3A : $I3A A </td><td> I3P : $I3P W</td></tr>
     <tr><td> I4V : $I4V V </td><td> I4A : $I4A A </td><td> I4P : $I4P W</td></tr>
-    <tr><td colspan= 3 align='left'><br><b>Grid values</b></td></tr>
+    <tr><td colspan= 3 align='left'><br><b>" . tr('Grid values') . "</b></td></tr>
     <tr><td> G1V : $G1V V </td><td> G1A : $G1A A </td><td> G1P : $G1P W</td></tr>
     <tr><td> G2V : $G2V V </td><td> G2A : $G2A A </td><td> G2P : $G2P W</td></tr>
     <tr><td> G3V : $G3V V </td><td> G3A : $G3A A </td><td> G3P : $G3P W</td></tr>
-    <tr><td colspan= 3 align='left'><br><b>Inverter values</b></td></tr>
+    <tr><td colspan= 3 align='left'><br><b>" . tr('Inverter values') . "</b></td></tr>
     <tr><td> FRQ : $FRQ Hz </td><td> EFF : $EFF % </td><td> INVT : $INVT °</td></tr>
-    <tr><td> BOOT : $BOOT °</td><td> KWHT : $KWHT kWh</td><td> Sensor : $SSR W/m²</td></tr>
+    <tr><td> BOOT : $BOOT °</td><td> KWHT : $KWHT kWh</td><td> " . tr('Sensor') . " : $SSR W/m²</td></tr>
     </table>";
 	} else {
 		echo "
-    <br><div align=center>$CMD_POOLING return : $CMD_RETURN <br><br><font color='#8B0000'><b>error : /</b></font>
+    <br><div align=center>" . tr('{1} return : {2}', $CMD_POOLING, $CMD_RETURN) . " <br><br><font color='#8B0000'><b>" . tr('error') . " : /</b></font>
     <br>&nbsp;
     <br>&nbsp;
-    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+    <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
     </div>";
 	}
 
 } else {
 	if (!testemail($EMAILx)) {
-		echo "EMAIL is not correct<br>";
+		echo tr('EMAIL is not correct') . "<br>";
 		$Err = true;
 	}
 
@@ -517,7 +517,7 @@ if (is_null($PROTOCOLx)) { // Don't replace it silently by another one
 		}
 
 		$myFile = '../config/config_invt' . $invt_numx . '.php';
-		$fh = fopen($myFile, 'w+') or die("<font color='#8B0000'><b>Can't open $myFile file. Configuration not saved !</b></font>");
+		$fh = fopen($myFile, 'w+') or die("<font color='#8B0000'><b>" . tr('Can\'t open {1} file. Configuration not saved !', $myFile) . "</b></font>");
 		$stringData = "<?php
 if(!defined('checkaccess')){die('Direct access not permitted');}
 
@@ -621,19 +621,19 @@ if(!defined('checkaccess')){die('Direct access not permitted');}
 		chmod("../data/invt$invt_numx/production", 0777);
 
 		echo "
-<br><div align=center><font color='#228B22'><b>Configuration for inverter #$invt_numx saved</b></font>
+<br><div align=center><font color='#228B22'><b>" . tr('Configuration for inverter #{1} saved', $invt_numx) . "</b></font>
 <br>&nbsp;
-<br><font size='-1'>123Solar must be restarted for these changes to take effect</font>
+<br><font size='-1'>" . tr('123Solar must be restarted for these changes to take effect') . "</font>
 <br>&nbsp;
 <br>&nbsp;
-<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
 </div>
 ";
 
 	} else {
 		echo "
-<br><div align=center><font color='#8B0000'><b>Error configuration not saved !</b></font><br>
-<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+<br><div align=center><font color='#8B0000'><b>" . tr('Error configuration not saved !') . "</b></font><br>
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='" . tr('Back') . "'>
 </div>
 ";
 	}

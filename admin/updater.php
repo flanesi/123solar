@@ -55,6 +55,8 @@ $md5    = $data['md5'];
 
 define('checkaccess', TRUE);
 include "$CURDIR/config/config_main.php";
+include "$CURDIR/scripts/adminlang.php";
+tr(''); // read the texts now, this installation will be moved
 date_default_timezone_set($DTZ);
 
 
@@ -262,7 +264,7 @@ if (!$error) { // Log the update so that a later anomaly can be matched with it
 		if (!is_file($eventsfile)) {
 			continue;
 		}
-		if (file_put_contents($eventsfile, "$now\tUpdated to 123Solar $lastv\n\n" . @file_get_contents($eventsfile)) === false) {
+		if (file_put_contents($eventsfile, "$now\tUpdated to $lastv\n\n" . @file_get_contents($eventsfile)) === false) {
 			$log .= "ERROR: Failed to log the update in the events of invt$i<br>";
 		} else {
 			$log .= "OK: Logged the update in the events of invt$i<br>";
@@ -289,24 +291,24 @@ if (!$error) { // Compressing older in background
 
 if (!$error) {
 	echo "<br>
-<font color='#228B22'><b>Update completed.</b></font>
-<br><br>$SRVDIR/_INSTALL/123s_backup_" . $d . '_' . $rnd . ".tar.gz is being created. For security reason, move it away from your webserver directory !
-<br><br>If you have graphical issue, force the refresh of your browser cache ( <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> )
-<br><br>Please, take also this occasion to update your system.";
+<font color='#228B22'><b>" . tr('Update completed.') . "</b></font>
+<br><br>$SRVDIR/_INSTALL/123s_backup_" . $d . '_' . $rnd . ".tar.gz " . tr('is being created. For security reason, move it away from your webserver directory !') . "
+<br><br>" . tr('If you have graphical issue, force the refresh of your browser cache') . " ( <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> )
+<br><br>" . tr('Please, take also this occasion to update your system.');
 } else {
 	$time_end       = microtime(true);
 	$execution_time = (float) $time_end - $time_start;
-	echo "<br><font color='#8B0000'><b>The update didn't complete as expected !</b></font>
+	echo "<br><font color='#8B0000'><b>" . tr('The update didn\'t complete as expected !') . "</b></font>
 <br><br>$log
 <br>CURDIR: $CURDIR
 <br>SRVDIR: $SRVDIR
-<br>Total Execution Time: $execution_time secs
+<br>" . tr('Total Execution Time: {1} secs', $execution_time) . "
 ";
 }
 
 session_destroy();
 $trimmed = str_replace($SRVDIR, '', $CURDIR);
-echo "<br><br><INPUT TYPE='button' onClick=\"location.href='..$trimmed/admin/'\" value='Go back to admin'>";
+echo "<br><br><INPUT TYPE='button' onClick=\"location.href='..$trimmed/admin/'\" value='" . tr('Go back to admin') . "'>";
 ?>
 </tr></td>
 </table>

@@ -62,8 +62,8 @@ if (!empty($_POST['bntsubmit'])) {
 	$bntsubmit = null;
 }
 if (!checkcom($PORTx) || !checkcom($ADRx) || !checkcom($COMOPTIONx)) {
-	echo "<br><div align=center><font color='#8B0000'><b>Port, address or communication options not accepted !</b></font><br>
-<br>These characters can't be used : | &amp; ; &lt; &gt; ( ) \$ ` \\ \" '<br></div>";
+	echo "<br><div align=center><font color='#8B0000'><b>" . tr('Port, address or communication options not accepted !') . "</b></font><br>
+<br>" . tr('These characters can\'t be used :') . " | &amp; ; &lt; &gt; ( ) \$ ` \\ \" '<br></div>";
 	$PORTx      = ${'PORT'.$invtnum};
 	$ADRx       = ${'ADR'.$invtnum};
 	$COMOPTIONx = ${'COMOPTION'.$invtnum};
@@ -71,7 +71,7 @@ if (!checkcom($PORTx) || !checkcom($ADRx) || !checkcom($COMOPTIONx)) {
 }
 
 echo "<br>
-<div align=center><b>Test your com app reliability hence you can adjust the parameters</b><br></div>
+<div align=center><b>" . tr('Test your com app reliability hence you can adjust the parameters') . "</b><br></div>
 <br>
 <table border=1 cellspacing=0 cellpadding=5 width='80%' align='center'>
 <tr><td>
@@ -83,31 +83,31 @@ for ($i = 1; $i <= $NUMINV; $i++) {
 	} else {
 		echo "<option value=$i>";
 	}
-	echo "Inverter $i</option>";
+	echo tr('Inverter #{1}', $i) . "</option>";
 }
 echo '</select>';
 
-echo " <b> ${'PROTOCOL' . $invtnum} protocol</b></form>
+echo " <b> " . tr('{1} protocol', ${'PROTOCOL' . $invtnum}) . "</b></form>
 </td>
 <td>
 <form method='POST' action='comtester.php'>
  <select name='PHASEx'>";
 if ($PHASEx == 'true') {
-	echo "<option value='false'>Single</option><option SELECTED value='true'>Three</option>";
+	echo "<option value='false'>" . tr('Single') . "</option><option SELECTED value='true'>" . tr('Three') . "</option>";
 } else {
-	echo "<option SELECTED value='false'>Single</option><option value='true'>Three</option>";
+	echo "<option SELECTED value='false'>" . tr('Single') . "</option><option value='true'>" . tr('Three') . "</option>";
 }
 echo "
-</select> phase</td>
-<td>Port <input type='text' name='PORTx' size=10' value=\"$PORTx\"></td>
-<td>RS485 | IP adress : <input type='text' name='ADRx' value=\"$ADRx\" style='width:80px'></td>
-<td>Communication options : <input type='text' name='COMOPTIONx' value=\"$COMOPTIONx\" size=10></td>
+</select> " . tr('phase') . "</td>
+<td>" . tr('Port') . " <input type='text' name='PORTx' size=10' value=\"$PORTx\"></td>
+<td>" . tr('RS485 | IP adress :') . " <input type='text' name='ADRx' value=\"$ADRx\" style='width:80px'></td>
+<td>" . tr('Communication options :') . " <input type='text' name='COMOPTIONx' value=\"$COMOPTIONx\" size=10></td>
 </tr></table>
-<div align=center><br><INPUT TYPE='button' onClick=\"location.href='help.php'\" value='Back'>&nbsp;<input type='submit' name='bntsubmit' value='Test communication'";
+<div align=center><br><INPUT TYPE='button' onClick=\"location.href='help.php'\" value='" . tr('Back') . "'>&nbsp;<button type='submit' name='bntsubmit' value='Test communication' ";
 if (file_exists('../scripts/123solar.pid')) {
-	echo "onclick=\"if(!confirm('123Solar will be stopped for this test, continue ?')){return false;}\"";
+	echo "onclick=\"if(!confirm('" . trjs('123Solar will be stopped for this test, continue ?') . "')){return false;}\"";
 }
-echo '></div>
+echo '>' . tr('Test communication') . '</button></div>
 </form>
 <br>';
 if ($bntsubmit == 'Test communication') {
@@ -152,7 +152,7 @@ if ($bntsubmit == 'Test communication') {
 			echo "<font color='#888'>$i : $CMD_RETURN $stamp (ms)</font><br>";
 		} else {
 			$errcnt++;
-			echo "<font color='#8B0000'>$i : $CMD_RETURN ERROR !</font><br>";
+			echo "<font color='#8B0000'>$i : $CMD_RETURN " . tr('ERROR !') . "</font><br>";
 		}
 
 	}
@@ -162,9 +162,9 @@ if ($bntsubmit == 'Test communication') {
 	$stamp = date('d/m/Y H:i:s');
 
 	if ($errcnt != $try) {
-		echo "<br><b>$stamp : $CMD_POOLING <br>Result : best $timemin ms - worst $timemax ms - $errcnt error(s)</b>";
+		echo "<br><b>$stamp : $CMD_POOLING <br>" . tr('Result : best {1} ms - worst {2} ms - {3} error(s)', $timemin, $timemax, $errcnt) . "</b>";
 	} else {
-		echo "<br><font color='#8B0000'>Errors while testing : $CMD_POOLING</font>";
+		echo "<br><font color='#8B0000'>" . tr('Errors while testing : {1}', $CMD_POOLING) . "</font>";
 	}
 }
 ?>

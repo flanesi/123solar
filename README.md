@@ -24,7 +24,8 @@ Both AC and DC power must always be disconnected. Even though, this will not be 
 # Web interface
 Two interfaces read the same data: the modern one in ui/, for computers and phones, and the classic one with its styles.
 Choose which one opens first in the administration (Web interface configuration). Every browser remembers its last choice.
-The texts of the modern interface are in languages/ui/, a missing text or language is shown in English.
+# Languages
+The language set in the main configuration applies to the classic pages (languages/), the modern interface (languages/ui/) and the administration (languages/admin/). A text missing in the last two is shown in English. Corrections of the translations are welcome.
 
 # Support, Update & Contact
 Check the wiki and the 'Help and debugger' section in the administration section. It usually respond to most common(s) issue(s).

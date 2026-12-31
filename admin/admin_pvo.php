@@ -13,7 +13,7 @@ include '../config/config_pvoutput.php';
 <html>
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>123Solar Administration</title>
+<title><?php echo tr('123Solar Administration'); ?></title>
 <META NAME="ROBOTS" CONTENT="NOINDEX, NOFOLLOW">
 <link rel="stylesheet" href="../styles/default/css/style.css" type="text/css">
 </head>
@@ -21,7 +21,7 @@ include '../config/config_pvoutput.php';
 <table width="95%" height="80%" border="0" cellspacing="0" cellpadding="0" align="center">
   <tr bgcolor="#FFFFFF" height="80">
   <td class="cadretopleft" width="128"><img src="../styles/default/images/sun12880.png" width="128" height="80" alt="123Solar"></td>
-  <td class="cadretop" align="center"><b>123Solar Administration</font></td>
+  <td class="cadretop" align="center"><b><?php echo tr('123Solar Administration'); ?></b></td>
   <td class="cadretopright" width="128" align="right"></td>
   </tr>
   <tr bgcolor="#CCCC66">
@@ -36,30 +36,30 @@ echo "
 <br>
 <div align=center><form action='admin_pvo2.php' method='post'>
 <fieldset style='width:90%;'>
-<legend><b>PVoutput configuration</b></legend>
+<legend><b>" . tr('PVoutput configuration') . "</b></legend>
 <table border='0' cellspacing='5' cellpadding='0' width='100%' align='center'>
-<tr><td>Number of PVoutput system(s) <input type='number' name='NUMPVO2' value='$NUMPVO' min='0' max='$NUMINV' style='width:40px'></td></tr>
+<tr><td>" . tr('Number of PVoutput system(s)') . " <input type='number' name='NUMPVO2' value='$NUMPVO' min='0' max='$NUMINV' style='width:40px'></td></tr>
 </table>
 ";
 if ($NUMPVO > 0) {
 	echo "
 <hr>
 <table border='0' cellspacing='5' cellpadding='0' width='100%' align='center'>
-<tr><td>Sys. ID</td><td>API key</td><td>Consumption</td><td>Temperature</td><td>Extended data</td><td>Inverter(s)</td></tr>";
+<tr><td>" . tr('Sys. ID') . "</td><td>" . tr('API key') . "</td><td>" . tr('Consumption') . "</td><td>" . tr('Temperature') . "</td><td>" . tr('Extended data') . "</td><td>" . tr('Inverter(s)') . "</td></tr>";
 
 	for ($i = 1; $i <= $NUMPVO; $i++) {
 		echo "
 <tr><td><input type='text' size=3 name='SYSID2$i' value='${'SYSID' . $i}'></td>";
 		echo "
-<td><input type='text' size=42 name='APIKEY2$i' value=\"${'APIKEY' . $i}\" title='See in the PVoutput API settings'></td>
-<td><select name='PVOC2$i' title='Feed PVoutput with consumption'>";
+<td><input type='text' size=42 name='APIKEY2$i' value=\"${'APIKEY' . $i}\" title='" . tr('See in the PVoutput API settings') . "'></td>
+<td><select name='PVOC2$i' title='" . tr('Feed PVoutput with consumption') . "'>";
 		$dir = '../config/pvoutput/consumption/';
 		if (${'PVOC' . $i} == 'no') {
-			echo "<option SELECTED>";
+			echo "<option value='no' SELECTED>";
 		} else {
-			echo "<option>";
+			echo "<option value='no'>";
 		}
-		echo "no</option>";
+		echo tr('no') . "</option>";
 
 		$output = glob("$dir*.php");
 		sort($output);
@@ -78,7 +78,7 @@ if ($NUMPVO > 0) {
 		echo "
 </select>
 </td>
-<td><select name='PVOT2$i' title='Choose temperature'>";
+<td><select name='PVOT2$i' title='" . tr('Choose temperature') . "'>";
 		$dir    = '../config/pvoutput/temperature/';
 		$output = glob("$dir*.php");
 		sort($output);
@@ -123,7 +123,7 @@ if ($NUMPVO > 0) {
 }
 echo "
 </fieldset>
-<div align=center><br><INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='Back'>&nbsp;<input type='submit' value='Save PVoutput cfg.'></div>
+<div align=center><br><INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='" . tr('Back') . "'>&nbsp;<input type='submit' value='" . tr('Save PVoutput cfg.') . "'></div>
 </form>
 ";
 ?>

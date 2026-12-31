@@ -10,9 +10,10 @@ const C = window.SOLAR, GIORNO = 86400000;
 const $ = id => document.getElementById(id);
 const scrivi = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
 /* Testi: t('chiave', {nome: valore}). Con {n} il testo può avere due forme, [singolare, plurale] */
+const PLURALE = new Intl.PluralRules(C.txt.locale); // singolare, (pochi), plurale
 const t = (k, o = {}) => {
   let x = C.txt[k];
-  if (Array.isArray(x)) x = x[o.n === 1 ? 0 : 1];
+  if (Array.isArray(x)) x = x[{ one: 0, few: x.length - 2 }[PLURALE.select(o.n)] ?? x.length - 1];
   if (o.n !== undefined) o = { ...o, n: f(o.n) };
   return x.replace(/\{(\w+)\}/g, (m, c) => c in o ? o[c] : m);
 };

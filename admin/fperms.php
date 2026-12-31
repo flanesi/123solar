@@ -56,17 +56,17 @@ function listFolderFiles($dir, $who) {
 }
 
 
-echo "Checking $CURDIR files permissions, you are $whoami user ($whoamig)<br><br>";
+echo tr('Checking {1} files permissions, you are {2} user ({3})', $CURDIR, $whoami, $whoamig) . "<br><br>";
 $ret = listFolderFiles($CURDIR, $whoami);
 
 if ($ret>0) {
-	echo "<br><img src='../images/24/sign-error.png' width=24 height=24 border=0><b>-NOT- OK</b> (chown -R $whoami:$whoami $CURDIR/)";
+	echo "<br><img src='../images/24/sign-error.png' width=24 height=24 border=0><b>" . tr('-NOT- OK') . "</b> (chown -R $whoami:$whoami $CURDIR/)";
 } else {
-	echo "<br><img src='../images/24/sign-check.png' width=24 height=24 border=0>All OK $ret";
+	echo "<br><img src='../images/24/sign-check.png' width=24 height=24 border=0>" . tr('All OK') . " $ret";
 }
 
 ?>
-<div align=center><br><INPUT TYPE='button' onClick="location.href='help.php'" value='Back'></div>
+<div align=center><br><INPUT TYPE='button' onClick="location.href='help.php'" value='<?php echo tr('Back'); ?>'></div>
 </tr></td>
 </table>
 </body>

@@ -45,16 +45,16 @@ date_default_timezone_set($DTZ);
 if (!file_exists("$SRVDIR/_INSTALL/")) {
 	if (!mkdir("$SRVDIR/_INSTALL/", 0777, true) || $CURDIR == $SRVDIR) {
 		$error = true;
-		echo "<img src='../images/24/sign-error.png' width=24 height=24> Can't create $SRVDIR/_INSTALL. Make sure you didn't install 123solar on web server's root directory !<br>";
+		echo "<img src='../images/24/sign-error.png' width=24 height=24> " . tr('Can\'t create {1}. Make sure you didn\'t install 123solar on web server\'s root directory !', "$SRVDIR/_INSTALL") . "<br>";
 	}
 }
 if (!is_writable("$SRVDIR")) {
 	$error = true;
-	echo "<img src='../images/24/sign-error.png' width=24 height=24> Can't write in $SRVDIR<br>";
+	echo "<img src='../images/24/sign-error.png' width=24 height=24> " . tr('Can\'t write in {1}', $SRVDIR) . "<br>";
 }
 if (!is_writable("$SRVDIR/_INSTALL/")) {
 	$error = true;
-	echo "<img src='../images/24/sign-error.png' width=24 height=24> Can't write in $SRVDIR/_INSTALL/ <br>";
+	echo "<img src='../images/24/sign-error.png' width=24 height=24> " . tr('Can\'t write in {1}', "$SRVDIR/_INSTALL/") . " <br>";
 }
 if (!$error) {
 	if (file_exists("$SRVDIR/_INSTALL/123solar/")) {
@@ -65,7 +65,7 @@ if (!$error) {
 	usleep(500000);
 	header("Location: ../../_INSTALL/updater.php");
 } else {
-	echo "<br><br><INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='Go back to admin'>";
+	echo "<br><br><INPUT TYPE='button' onClick=\"location.href='admin.php'\" value='" . tr('Go back to admin') . "'>";
 }
 ?>
 </td></tr>
